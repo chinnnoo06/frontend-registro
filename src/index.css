@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@custom-variant hover (&:hover);
+
+/* Fuentes locales (src/assets/fonts). DM Sans variable: un solo archivo cubre todos los pesos (100–1000).
+   Subconjunto latin: incluye á, é, í, ó, ú, ñ, ü, ¿ y ¡. Licencia OFL en DM-Sans-OFL.txt. */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("./assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("./assets/fonts/dm-sans-latin-wght-italic.woff2") format("woff2-variations");
+}
+
+@theme inline {
+  --breakpoint-small: 400px;
+
+  /*declrar los colores usados, estos si son los que se van a usar en el proyecto: */
+  --color-red-stamp: #C4202B; /*principal*/
+  --color-ink: #211A1C; /*texto y apoyo */
+  --color-paper: #FBF9F6; /*fondo blanco*/
+  --color-bone: #F1ECE6; /*superficie*/
+  --color-lead: #6A6360; /*texto secundario*/
+  --color-border: #DDD5CC; /*bordes y separadores*/
+  --color-active: #1E7A4C; /*estado activo*/
+  --color-alert: #A35A00; /*estado alerta*/
+  --color-dark-red-stamp: #9E1822; /*hover y precionado*/
+
+  /*declarar las fuentes usadas, por ejemplo: */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
