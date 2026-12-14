@@ -1,3 +1,8 @@
+import { CalendarDays, Clock, Coins } from 'lucide-react';
+import { Card } from '@/components/dashboard/ui/Card';
+import { StatCard } from '@/components/dashboard/ui/StatCard';
+import { WorkerWeekChart } from '@/components/dashboard/worker/week/WorkerWeekChart';
+import { stagger } from '@/utils/motion/variants';
 import { WorkerPageTitle } from '@/components/dashboard/layout/WorkerPageTitle';
 import { WarningsLegend } from '@/components/dashboard/legal/WarningsLegend';
 import { StatusBadge } from '@/components/dashboard/ui/StatusBadge';
@@ -23,23 +28,15 @@ export const WorkerWeekPage = () => (
     </div>
 
     <section className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <div className="rounded-xl border border-primary/40 bg-primary/5 px-6 py-5 shadow-sm">
-        <p className="text-sm font-medium">Trabajadas</p>
-        <p className="cifra text-2xl font-bold text-primary">{LAST_WEEK_TOTALS.worked}</p>
-      </div>
-      <div className="rounded-xl border bg-card p-5 shadow-sm">
-        <p className="text-xs text-muted-foreground">Ordinarias</p>
-        <p className="cifra text-2xl font-bold">{LAST_WEEK_TOTALS.ordinary}<span className="text-sm font-normal text-muted-foreground"> / {RULES_2027.weeklyLimit}</span></p>
-      </div>
-      <div className="rounded-xl border bg-card p-5 shadow-sm">
-        <p className="text-xs text-muted-foreground">Extra dobles</p>
-        <p className="cifra text-2xl font-bold">{LAST_WEEK_TOTALS.double}<span className="text-sm font-normal text-muted-foreground"> / {RULES_2027.weeklyOvertimeCap}</span></p>
-      </div>
-      <div className="rounded-xl border bg-card p-5 shadow-sm">
-        <p className="text-xs text-muted-foreground">Extra triples</p>
-        <p className="cifra text-2xl font-bold">{LAST_WEEK_TOTALS.triple}</p>
-      </div>
+      <StatCard style={stagger(0)} label="Trabajadas" value={LAST_WEEK_TOTALS.worked} caption="horas en total" icon={<Clock />} highlight />
+      <StatCard style={stagger(1)} label="Ordinarias" value={LAST_WEEK_TOTALS.ordinary} caption={`de ${RULES_2027.weeklyLimit} a la semana`} icon={<CalendarDays />} hint="Las horas de tu jornada normal. En 2027 el máximo es de 46 a la semana." />
+      <StatCard style={stagger(2)} label="Extra dobles" value={LAST_WEEK_TOTALS.double} caption={`de ${RULES_2027.weeklyOvertimeCap} permitidas`} icon={<Coins />} hint="Las primeras horas extra de la semana. Se pagan al doble." />
+      <StatCard style={stagger(3)} label="Extra triples" value={LAST_WEEK_TOTALS.triple} caption="pasando el tope" icon={<Coins />} hint="Las horas extra que pasan del tope semanal. Se pagan al triple." />
     </section>
+
+    <Card className="mb-4" title="Horas por día" description="Pasa el cursor o toca una barra para ver las horas exactas de ese día.">
+      <WorkerWeekChart days={LAST_WEEK} />
+    </Card>
 
     <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {LAST_WEEK.map((day) => (

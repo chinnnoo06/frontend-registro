@@ -14,7 +14,7 @@ export const ChartTooltip = ({ active, label, payload, format, showTotal = false
   const total = payload.reduce((sum, item) => sum + Number(item.value ?? 0), 0);
 
   return (
-    <div className="min-w-40 rounded-lg border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md">
+    <div className="min-w-40 animate-in rounded-lg border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md fade-in-0 zoom-in-95 duration-150 motion-reduce:animate-none">
       <p className="mb-1.5 font-medium">{label}</p>
       <ul className="space-y-1">
         {payload.map((item) => (

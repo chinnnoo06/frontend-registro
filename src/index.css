@@ -65,6 +65,9 @@
  * Los nombres de shadcn/ui (background, primary, sidebar…) apuntan a esta paleta.
  */
 :root {
+  /* Gráficas: horas base en Tinta suavizada (cálida, del manual), extra en Rojo Sello, cursor en Hueso. */
+  --chart-base: #4a4042;
+  --chart-cursor: #f1ece6;
   --radius: 0.625rem;
 
   --red-stamp: #c4202b;
@@ -87,6 +90,8 @@
 }
 
 .dark {
+  --chart-base: #8c8280;
+  --chart-cursor: #2a2324;
   --red-stamp: #c4202b;
   --dark-red-stamp: #9e1822;
   --ink: #f1ece6;
@@ -140,6 +145,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-chart-1: var(--red-stamp);
+  --color-chart-base: var(--chart-base);
+  --color-chart-cursor: var(--chart-cursor);
   --color-chart-2: var(--ink);
   --color-chart-3: var(--alert);
   --color-chart-4: var(--active);

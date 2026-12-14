@@ -44,7 +44,7 @@ export const OwnerHomePage = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
-          <Card className="lg:col-span-4" title="Horas de la plantilla esta semana" description={`${TODAY.week}. Pasa el cursor por un día para ver el detalle.`}>
+          <Card className="lg:col-span-4" title="Horas de la plantilla esta semana" description={`${TODAY.week}. Cambia entre la vista por día y por persona.`}>
             <TeamWeekChart />
           </Card>
           <Card
