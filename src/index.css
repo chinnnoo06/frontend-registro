@@ -19,6 +19,40 @@
   src: url("./assets/fonts/dm-sans-latin-wght-italic.woff2") format("woff2-variations");
 }
 
+/* Fira Sans: tipografía del manual de identidad de Jormenda (dashboard). Cuatro pesos estáticos, subconjunto latin.
+   Licencia OFL en Fira-Sans-OFL.txt. */
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./assets/fonts/fira-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("./assets/fonts/fira-sans-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("./assets/fonts/fira-sans-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("./assets/fonts/fira-sans-latin-700-normal.woff2") format("woff2");
+}
+
 @theme inline {
   --breakpoint-small: 400px;
 
@@ -32,9 +66,11 @@
   --color-active: #1E7A4C; /*estado activo*/
   --color-alert: #A35A00; /*estado alerta*/
   --color-dark-red-stamp: #9E1822; /*hover y precionado*/
+  --color-card: #FFFFFF; /*tarjetas, campos y menús del dashboard (manual: blanco sobre papel)*/
 
   /*declarar las fuentes usadas, por ejemplo: */
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-fira: "Fira Sans", "Segoe UI", Arial, sans-serif; /*dashboard (manual de identidad)*/
 }
 
 html,

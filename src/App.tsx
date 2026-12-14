@@ -1,10 +1,8 @@
-// Placeholder: aquí irá el router (rutas de la landing y del dashboard).
+import { RouterProvider } from 'react-router';
+import { router } from '@/routes/router';
+
 function App() {
-  return (
-    <main className="flex min-h-dvh items-center justify-center bg-paper p-5 text-ink">
-      <p className="text-base lg:text-lg">HoraFirme</p>
-    </main>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App

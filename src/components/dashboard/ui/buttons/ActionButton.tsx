@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef } from 'react';
 import type { TButtonSize, TButtonVariant, TButtonWidth } from './types';
-import { BUTTON_BASE, BUTTON_SIZE, BUTTON_VARIANT, BUTTON_WIDTH } from './styles';
+import { BUTTON_BASE, BUTTON_DISABLED, BUTTON_SIZE, BUTTON_VARIANT, BUTTON_WIDTH } from './styles';
 
 type TActionButtonProps = ComponentPropsWithRef<'button'> & {
   variant?: TButtonVariant;
@@ -29,7 +29,7 @@ export const ActionButton = ({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`${BUTTON_BASE} ${BUTTON_SIZE[size]} ${BUTTON_WIDTH[width]} ${BUTTON_VARIANT[variant]} disabled:cursor-not-allowed disabled:opacity-50 ${className ?? ''}`}
+      className={`${BUTTON_BASE} ${BUTTON_SIZE[size]} ${BUTTON_WIDTH[width]} ${BUTTON_VARIANT[variant]} ${BUTTON_DISABLED} ${className ?? ''}`}
     >
       {loading ? loadingText : children}
     </button>

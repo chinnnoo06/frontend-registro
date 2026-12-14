@@ -6,18 +6,20 @@ import type { ReactNode } from 'react';
 
 type TSectionTitleProps = {
   children: ReactNode;
-  as?: 'h1' | 'h2';
-  size?: 'page' | 'section';
+  as?: 'h1' | 'h2' | 'h3';
+  size?: 'hero' | 'page' | 'section' | 'card';
   className?: string;
 };
 
 const SIZE = {
-  page: 'text-2xl md:text-[1.75rem] lg:text-[2rem]',
-  section: 'text-lg lg:text-xl',
+  hero: 'text-[2rem] font-bold tracking-[-0.01em] sm:text-[2.25rem] lg:text-[2.25rem]',
+  page: 'text-[1.75rem] font-bold tracking-[-0.01em] md:text-[2rem] lg:text-[2rem]',
+  section: 'text-lg font-semibold lg:text-xl',
+  card: 'text-base font-semibold lg:text-[1.0625rem]',
 } as const;
 
 export const SectionTitle = ({ children, as: Heading = 'h1', size = 'page', className = '' }: TSectionTitleProps) => (
-  <Heading className={`${SIZE[size]} font-semibold leading-tight text-ink ${className}`}>
+  <Heading className={`${SIZE[size]} leading-tight text-ink ${className}`}>
     {children}
   </Heading>
 );

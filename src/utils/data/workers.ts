@@ -1,0 +1,37 @@
+import type { TWorker } from '@/types/worker';
+
+// Plantilla de ejemplo de Transportes del Bajío (14 activos y 2 de baja).
+
+export const WORKERS: TWorker[] = [
+  { id: 't01', name: 'José Luis Ramírez', initials: 'JR', employeeNumber: '0012', username: 'jose.ramirez', position: 'Operador de tractocamión', phone: '477 205 1188', email: 'jl.ramirez@gmail.com', birthDate: '14 mar 1986', age: 40, schedule: { start: '07:00', end: '15:00' }, restDay: 'Domingo', startDate: '2 feb 2021', status: 'active', accountActivated: true, now: { state: 'working', since: '06:58', hoursToday: '4:44', dailyLimit: '8:00' } },
+  { id: 't02', name: 'Martha Gómez Ruiz', initials: 'MG', employeeNumber: '0015', username: 'martha.gomez', position: 'Despachadora', phone: '477 330 9921', birthDate: '2 jul 1991', age: 35, schedule: { start: '08:00', end: '16:00' }, restDay: 'Domingo', startDate: '15 ago 2022', status: 'active', accountActivated: true, now: { state: 'on-break', since: '11:20', hoursToday: '3:15', dailyLimit: '8:00' } },
+  { id: 't03', name: 'Luis Ortega Salas', initials: 'LO', employeeNumber: '0008', username: 'luis.ortega', position: 'Operador de tractocamión', phone: '477 118 7302', birthDate: '30 sep 1983', age: 43, schedule: { start: '05:00', end: '13:00' }, restDay: 'Sábado', startDate: '10 ene 2020', status: 'active', accountActivated: true, now: { state: 'working', since: '04:52', hoursToday: '6:50', dailyLimit: '8:00' } },
+  { id: 't04', name: 'Ricardo Méndez', initials: 'RM', employeeNumber: '0021', username: 'ricardo.mendez', position: 'Operador de reparto', phone: '477 902 4415', birthDate: '19 dic 1995', age: 31, schedule: { start: '14:00', end: '21:30' }, restDay: 'Lunes', startDate: '3 mar 2023', status: 'active', accountActivated: true, now: { state: 'off-shift', hoursToday: '0:00', dailyLimit: '7:30' } },
+  { id: 't05', name: 'Ana Sofía Treviño', initials: 'AT', employeeNumber: '0024', username: 'ana.trevino', position: 'Auxiliar administrativa', phone: '477 551 2087', email: 'ana.trevino@outlook.com', birthDate: '8 may 1997', age: 29, schedule: { start: '09:00', end: '17:00' }, restDay: 'Domingo', startDate: '1 jun 2023', status: 'active', accountActivated: true, condition: 'lactation', now: { state: 'working', since: '08:57', hoursToday: '2:45', dailyLimit: '8:00' } },
+  { id: 't06', name: 'Fernando Ibarra', initials: 'FI', employeeNumber: '0017', username: 'fernando.ibarra', position: 'Operador de tractocamión', phone: '477 664 0193', birthDate: '11 abr 1988', age: 38, schedule: { start: '22:00', end: '05:00' }, restDay: 'Miércoles', startDate: '20 nov 2021', status: 'active', accountActivated: true, now: { state: 'off-shift', since: '06:40', hoursToday: '0:00', dailyLimit: '7:00', flag: 'to-review' } },
+  { id: 't07', name: 'Carlos Villanueva', initials: 'CV', employeeNumber: '0026', username: 'carlos.villanueva', position: 'Operador de reparto', phone: '477 230 7744', birthDate: '25 ene 1993', age: 33, schedule: { start: '07:00', end: '15:00' }, restDay: 'Domingo', startDate: '12 sep 2023', status: 'active', accountActivated: true, now: { state: 'working', since: '07:12', hoursToday: '4:30', dailyLimit: '8:00' } },
+  { id: 't08', name: 'Diego Castañeda', initials: 'DC', employeeNumber: '0031', username: 'diego.castaneda', position: 'Ayudante de carga', phone: '477 870 3356', birthDate: '2 oct 2010', age: 16, schedule: { start: '07:00', end: '15:00' }, restDay: 'Domingo', startDate: '6 ene 2027', status: 'active', accountActivated: true, now: { state: 'working', since: '06:55', hoursToday: '4:47', dailyLimit: '8:00' } },
+  { id: 't09', name: 'Patricia Solís', initials: 'PS', employeeNumber: '0019', username: 'patricia.solis', position: 'Mecánica', phone: '477 412 6650', birthDate: '17 feb 1990', age: 36, schedule: { start: '08:00', end: '16:00' }, restDay: 'Domingo', startDate: '4 abr 2022', status: 'active', accountActivated: true, condition: 'pregnancy', now: { state: 'on-break', since: '11:30', hoursToday: '3:20', dailyLimit: '8:00' } },
+  { id: 't10', name: 'Héctor Arriaga', initials: 'HA', employeeNumber: '0004', username: 'hector.arriaga', position: 'Operador de tractocamión', phone: '477 318 9902', email: 'hector.arriaga@gmail.com', birthDate: '22 ago 1985', age: 41, schedule: { start: '06:00', end: '14:00' }, restDay: 'Domingo', startDate: '15 mar 2019', status: 'active', accountActivated: true, now: { state: 'working', since: '06:00', hoursToday: '5:42', dailyLimit: '8:00', flag: 'disagreement' } },
+  { id: 't11', name: 'Rosa María León', initials: 'RL', employeeNumber: '0011', username: 'rosa.leon', position: 'Encargada de almacén', phone: '477 705 1123', birthDate: '9 nov 1980', age: 46, schedule: { start: '08:00', end: '16:00' }, restDay: 'Domingo', startDate: '1 sep 2020', status: 'active', accountActivated: true, now: { state: 'working', since: '08:05', hoursToday: '3:37', dailyLimit: '8:00' } },
+  { id: 't12', name: 'Javier Quintero', initials: 'JQ', employeeNumber: '0028', username: 'javier.quintero', position: 'Operador de reparto', phone: '477 129 5508', birthDate: '13 jun 1994', age: 32, restDay: 'Domingo', startDate: '7 nov 2023', status: 'active', accountActivated: true, now: { state: 'working', since: '07:03', hoursToday: '4:39', dailyLimit: '8:00' } },
+  { id: 't13', name: 'Miguel Ángel Rocha', initials: 'MR', employeeNumber: '0033', username: 'miguel.rocha', position: 'Operador de tractocamión', phone: '477 990 2231', birthDate: '28 feb 1987', age: 39, schedule: { start: '22:00', end: '05:00' }, restDay: 'Jueves', startDate: '8 ene 2027', status: 'active', accountActivated: false, now: { state: 'off-shift', hoursToday: '0:00', dailyLimit: '7:00' } },
+  { id: 't14', name: 'Gabriela Duarte', initials: 'GD', employeeNumber: '0029', username: 'gabriela.duarte', position: 'Auxiliar de logística', phone: '477 446 7781', birthDate: '5 may 1998', age: 28, schedule: { start: '09:00', end: '17:00' }, restDay: 'Domingo', startDate: '15 ene 2024', status: 'active', accountActivated: true, now: { state: 'working', since: '09:01', hoursToday: '2:41', dailyLimit: '8:00' } },
+  { id: 'b01', name: 'Raúl Espinoza', initials: 'RE', employeeNumber: '0014', username: 'raul.espinoza', position: 'Operador de reparto', phone: '477 223 0098', birthDate: '3 mar 1990', age: 36, schedule: { start: '07:00', end: '15:00' }, restDay: 'Domingo', startDate: '1 jul 2022', endDate: '30 nov 2026', status: 'inactive', accountActivated: true, now: { state: 'off-shift', hoursToday: '0:00', dailyLimit: '8:00' } },
+  { id: 'b02', name: 'Elena Torres', initials: 'ET', employeeNumber: '0020', username: 'elena.torres', position: 'Despachadora', phone: '477 310 4471', birthDate: '21 ene 1992', age: 34, schedule: { start: '08:00', end: '16:00' }, restDay: 'Domingo', startDate: '10 may 2022', endDate: '15 dic 2026', status: 'inactive', accountActivated: true, now: { state: 'off-shift', hoursToday: '0:00', dailyLimit: '8:00' } },
+];
+
+/** Trabajador que se usa en el detalle del dueño y en la app del trabajador. */
+export const DEMO_WORKER_ID = 't10';
+
+export const WORKER_CONDITION_LABEL = {
+  pregnancy: 'Embarazo',
+  lactation: 'Lactancia',
+} as const;
+
+export const CONDITION_PERIODS = [
+  { id: 'c2', type: 'Lactancia', start: '6 ene 2027', end: undefined as string | undefined, note: 'Regresó de incapacidad por maternidad.' },
+  { id: 'c1', type: 'Embarazo', start: '12 mar 2026', end: '20 oct 2026', note: '' },
+];
+
+export const NEW_WORKER_LINK = 'https://jormenda.com/activar-cuenta?token=Xk29-pLm4-Qa71';
