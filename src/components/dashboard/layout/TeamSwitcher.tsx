@@ -15,8 +15,15 @@ export const TeamSwitcher = ({ context }: TTeamSwitcherProps) => {
 
   const card = (
     <>
-      <div className="flex aspect-square size-8 items-center justify-center overflow-hidden rounded-lg">
-        <Logo variant="isotype" version="color" className="size-8" />
+      {/* shrink-0: con la barra plegada el botón mide 32 px y el logo no debe encogerse. */}
+      <div className="flex aspect-square size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary text-xs font-semibold text-primary-foreground">
+        {context.brand ? (
+          <Logo variant="isotype" version="color" className="size-8" />
+        ) : context.logo ? (
+          <img src={context.logo} alt="" className="size-8 object-cover" />
+        ) : (
+          <span aria-hidden>{context.initials}</span>
+        )}
       </div>
       <div className="grid flex-1 text-start text-sm leading-tight">
         <span className="truncate font-semibold">{context.name}</span>
@@ -29,7 +36,7 @@ export const TeamSwitcher = ({ context }: TTeamSwitcherProps) => {
     return (
       <SidebarMenu>
         <SidebarMenuItem>
-          <SidebarMenuButton size="lg" className="pointer-events-none">
+          <SidebarMenuButton size="lg" tooltip={context.name} className="cursor-default">
             {card}
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -42,7 +49,7 @@ export const TeamSwitcher = ({ context }: TTeamSwitcherProps) => {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <SidebarMenuButton size="lg" className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
+            <SidebarMenuButton size="lg" tooltip={context.name} className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
               {card}
               <ChevronsUpDown className="ms-auto" />
             </SidebarMenuButton>

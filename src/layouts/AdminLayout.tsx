@@ -14,7 +14,7 @@ export const AdminLayout = () => {
     <>
       <DashboardShell
         nav={ADMIN_NAV}
-        context={{ name: 'Jormenda', detail: 'Administración', initials: 'J' }}
+        context={{ name: 'Jormenda', detail: 'Administración', initials: 'J', brand: true }}
         user={{
           name: ADMIN_USER.name,
           email: ADMIN_USER.email,

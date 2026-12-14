@@ -21,6 +21,10 @@ export type TSidebarContext = {
   name: string;
   detail: string;
   initials: string;
+  /** Logo de la empresa (si subió uno); sin logo se muestran sus iniciales. */
+  logo?: string;
+  /** Panel de Jormenda (admin): muestra el isotipo. */
+  brand?: boolean;
   links?: { title: string; url: string }[];
 };
 
