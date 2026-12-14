@@ -34,7 +34,7 @@ export const CommandMenu = ({ nav, people = [] }: TCommandMenuProps) => {
           <CommandEmpty>Sin resultados.</CommandEmpty>
           {nav.map((group) => (
             <CommandGroup key={group.title} heading={group.title}>
-              {group.items.map((item) => (
+              {group.items.flatMap((item) => item.items?.map((sub) => ({ ...sub, title: `${item.title} › ${sub.title}` })) ?? [item]).map((item) => (
                 <CommandItem key={item.url} value={item.title} onSelect={() => run(() => navigate(item.url))}>
                   <div className="flex size-4 items-center justify-center">
                     <ArrowRight className="size-2 text-muted-foreground/80" />

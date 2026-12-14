@@ -7,6 +7,8 @@ export type TNavLink = {
   url: string;
   icon: ElementType;
   badge?: string;
+  /** Con subenlaces se muestra como grupo desplegable (como «Settings» en la referencia). */
+  items?: { title: string; url: string; icon?: ElementType }[];
 };
 
 export type TNavGroup = {
@@ -27,6 +29,8 @@ export type TSessionUser = {
   name: string;
   email: string;
   initials: string;
+  /** Primer grupo del menú (en la referencia, «Upgrade to Pro»). */
+  highlight?: { title: string; url: string; icon: ElementType };
   links: { title: string; url: string; icon: ElementType }[];
   logoutUrl: string;
 };

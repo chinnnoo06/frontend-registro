@@ -1,12 +1,13 @@
 import { useId, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { HiOutlineChevronDown } from 'react-icons/hi2';
 import { FieldLabel } from './FieldLabel';
-import { FIELD_BOX, FIELD_DISABLED, FIELD_HELP, FIELD_ICON, FIELD_INPUT, FIELD_SIZE } from './styles';
+import { FIELD_BOX, FIELD_DISABLED, FIELD_HELP, FIELD_INPUT, FIELD_SIZE } from './styles';
 
 type TSelectFieldProps = Omit<ComponentPropsWithRef<'select'>, 'size'> & {
   label: string;
   options: readonly string[];
   placeholder?: string;
+  /** Ya no se muestra: los campos van sin icono, como en la referencia. */
   icon?: ReactNode;
   help?: ReactNode;
   optional?: boolean;
@@ -14,15 +15,15 @@ type TSelectFieldProps = Omit<ComponentPropsWithRef<'select'>, 'size'> & {
 };
 
 // Lista desplegable con el mismo aspecto que TextField. Con placeholder, arranca sin opción elegida.
-export const SelectField = ({ label, options, placeholder, icon, help, optional, size = 'md', className = '', defaultValue, disabled, ...props }: TSelectFieldProps) => {
+export const SelectField = ({ label, options, placeholder, help, optional, size = 'md', className = '', defaultValue, disabled, ...props }: TSelectFieldProps) => {
   const id = useId();
+  delete (props as { icon?: ReactNode }).icon;
   const usePlaceholder = Boolean(placeholder) && defaultValue === undefined && props.value === undefined;
 
   return (
     <div className={className}>
       <FieldLabel htmlFor={id} optional={optional}>{label}</FieldLabel>
       <div className={`${FIELD_BOX} ${FIELD_SIZE[size]} relative ${disabled ? FIELD_DISABLED : ''}`}>
-        {icon && <span className={FIELD_ICON} aria-hidden>{icon}</span>}
         <select
           id={id}
           disabled={disabled}

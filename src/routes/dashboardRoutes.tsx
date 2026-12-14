@@ -1,3 +1,9 @@
+import { OwnerAccountPage } from '@/pages/dashboard/owner/settings/OwnerAccountPage';
+import { OwnerAppearancePage } from '@/pages/dashboard/owner/settings/OwnerAppearancePage';
+import { OwnerPasswordPage } from '@/pages/dashboard/owner/settings/OwnerPasswordPage';
+import { WeekStartPage } from '@/pages/dashboard/owner/settings/WeekStartPage';
+import { AdminAppearancePage } from '@/pages/dashboard/admin/settings/AdminAppearancePage';
+import { AdminPasswordPage } from '@/pages/dashboard/admin/settings/AdminPasswordPage';
 import { Navigate, type RouteObject } from 'react-router';
 import { AdminLayout } from '@/layouts/AdminLayout';
 import { AuthLayout } from '@/layouts/AuthLayout';
@@ -88,6 +94,10 @@ export const dashboardRoutes: RouteObject[] = [
       { path: 'datos', element: <CompanyDataPage /> },
       { path: 'plan', element: <PlanPage /> },
       { path: 'perfil', element: <OwnerProfilePage /> },
+      { path: 'perfil/cuenta', element: <OwnerAccountPage /> },
+      { path: 'perfil/contrasena', element: <OwnerPasswordPage /> },
+      { path: 'perfil/apariencia', element: <OwnerAppearancePage /> },
+      { path: 'datos/semana', element: <WeekStartPage /> },
     ],
   },
   {
@@ -113,6 +123,8 @@ export const dashboardRoutes: RouteObject[] = [
       { path: 'empresas/:companyId/bitacora', element: <AdminCompanyAuditLogPage /> },
       { path: 'invitaciones', element: <InvitationsPage /> },
       { path: 'mi-cuenta', element: <AdminAccountPage /> },
+      { path: 'mi-cuenta/contrasena', element: <AdminPasswordPage /> },
+      { path: 'mi-cuenta/apariencia', element: <AdminAppearancePage /> },
     ],
   },
 ];

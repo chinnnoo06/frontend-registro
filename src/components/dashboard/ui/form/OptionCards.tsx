@@ -9,12 +9,13 @@ type TOptionCardsProps = {
   options: TOption[];
   defaultValue?: string;
   columns?: 2 | 3;
+  onValueChange?: (value: string) => void;
 };
 
 const COLUMNS = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' } as const;
 
 // Opciones tipo tarjeta (tipo de persona, tipo de corrección, condición…). Solo estado de interfaz.
-export const OptionCards = ({ legend, name, options, defaultValue, columns = 2 }: TOptionCardsProps) => {
+export const OptionCards = ({ legend, name, options, defaultValue, columns = 2, onValueChange }: TOptionCardsProps) => {
   const [value, setValue] = useState(defaultValue ?? options[0]?.value);
 
   return (
@@ -28,7 +29,10 @@ export const OptionCards = ({ legend, name, options, defaultValue, columns = 2 }
               key={option.value}
               className={cn('relative flex cursor-pointer gap-3 rounded-md border p-3 shadow-xs transition-colors', selected ? 'border-primary bg-primary/5' : 'hover:bg-accent')}
             >
-              <input type="radio" name={name} value={option.value} checked={selected} onChange={() => setValue(option.value)} className="sr-only" />
+              <input type="radio" name={name} value={option.value} checked={selected} onChange={() => {
+                  setValue(option.value);
+                  onValueChange?.(option.value);
+                }} className="sr-only" />
               {option.icon && <span className={cn('mt-0.5', selected ? 'text-primary' : 'text-muted-foreground')}>{option.icon}</span>}
               <span className="flex-1">
                 <span className="block text-sm font-medium">{option.title}</span>

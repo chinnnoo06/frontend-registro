@@ -5,8 +5,8 @@ export const FIELD_BOX =
   'group/field flex w-full min-w-0 items-center gap-2 rounded-md border border-input bg-transparent px-3 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30';
 
 export const FIELD_SIZE = {
-  md: 'h-11 sm:h-9',
-  lg: 'h-10',
+  md: 'h-9',
+  lg: 'h-9',
 } as const;
 
 export const FIELD_INPUT =

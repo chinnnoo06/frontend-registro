@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { ChevronsUpDown, LogOut } from 'lucide-react';
 import type { TSessionUser } from '@/types/navigation';
 import { Avatar, AvatarFallback } from '../ui/shadcn/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/shadcn/dropdown-menu';
+import { SignOutDialog } from './SignOutDialog';
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '../ui/shadcn/sidebar';
 
 type TNavUserProps = {
@@ -25,7 +27,10 @@ const UserCard = ({ user }: TNavUserProps) => (
 export const NavUser = ({ user }: TNavUserProps) => {
   const { isMobile } = useSidebar();
 
+  const [signOutOpen, setSignOutOpen] = useState(false);
+
   return (
+    <>
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
@@ -42,6 +47,19 @@ export const NavUser = ({ user }: TNavUserProps) => {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
+            {user.highlight && (
+              <>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem asChild>
+                    <Link to={user.highlight.url}>
+                      <user.highlight.icon />
+                      {user.highlight.title}
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+              </>
+            )}
             <DropdownMenuGroup>
               {user.links.map((link) => (
                 <DropdownMenuItem key={link.url} asChild>
@@ -53,15 +71,15 @@ export const NavUser = ({ user }: TNavUserProps) => {
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link to={user.logoutUrl}>
-                <LogOut />
-                Cerrar sesión
-              </Link>
+            <DropdownMenuItem variant="destructive" onClick={() => setSignOutOpen(true)}>
+              <LogOut />
+              Cerrar sesión
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>
     </SidebarMenu>
+    <SignOutDialog open={signOutOpen} onOpenChange={setSignOutOpen} logoutUrl={user.logoutUrl} />
+    </>
   );
 };

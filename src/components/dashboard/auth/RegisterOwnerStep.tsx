@@ -11,7 +11,7 @@ export const RegisterOwnerStep = () => (
     <TextField label="Nombre completo" size="lg" icon={<HiOutlineUserCircle className={ICON} />} autoComplete="name" placeholder="Como aparece en tu identificación" />
     <div className="grid gap-5 sm:grid-cols-2">
       <TextField label="Correo" size="lg" type="email" icon={<HiOutlineEnvelope className={ICON} />} autoComplete="email" placeholder="nombre@tuempresa.mx" help="Te mandamos un enlace para confirmarlo." />
-      <TextField label="Teléfono" size="lg" type="tel" icon={<HiOutlinePhone className={ICON} />} autoComplete="tel" placeholder="10 dígitos, ej. 477 118 2045" />
+      <TextField label="Teléfono" size="lg" type="tel" mask="phone" icon={<HiOutlinePhone className={ICON} />} autoComplete="tel-national" placeholder="477 318 9902" />
     </div>
     <ImageField label="Tu foto" optional initials="LH" help="JPG, PNG o WebP." />
     <TextField label="Crea una contraseña" size="lg" type="password" icon={<HiOutlineLockClosed className={ICON} />} autoComplete="new-password" placeholder="De 8 a 72 caracteres" minLength={8} maxLength={72} help={PASSWORD_HELP} />

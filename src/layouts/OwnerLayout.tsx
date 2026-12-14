@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, useSearchParams } from 'react-router';
-import { Bell, CreditCard, UserCog } from 'lucide-react';
+import { BadgeCheck, Bell, CreditCard, Sparkles, UserCog } from 'lucide-react';
 import { DashboardShell } from '@/components/dashboard/layout/DashboardShell';
 import { PreviewMenu } from '@/components/dashboard/layout/PreviewMenu';
 import { OWNER_NAV } from '@/components/dashboard/layout/navigation';
@@ -20,9 +20,11 @@ const USER: TSessionUser = {
   name: OWNER.name,
   email: OWNER.email,
   initials: OWNER.initials,
+  highlight: { title: 'Mejorar mi plan', url: '/empresa/plan', icon: Sparkles },
   links: [
-    { title: 'Mi perfil', url: '/empresa/perfil', icon: UserCog },
-    { title: 'Mi plan', url: '/empresa/plan', icon: CreditCard },
+    { title: 'Perfil', url: '/empresa/perfil', icon: UserCog },
+    { title: 'Cuenta', url: '/empresa/perfil/cuenta', icon: BadgeCheck },
+    { title: 'Plan', url: '/empresa/plan', icon: CreditCard },
     { title: 'Notificaciones', url: '/empresa/notificaciones', icon: Bell },
   ],
   logoutUrl: '/iniciar-sesion',
@@ -52,7 +54,8 @@ export const OwnerLayout = () => {
           initials: COMPANY.initials,
           links: [
             { title: 'Datos de la empresa', url: '/empresa/datos' },
-            { title: 'Mi plan', url: '/empresa/plan' },
+            { title: 'Semana laboral', url: '/empresa/datos/semana' },
+            { title: 'Plan', url: '/empresa/plan' },
           ],
         }}
         user={USER}

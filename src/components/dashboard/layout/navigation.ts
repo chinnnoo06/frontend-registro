@@ -8,13 +8,17 @@ import {
   Clock,
   CreditCard,
   History,
+  KeyRound,
   LayoutDashboard,
   Link2,
+  Palette,
   Scale,
+  Settings,
   UserCog,
   UserRound,
   Users,
   Wallet,
+  Wrench,
 } from 'lucide-react';
 import type { TNavGroup } from '@/types/navigation';
 import { CORRECTIONS } from '@/utils/data/corrections';
@@ -38,11 +42,22 @@ export const OWNER_NAV: TNavGroup[] = [
     ],
   },
   {
-    title: 'Tu empresa',
+    title: 'Otros',
     items: [
-      { title: 'Datos', url: '/empresa/datos', icon: Building2 },
-      { title: 'Mi plan', url: '/empresa/plan', icon: CreditCard },
-      { title: 'Mi perfil', url: '/empresa/perfil', icon: UserCog },
+      {
+        title: 'Ajustes',
+        url: '/empresa/perfil',
+        icon: Settings,
+        items: [
+          { title: 'Perfil', url: '/empresa/perfil', icon: UserCog },
+          { title: 'Cuenta', url: '/empresa/perfil/cuenta', icon: Wrench },
+          { title: 'Contraseña', url: '/empresa/perfil/contrasena', icon: KeyRound },
+          { title: 'Apariencia', url: '/empresa/perfil/apariencia', icon: Palette },
+          { title: 'Empresa', url: '/empresa/datos', icon: Building2 },
+          { title: 'Semana laboral', url: '/empresa/datos/semana', icon: CalendarDays },
+          { title: 'Plan', url: '/empresa/plan', icon: CreditCard },
+        ],
+      },
     ],
   },
 ];
@@ -53,7 +68,21 @@ export const ADMIN_NAV: TNavGroup[] = [
     items: [
       { title: 'Empresas', url: '/admin/empresas', icon: Building2 },
       { title: 'Invitaciones', url: '/admin/invitaciones', icon: Link2 },
-      { title: 'Mi cuenta', url: '/admin/mi-cuenta', icon: UserCog },
+    ],
+  },
+  {
+    title: 'Otros',
+    items: [
+      {
+        title: 'Mi cuenta',
+        url: '/admin/mi-cuenta',
+        icon: Settings,
+        items: [
+          { title: 'Cuenta', url: '/admin/mi-cuenta', icon: UserCog },
+          { title: 'Contraseña', url: '/admin/mi-cuenta/contrasena', icon: KeyRound },
+          { title: 'Apariencia', url: '/admin/mi-cuenta/apariencia', icon: Palette },
+        ],
+      },
     ],
   },
 ];
@@ -75,6 +104,6 @@ export const WORKER_NAV: TNavGroup[] = [
 /** Encuentra el título de la sección actual (para el buscador y los títulos de la pestaña). */
 export const findNavItem = (groups: TNavGroup[], pathname: string) =>
   groups
-    .flatMap((group) => group.items)
+    .flatMap((group) => group.items.flatMap((item) => (item.items ? item.items.map((sub) => ({ ...item, ...sub, icon: sub.icon ?? item.icon, items: undefined })) : [item])))
     .sort((a, b) => b.url.length - a.url.length)
     .find((item) => pathname === item.url || pathname.startsWith(`${item.url}/`));

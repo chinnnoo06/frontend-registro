@@ -25,7 +25,7 @@ export const SettingsLayout = ({ title, description, nav, children }: TSettingsL
           <SettingsNav items={nav} />
         </aside>
       )}
-      <div className={cn('flex w-full min-w-0 flex-col gap-10 p-1', FADE_IN)}>{children}</div>
+      <div className={cn('flex w-full min-w-0 p-1', FADE_IN)}>{children}</div>
     </div>
   </div>
 );

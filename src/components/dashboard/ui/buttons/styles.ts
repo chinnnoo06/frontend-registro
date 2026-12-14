@@ -8,7 +8,7 @@ export const BUTTON_BASE =
 
 export const BUTTON_SIZE: Record<TButtonSize, string> = {
   sm: 'h-8 gap-1.5 px-3 text-sm',
-  md: 'h-11 px-4 text-sm sm:h-9',
+  md: 'h-9 px-4 text-sm',
   lg: 'h-10 px-6 text-sm',
   xl: 'h-14 rounded-lg px-6 text-base',
 };
