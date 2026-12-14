@@ -1,4 +1,4 @@
-import { HiOutlineClipboardDocumentCheck, HiOutlineMoon, HiOutlinePause, HiOutlinePlay } from 'react-icons/hi2';
+import { ClipboardCheck, Moon, Pause, Play } from 'lucide-react';
 import { PageContent } from '@/components/dashboard/layout/PageContent';
 import { PageHeader } from '@/components/dashboard/layout/PageHeader';
 import { WarningsLegend } from '@/components/dashboard/legal/WarningsLegend';
@@ -8,47 +8,64 @@ import { TeamWeekChart } from '@/components/dashboard/owner/home/TeamWeekChart';
 import { LinkButton } from '@/components/dashboard/ui/buttons/LinkButton';
 import { Card } from '@/components/dashboard/ui/Card';
 import { StatCard } from '@/components/dashboard/ui/StatCard';
+import { DashboardSkeleton } from '@/components/dashboard/ui/skeletons/DashboardSkeleton';
 import { WarningList } from '@/components/dashboard/warnings/WarningList';
+import { useDemoLoading } from '@/hooks/useDemoLoading';
 import { CORRECTIONS } from '@/utils/data/corrections';
 import { TODAY } from '@/utils/data/today';
 import { WARNINGS } from '@/utils/data/warnings';
 import { WORKERS } from '@/utils/data/workers';
+import { FADE_UP, stagger } from '@/utils/motion/variants';
 
-const STAT_ICON = 'size-4.5 lg:size-5';
-
-// /empresa/inicio — panel «ahora».
+// /empresa/inicio — panel «ahora», con la estructura del Dashboard de la referencia.
 export const OwnerHomePage = () => {
+  const loading = useDemoLoading();
   const active = WORKERS.filter((worker) => worker.status === 'active');
   const count = (state: string) => active.filter((worker) => worker.now.state === state).length;
   const pending = CORRECTIONS.filter((correction) => correction.status === 'pending');
 
   return (
     <>
-      <PageHeader label={`${TODAY.long} · ${TODAY.time}`} title="Así va tu gente ahora" description="Se actualiza con cada marca." />
+      <PageHeader
+        title="Así va tu gente ahora"
+        description={`${TODAY.long} · ${TODAY.time}. Se actualiza con cada marca.`}
+        actions={<LinkButton href="/empresa/corte-semanal">Ver corte semanal</LinkButton>}
+      />
       <PageContent>
-        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-          <StatCard label="Trabajando" value={count('working')} caption={`de ${active.length} activos`} icon={<HiOutlinePlay className={STAT_ICON} />} />
-          <StatCard label="En descanso" value={count('on-break')} icon={<HiOutlinePause className={STAT_ICON} />} />
-          <StatCard label="Fuera de turno" value={count('off-shift')} icon={<HiOutlineMoon className={STAT_ICON} />} />
-          <StatCard label="Por aceptar" value={pending.length} caption="solicitudes de corrección pendientes" highlight icon={<HiOutlineClipboardDocumentCheck className={STAT_ICON} />} />
+        {loading ? (
+          <DashboardSkeleton />
+        ) : (
+          <>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard style={stagger(0)} label="Trabajando" value={count('working')} caption={`de ${active.length} activos`} icon={<Play />} hint="Marcaron entrada y no han salido ni están en descanso." />
+          <StatCard style={stagger(1)} label="En descanso" value={count('on-break')} caption="con descanso abierto" icon={<Pause />} hint="Marcaron inicio de descanso y aún no lo terminan." />
+          <StatCard style={stagger(2)} label="Fuera de turno" value={count('off-shift')} caption="sin jornada abierta" icon={<Moon />} hint="No han marcado hoy o ya marcaron su salida." />
+          <StatCard style={stagger(3)} label="Por aceptar" value={pending.length} caption="solicitudes de corrección" highlight icon={<ClipboardCheck />} hint="Correcciones que tu gente pidió y esperan tu respuesta." />
         </div>
 
-        <Card title="Tu gente hoy" description="Estado, desde qué hora, horas de hoy contra su límite y avisos." flush>
-          <TeamNowTable workers={active} warnings={WARNINGS} />
-        </Card>
-
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10">
-          <Card title="Horas de la plantilla esta semana" description={TODAY.week}>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
+          <Card className="lg:col-span-4" title="Horas de la plantilla esta semana" description={`${TODAY.week}. Pasa el cursor por un día para ver el detalle.`}>
             <TeamWeekChart />
           </Card>
-          <Card title="Solicitudes pendientes" action={<LinkButton href="/empresa/correcciones" variant="ghost" size="sm">Ver todas</LinkButton>} flush>
+          <Card
+            className="lg:col-span-3"
+            title="Solicitudes pendientes"
+            description={`Tienes ${pending.length} correcciones por revisar.`}
+            action={<LinkButton href="/empresa/correcciones" variant="outline" size="sm">Ver todas</LinkButton>}
+          >
             <PendingRequestsList requests={pending} />
           </Card>
         </div>
 
-        <Card title="Avisos" footer={<WarningsLegend />} flush>
+        <Card className={FADE_UP} title="Tu gente hoy" description="Estado, desde qué hora, horas de hoy contra su límite y avisos." flush>
+          <TeamNowTable workers={active} warnings={WARNINGS} />
+        </Card>
+
+        <Card title="Avisos" description="Lo que conviene revisar antes de que se convierta en un problema." footer={<WarningsLegend />} flush>
           <WarningList warnings={WARNINGS} />
         </Card>
+          </>
+        )}
       </PageContent>
     </>
   );

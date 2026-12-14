@@ -103,7 +103,7 @@ export const AdminCompanyDetailPage = () => {
               showNote
               renderActions={() => (
                 <IconButton aria-label="Editar la nota" size="sm" onClick={() => setAction('note')}>
-                  <HiOutlinePencil className="size-4 lg:size-4" aria-hidden />
+                  <HiOutlinePencil className="size-4" aria-hidden />
                 </IconButton>
               )}
             />

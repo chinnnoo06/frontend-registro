@@ -10,7 +10,7 @@ type TTermsUpdateModalProps = {
   includeTerms?: boolean;
 };
 
-const LINK = 'font-semibold text-ink underline underline-offset-2';
+const LINK = 'font-semibold text-foreground underline underline-offset-2';
 
 // Modal obligatorio cuando hay una versión nueva del aviso de privacidad o de los términos. No deja usar el panel hasta aceptar.
 export const TermsUpdateModal = ({ open, onAccept, includeTerms = true }: TTermsUpdateModalProps) => (
@@ -22,8 +22,8 @@ export const TermsUpdateModal = ({ open, onAccept, includeTerms = true }: TTerms
     footer={<ActionButton onClick={onAccept}>Aceptar y continuar</ActionButton>}
   >
     <div className="space-y-5">
-      <div className="rounded-lg bg-paper p-5 text-sm leading-relaxed text-ink/85 lg:text-sm">
-        <p className="font-semibold text-ink">Versión 1.1 · 1 de febrero de 2027</p>
+      <div className="rounded-lg bg-paper p-5 text-sm leading-relaxed text-foreground/85">
+        <p className="font-semibold text-foreground">Versión 1.1 · 1 de febrero de 2027</p>
         <ul className="mt-2.5 list-disc space-y-1 ps-5">
           <li>Aclaramos cuánto tiempo guardamos cada registro de jornada.</li>
           <li>Agregamos cómo pedir una copia de tus datos.</li>

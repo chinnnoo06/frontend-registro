@@ -15,17 +15,17 @@ export const CorrectionCard = ({ correction, actions }: TCorrectionCardProps) =>
   <article className="rounded-xl border border-border bg-card p-5">
     <div className="flex items-start justify-between gap-2.5">
       <div>
-        <p className="text-sm font-semibold text-ink lg:text-base">{CORRECTION_KIND[correction.kind]}</p>
-        <p className="text-xs text-lead lg:text-xs">{PUNCH_TYPE[correction.punchType]} del {correction.date} · {correction.sentAt}</p>
+        <p className="text-sm font-semibold text-foreground">{CORRECTION_KIND[correction.kind]}</p>
+        <p className="text-xs text-muted-foreground">{PUNCH_TYPE[correction.punchType]} del {correction.date} · {correction.sentAt}</p>
       </div>
       <StatusBadge tone={CORRECTION_STATUS[correction.status].tone}>{CORRECTION_STATUS[correction.status].label}</StatusBadge>
     </div>
     <div className="mt-5">
       <CorrectionChange correction={correction} size="lg" />
     </div>
-    {correction.note && <p className="mt-2.5 text-sm text-lead lg:text-sm">«{correction.note}»</p>}
+    {correction.note && <p className="mt-2.5 text-sm text-muted-foreground">«{correction.note}»</p>}
     {correction.answer && (
-      <p className="mt-2.5 rounded-lg bg-paper p-2.5 text-sm text-ink lg:text-sm">
+      <p className="mt-2.5 rounded-lg bg-paper p-2.5 text-sm text-foreground">
         <span className="font-semibold">{correction.origin === 'owner' ? 'Tu comentario' : 'Motivo del rechazo'}:</span> {correction.answer}
       </p>
     )}

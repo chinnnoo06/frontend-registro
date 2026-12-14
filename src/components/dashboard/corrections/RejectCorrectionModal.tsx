@@ -1,3 +1,4 @@
+import { toast } from 'sonner';
 import type { TCorrection } from '@/types/correction';
 import { ActionButton } from '../ui/buttons/ActionButton';
 import { TextAreaField } from '../ui/form/TextAreaField';
@@ -19,7 +20,7 @@ export const RejectCorrectionModal = ({ correction, onClose }: TRejectCorrection
     footer={
       <>
         <ActionButton variant="outline" onClick={onClose}>Cancelar</ActionButton>
-        <ActionButton variant="secondary" onClick={onClose}>Rechazar solicitud</ActionButton>
+        <ActionButton variant="danger" onClick={() => { toast.success("Rechazaste la solicitud", { description: "Le avisamos al trabajador con tu motivo." }); onClose(); }}>Rechazar solicitud</ActionButton>
       </>
     }
   >

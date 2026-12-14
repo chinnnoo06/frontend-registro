@@ -41,7 +41,7 @@ export const RegisterPage = () => {
     return (
       <AuthResult tone="mail" title="Revisa tu correo para confirmar tu cuenta" actions={<LinkButton href="/iniciar-sesion" variant="outline" size="lg" width="full">Ir a iniciar sesión</LinkButton>}>
         <p>
-          Te mandamos un enlace a <strong className="font-semibold text-ink">laura@transportesdelbajio.mx</strong>. Al confirmarlo, revisamos los datos de tu empresa y te avisamos cuando quede lista para operar.
+          Te mandamos un enlace a <strong className="font-semibold text-foreground">laura@transportesdelbajio.mx</strong>. Al confirmarlo, revisamos los datos de tu empresa y te avisamos cuando quede lista para operar.
         </p>
       </AuthResult>
     );

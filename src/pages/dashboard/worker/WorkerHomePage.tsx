@@ -1,6 +1,6 @@
 import { useOutletContext } from 'react-router';
 import { WarningsLegend } from '@/components/dashboard/legal/WarningsLegend';
-import { SectionTitle } from '@/components/dashboard/ui/SectionTitle';
+import { Card } from '@/components/dashboard/ui/Card';
 import { WarningList } from '@/components/dashboard/warnings/WarningList';
 import { PunchClock } from '@/components/dashboard/worker/home/PunchClock';
 import { RemainingHours } from '@/components/dashboard/worker/home/RemainingHours';
@@ -16,21 +16,22 @@ export const WorkerHomePage = () => {
   if (appState === 'suspended') return <WorkerStateScreen appState="suspended" />;
 
   return (
-    <div className="space-y-5">
-      <div>
-        <p className="text-sm text-lead lg:text-sm">{TODAY.long}</p>
-        <SectionTitle>Hola, Héctor</SectionTitle>
+    <div className="space-y-4">
+      <div className="mb-2">
+        <h1 className="text-2xl font-bold tracking-tight">Hola, Héctor</h1>
+        <p className="text-muted-foreground">{TODAY.long}. Aquí marcas tu entrada, descansos y salida.</p>
       </div>
       {appState !== 'normal' && <WorkerStateScreen appState={appState} />}
-      <PunchClock appState={appState} />
-      <RemainingHours />
-      <section className="overflow-hidden rounded-xl border border-border bg-card">
-        <div className="px-5 pt-5">
-          <SectionTitle as="h2" size="card">Tus avisos</SectionTitle>
+      {/* En celular, una columna; en escritorio, el reloj a la izquierda y el resumen a la derecha. */}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
+        <PunchClock appState={appState} />
+        <div className="space-y-4">
+          <RemainingHours />
+          <Card title="Tus avisos" description="Lo que conviene que sepas de tus horas." footer={<WarningsLegend />} flush>
+            <WarningList warnings={MY_WARNINGS} variant="compact" />
+          </Card>
         </div>
-        <WarningList warnings={MY_WARNINGS} variant="compact" />
-        <WarningsLegend className="border-t border-border px-5 py-2.5" />
-      </section>
+      </div>
     </div>
   );
 };

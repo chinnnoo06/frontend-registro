@@ -10,13 +10,13 @@ export const RemainingHours = () => (
   <section className="grid grid-cols-2 gap-2.5">
     {ROWS.map((row) => (
       <div key={row.label} className="rounded-xl border border-border bg-card p-5">
-        <p className="text-xs text-lead lg:text-xs">{row.label}</p>
-        <p className="mt-1 text-xl font-bold text-ink tabular-nums lg:text-xl">
+        <p className="text-xs text-muted-foreground">{row.label}</p>
+        <p className="mt-1 text-xl font-bold text-foreground tabular-nums">
           {row.done}
-          <span className="text-sm font-normal text-lead lg:text-sm"> / {row.limit}</span>
+          <span className="text-sm font-normal text-muted-foreground"> / {row.limit}</span>
         </p>
         <ProgressBar value={row.value} tone={row.value >= 85 ? 'alert' : 'ink'} label={`Horas de ${row.label.toLowerCase()} contra el límite`} className="mt-2.5" />
-        <p className="mt-2.5 text-xs text-lead lg:text-xs">Te faltan <span className="font-semibold text-ink tabular-nums">{row.left}</span></p>
+        <p className="mt-2.5 text-xs text-muted-foreground">Te faltan <span className="font-semibold text-foreground tabular-nums">{row.left}</span></p>
       </div>
     ))}
   </section>

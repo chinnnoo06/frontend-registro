@@ -1,75 +1,80 @@
-import type { IconType } from 'react-icons';
 import {
-  HiOutlineBell,
-  HiOutlineBookOpen,
-  HiOutlineBuildingOffice2,
-  HiOutlineCalendarDays,
-  HiOutlineClipboardDocumentCheck,
-  HiOutlineClock,
-  HiOutlineCreditCard,
-  HiOutlineHome,
-  HiOutlineLink,
-  HiOutlineQueueList,
-  HiOutlineScale,
-  HiOutlineUserCircle,
-  HiOutlineUsers,
-} from 'react-icons/hi2';
+  Bell,
+  BookText,
+  Building2,
+  CalendarDays,
+  ClipboardCheck,
+  ClipboardList,
+  Clock,
+  CreditCard,
+  History,
+  LayoutDashboard,
+  Link2,
+  Scale,
+  UserCog,
+  UserRound,
+  Users,
+  Wallet,
+} from 'lucide-react';
+import type { TNavGroup } from '@/types/navigation';
 import { CORRECTIONS } from '@/utils/data/corrections';
-import { OWNER_NOTIFICATIONS } from '@/utils/data/notifications';
-
-// Menús de cada panel. El contador sale de los datos de ejemplo.
-
-export type TNavItem = { label: string; href: string; icon: IconType; count?: number };
-export type TNavGroup = { label: string; items: TNavItem[] };
+import { OWNER_NOTIFICATIONS, WORKER_NOTIFICATIONS } from '@/utils/data/notifications';
 
 const pendingCorrections = CORRECTIONS.filter((correction) => correction.status === 'pending').length;
-const unreadOwner = OWNER_NOTIFICATIONS.filter((notification) => !notification.read).length;
+const ownerUnread = OWNER_NOTIFICATIONS.filter((notification) => !notification.read).length;
+const workerUnread = WORKER_NOTIFICATIONS.filter((notification) => !notification.read).length;
 
 export const OWNER_NAV: TNavGroup[] = [
   {
-    label: 'Operación',
+    title: 'Operación',
     items: [
-      { label: 'Inicio', href: '/empresa/inicio', icon: HiOutlineHome },
-      { label: 'Trabajadores', href: '/empresa/trabajadores', icon: HiOutlineUsers },
-      { label: 'Corte semanal', href: '/empresa/corte-semanal', icon: HiOutlineCalendarDays },
-      { label: 'Correcciones', href: '/empresa/correcciones', icon: HiOutlineClipboardDocumentCheck, count: pendingCorrections },
-      { label: 'Avisos legales', href: '/empresa/avisos-legales', icon: HiOutlineScale },
-      { label: 'Bitácora', href: '/empresa/bitacora', icon: HiOutlineQueueList },
-      { label: 'Notificaciones', href: '/empresa/notificaciones', icon: HiOutlineBell, count: unreadOwner },
+      { title: 'Inicio', url: '/empresa/inicio', icon: LayoutDashboard },
+      { title: 'Trabajadores', url: '/empresa/trabajadores', icon: Users },
+      { title: 'Corte semanal', url: '/empresa/corte-semanal', icon: Wallet },
+      { title: 'Correcciones', url: '/empresa/correcciones', icon: ClipboardCheck, badge: pendingCorrections ? String(pendingCorrections) : undefined },
+      { title: 'Avisos legales', url: '/empresa/avisos-legales', icon: Scale },
+      { title: 'Bitácora', url: '/empresa/bitacora', icon: BookText },
+      { title: 'Notificaciones', url: '/empresa/notificaciones', icon: Bell, badge: ownerUnread ? String(ownerUnread) : undefined },
     ],
   },
   {
-    label: 'Tu empresa',
+    title: 'Tu empresa',
     items: [
-      { label: 'Datos', href: '/empresa/datos', icon: HiOutlineBuildingOffice2 },
-      { label: 'Mi plan', href: '/empresa/plan', icon: HiOutlineCreditCard },
-      { label: 'Mi perfil', href: '/empresa/perfil', icon: HiOutlineUserCircle },
+      { title: 'Datos', url: '/empresa/datos', icon: Building2 },
+      { title: 'Mi plan', url: '/empresa/plan', icon: CreditCard },
+      { title: 'Mi perfil', url: '/empresa/perfil', icon: UserCog },
     ],
   },
 ];
 
 export const ADMIN_NAV: TNavGroup[] = [
   {
-    label: 'Administración',
+    title: 'Administración',
     items: [
-      { label: 'Empresas', href: '/admin/empresas', icon: HiOutlineBuildingOffice2 },
-      { label: 'Invitaciones', href: '/admin/invitaciones', icon: HiOutlineLink },
-      { label: 'Mi cuenta', href: '/admin/mi-cuenta', icon: HiOutlineUserCircle },
+      { title: 'Empresas', url: '/admin/empresas', icon: Building2 },
+      { title: 'Invitaciones', url: '/admin/invitaciones', icon: Link2 },
+      { title: 'Mi cuenta', url: '/admin/mi-cuenta', icon: UserCog },
     ],
   },
 ];
 
-export const WORKER_NAV: TNavItem[] = [
-  { label: 'Hoy', href: '/trabajador', icon: HiOutlineClock },
-  { label: 'Semana', href: '/trabajador/semana', icon: HiOutlineCalendarDays },
-  { label: 'Historial', href: '/trabajador/historial', icon: HiOutlineBookOpen },
-  { label: 'Correcciones', href: '/trabajador/correcciones', icon: HiOutlineClipboardDocumentCheck },
-  { label: 'Perfil', href: '/trabajador/perfil', icon: HiOutlineUserCircle },
+export const WORKER_NAV: TNavGroup[] = [
+  {
+    title: 'Mi jornada',
+    items: [
+      { title: 'Hoy', url: '/trabajador', icon: Clock },
+      { title: 'Semana', url: '/trabajador/semana', icon: CalendarDays },
+      { title: 'Historial', url: '/trabajador/historial', icon: History },
+      { title: 'Correcciones', url: '/trabajador/correcciones', icon: ClipboardList },
+      { title: 'Notificaciones', url: '/trabajador/notificaciones', icon: Bell, badge: workerUnread ? String(workerUnread) : undefined },
+      { title: 'Perfil', url: '/trabajador/perfil', icon: UserRound },
+    ],
+  },
 ];
 
-/** Sección del menú que corresponde a la ruta actual (la de href más largo que coincide). */
+/** Encuentra el título de la sección actual (para el buscador y los títulos de la pestaña). */
 export const findNavItem = (groups: TNavGroup[], pathname: string) =>
   groups
     .flatMap((group) => group.items)
-    .sort((a, b) => b.href.length - a.href.length)
-    .find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
+    .sort((a, b) => b.url.length - a.url.length)
+    .find((item) => pathname === item.url || pathname.startsWith(`${item.url}/`));

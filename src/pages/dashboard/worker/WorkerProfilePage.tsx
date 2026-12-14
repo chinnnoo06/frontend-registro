@@ -12,12 +12,14 @@ export const WorkerProfilePage = () => {
 
   return (
     <>
-      <WorkerPageTitle>Mi perfil</WorkerPageTitle>
+      <WorkerPageTitle description="Tus datos los registra tu patrón. Si algo está mal, pídele que lo corrija.">Mi perfil</WorkerPageTitle>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
       <WorkerProfileCard worker={worker} />
-      <p className="mt-5 text-sm text-lead lg:text-sm">Aceptaste el aviso de privacidad, versión 1.0, el 2 ene 2027.</p>
-      <div className="mt-5 space-y-2.5">
+      <div className="space-y-3">
+      <p className="text-sm text-muted-foreground">Aceptaste el aviso de privacidad, versión 1.0, el 2 ene 2027.</p>
         <ActionButton variant="outline" size="lg" width="full"><HiOutlineArrowDownTray className={BUTTON_ICON} aria-hidden /> Instala Jormenda</ActionButton>
         <LinkButton href="/iniciar-sesion" variant="ghost" size="lg" width="full"><HiOutlineArrowRightOnRectangle className={BUTTON_ICON} aria-hidden /> Cerrar sesión</LinkButton>
+      </div>
       </div>
     </>
   );

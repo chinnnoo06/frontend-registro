@@ -34,14 +34,14 @@ export const ServicePeriodsTable = ({ periods, renderActions, showNote = false }
       {periods.map((period) => {
         const voided = period.status === 'Anulado';
         return (
-          <TableRow key={period.id} className={voided ? 'text-lead' : ''}>
-            <TableCell className={`font-semibold ${voided ? 'line-through' : ''}`}>{period.plan}</TableCell>
+          <TableRow key={period.id} className={voided ? 'text-muted-foreground' : ''}>
+            <TableCell className={`font-medium ${voided ? 'line-through' : ''}`}>{period.plan}</TableCell>
             <TableCell>{period.kind}</TableCell>
             <TableCell className={voided ? 'line-through' : ''}>{period.start} – {period.end}</TableCell>
             <TableCell align="end">{period.months}</TableCell>
             <TableCell align="end" className={voided ? 'line-through' : ''}>{period.amount}</TableCell>
             <TableCell><StatusBadge tone={STATUS_TONE[period.status]}>{period.status}</StatusBadge></TableCell>
-            {showNote && <TableCell wrap className="min-w-48 text-lead">{period.note ?? '—'}</TableCell>}
+            {showNote && <TableCell wrap className="min-w-48 text-muted-foreground">{period.note ?? '—'}</TableCell>}
             {renderActions && <TableCell align="end">{renderActions(period)}</TableCell>}
           </TableRow>
         );

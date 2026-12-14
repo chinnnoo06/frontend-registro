@@ -1,22 +1,41 @@
 import { useState } from 'react';
 import { Outlet, useSearchParams } from 'react-router';
+import { Bell, CreditCard, UserCog } from 'lucide-react';
+import { DashboardShell } from '@/components/dashboard/layout/DashboardShell';
 import { PreviewMenu } from '@/components/dashboard/layout/PreviewMenu';
-import { Sidebar } from '@/components/dashboard/layout/Sidebar';
-import { TopBar } from '@/components/dashboard/layout/TopBar';
-import { UserMenu } from '@/components/dashboard/layout/UserMenu';
 import { OWNER_NAV } from '@/components/dashboard/layout/navigation';
 import { TermsUpdateModal } from '@/components/dashboard/legal/TermsUpdateModal';
 import { PlanSidebarCard } from '@/components/dashboard/service/PlanSidebarCard';
 import { ServiceBanner } from '@/components/dashboard/service/ServiceBanner';
+import { useDashboardFont } from '@/hooks/useDashboardFont';
 import type { TOwnerOutletContext, TServiceBannerState } from '@/types/layout';
+import type { TSessionUser } from '@/types/navigation';
 import { COMPANY, OWNER } from '@/utils/data/company';
-import { OWNER_NOTIFICATIONS } from '@/utils/data/notifications';
+import { WORKERS } from '@/utils/data/workers';
 
 // Estados de ejemplo del panel (?servicio=gracia | vencido, ?aviso-nuevo=1). Por defecto, el servicio está por vencer.
 const SERVICE_STATES: Record<string, TServiceBannerState> = { gracia: 'grace', vencido: 'expired' };
 
+const USER: TSessionUser = {
+  name: OWNER.name,
+  email: OWNER.email,
+  initials: OWNER.initials,
+  links: [
+    { title: 'Mi perfil', url: '/empresa/perfil', icon: UserCog },
+    { title: 'Mi plan', url: '/empresa/plan', icon: CreditCard },
+    { title: 'Notificaciones', url: '/empresa/notificaciones', icon: Bell },
+  ],
+  logoutUrl: '/iniciar-sesion',
+};
+
+const PEOPLE = WORKERS.filter((worker) => worker.status === 'active').map((worker) => ({
+  name: worker.name,
+  detail: worker.position,
+  url: `/empresa/trabajadores/${worker.id}`,
+}));
+
 export const OwnerLayout = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
+  useDashboardFont();
   const [params] = useSearchParams();
   const [termsAccepted, setTermsAccepted] = useState(false);
 
@@ -24,35 +43,27 @@ export const OwnerLayout = () => {
   const context: TOwnerOutletContext = { readOnly: service === 'expired' };
 
   return (
-    <div className="flex min-h-dvh bg-paper font-fira text-ink">
-      <Sidebar
-        groups={OWNER_NAV}
-        homeHref="/empresa/inicio"
-        context={{ initials: COMPANY.initials, title: COMPANY.tradeName, subtitle: COMPANY.industry }}
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        footer={
-          <>
-            <PlanSidebarCard />
-            <UserMenu name={OWNER.name} detail="Dueña" initials={OWNER.initials} profileHref="/empresa/perfil" logoutHref="/iniciar-sesion" />
-          </>
-        }
-      />
-      <div className="min-w-0 flex-1">
-        <TopBar
-          groups={OWNER_NAV}
-          section="Panel"
-          homeHref="/empresa/inicio"
-          onOpenMenu={() => setMenuOpen(true)}
-          notifications={{ href: '/empresa/notificaciones', unread: OWNER_NOTIFICATIONS.filter((notification) => !notification.read).length }}
-        />
-        <ServiceBanner state={service} />
-        <main>
-          <Outlet context={context} />
-        </main>
-      </div>
+    <>
+      <DashboardShell
+        nav={OWNER_NAV}
+        context={{
+          name: COMPANY.tradeName,
+          detail: `${COMPANY.industry} · Plan Pyme`,
+          initials: COMPANY.initials,
+          links: [
+            { title: 'Datos de la empresa', url: '/empresa/datos' },
+            { title: 'Mi plan', url: '/empresa/plan' },
+          ],
+        }}
+        user={USER}
+        people={PEOPLE}
+        sidebarFooter={<PlanSidebarCard />}
+        banner={<ServiceBanner state={service} />}
+      >
+        <Outlet context={context} />
+      </DashboardShell>
       <TermsUpdateModal open={params.get('aviso-nuevo') === '1' && !termsAccepted} onAccept={() => setTermsAccepted(true)} />
       <PreviewMenu />
-    </div>
+    </>
   );
 };

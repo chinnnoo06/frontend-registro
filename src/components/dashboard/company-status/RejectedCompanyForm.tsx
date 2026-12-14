@@ -5,7 +5,7 @@ import { OptionCards } from '../ui/form/OptionCards';
 import { SelectField } from '../ui/form/SelectField';
 import { TextField } from '../ui/form/TextField';
 
-const ICON = 'size-4.5 lg:size-5';
+const ICON = 'size-4.5';
 
 // Corregir los datos que rechazamos y reenviar la empresa a revisión.
 export const RejectedCompanyForm = () => (
@@ -14,8 +14,8 @@ export const RejectedCompanyForm = () => (
       legend="Tipo de persona"
       name="personType"
       options={[
-        { value: 'moral', title: 'Persona moral', detail: 'S.A., S. de R.L., etc.', icon: <HiOutlineBuildingOffice2 className="size-5 lg:size-5" /> },
-        { value: 'fisica', title: 'Persona física', detail: 'Con actividad empresarial', icon: <HiOutlineUser className="size-5 lg:size-5" /> },
+        { value: 'moral', title: 'Persona moral', detail: 'S.A., S. de R.L., etc.', icon: <HiOutlineBuildingOffice2 className="size-5" /> },
+        { value: 'fisica', title: 'Persona física', detail: 'Con actividad empresarial', icon: <HiOutlineUser className="size-5" /> },
       ]}
     />
     <TextField label="Razón social" size="lg" defaultValue="Ferretería El Clavo de Puebla, S.A. de C.V." icon={<HiOutlineBuildingOffice2 className={ICON} />} />

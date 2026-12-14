@@ -29,17 +29,17 @@ export const WeekTable = ({ days, totals, limits }: TWeekTableProps) => (
       {days.map((day) => (
         <TableRow key={day.date}>
           <TableCell>
-            <span className="font-semibold text-ink">{day.day}</span> <span className="text-lead">{day.date}</span>
-            {day.isRestDay && <span className="ms-2.5 text-xs text-lead lg:text-xs">Descanso</span>}
+            <span className="font-semibold text-foreground">{day.day}</span> <span className="text-muted-foreground">{day.date}</span>
+            {day.isRestDay && <span className="ms-2.5 text-xs text-muted-foreground">Descanso</span>}
           </TableCell>
           <TableCell>
-            {day.toReview ? <StatusBadge tone="alert">A revisar</StatusBadge> : <span className="text-lead">{day.dayType}</span>}
+            {day.toReview ? <StatusBadge tone="alert">A revisar</StatusBadge> : <span className="text-muted-foreground">{day.dayType}</span>}
           </TableCell>
           <TableCell align="end" className="font-semibold">{day.worked}</TableCell>
           <TableCell align="end">{day.ordinary}</TableCell>
-          <TableCell align="end" className={day.double !== '0:00' && day.double !== '—' ? 'font-semibold' : 'text-lead'}>{day.double}</TableCell>
-          <TableCell align="end" className={day.triple !== '0:00' && day.triple !== '—' ? 'font-semibold text-alert' : 'text-lead'}>{day.triple}</TableCell>
-          <TableCell align="end" className="text-lead">{day.breaks}</TableCell>
+          <TableCell align="end" className={day.double !== '0:00' && day.double !== '—' ? 'font-semibold' : 'text-muted-foreground'}>{day.double}</TableCell>
+          <TableCell align="end" className={day.triple !== '0:00' && day.triple !== '—' ? 'font-semibold text-alert' : 'text-muted-foreground'}>{day.triple}</TableCell>
+          <TableCell align="end" className="text-muted-foreground">{day.breaks}</TableCell>
         </TableRow>
       ))}
     </tbody>
@@ -47,8 +47,8 @@ export const WeekTable = ({ days, totals, limits }: TWeekTableProps) => (
       <tr className="bg-paper font-semibold">
         <td className="px-5 py-2.5" colSpan={2}>Total de la semana</td>
         <td className="px-5 py-2.5 text-end">{totals.worked}</td>
-        <td className="px-5 py-2.5 text-end">{totals.ordinary}{limits && <span className="font-normal text-lead"> / {limits.ordinary}</span>}</td>
-        <td className="px-5 py-2.5 text-end">{totals.double}{limits && <span className="font-normal text-lead"> / {limits.double}</span>}</td>
+        <td className="px-5 py-2.5 text-end">{totals.ordinary}{limits && <span className="font-normal text-muted-foreground"> / {limits.ordinary}</span>}</td>
+        <td className="px-5 py-2.5 text-end">{totals.double}{limits && <span className="font-normal text-muted-foreground"> / {limits.double}</span>}</td>
         <td className="px-5 py-2.5 text-end">{totals.triple}</td>
         <td className="px-5 py-2.5 text-end">{totals.breaks}</td>
       </tr>

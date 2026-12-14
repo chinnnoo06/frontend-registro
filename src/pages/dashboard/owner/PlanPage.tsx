@@ -1,31 +1,42 @@
-import { PageContent } from '@/components/dashboard/layout/PageContent';
-import { PageHeader } from '@/components/dashboard/layout/PageHeader';
 import { PlanSummaryCard } from '@/components/dashboard/owner/company/PlanSummaryCard';
 import { ServicePeriodsTable } from '@/components/dashboard/owner/company/ServicePeriodsTable';
-import { Card } from '@/components/dashboard/ui/Card';
+import { OWNER_SETTINGS_NAV } from '@/components/dashboard/owner/ownerSettingsNav';
+import { ContentSection } from '@/components/dashboard/settings/ContentSection';
+import { SettingsLayout } from '@/components/dashboard/settings/SettingsLayout';
+import { cn } from '@/utils/cn';
 import { PLANS } from '@/utils/data/catalogs';
 import { PLAN, SERVICE_PERIODS } from '@/utils/data/company';
 
 // /empresa/plan
 export const PlanPage = () => (
-  <>
-    <PageHeader title="Mi plan" />
-    <PageContent>
+  <SettingsLayout title="Ajustes" description="Tu perfil, los datos de tu empresa y tu plan." nav={OWNER_SETTINGS_NAV}>
+    <ContentSection title="Mi plan" description="Cuántos trabajadores puedes tener y hasta cuándo está pagado tu servicio." wide>
       <PlanSummaryCard />
-      <Card title="Historial de periodos" flush>
+    </ContentSection>
+    <ContentSection title="Historial de periodos" description="Cada renovación, alta o cambio de plan que has hecho." wide>
+      <div className="overflow-hidden rounded-md border [&>div]:border-t-0">
         <ServicePeriodsTable periods={SERVICE_PERIODS} />
-      </Card>
-      <Card title="Planes" footer={<p className="text-xs text-lead lg:text-sm">Precios en pesos mexicanos, más IVA en caso de requerir factura.</p>}>
-        <div className="grid gap-5 sm:grid-cols-3">
-          {PLANS.map((plan) => (
-            <div key={plan.name} className={`rounded-xl border p-5 ${plan.name === PLAN.name ? 'border-ink ring-1 ring-ink' : 'border-border'}`}>
-              <p className="text-sm font-semibold text-ink lg:text-base">{plan.name}{plan.name === PLAN.name && <span className="ms-2.5 text-xs font-semibold text-red-stamp lg:text-xs">Tu plan</span>}</p>
-              <p className="mt-2.5 text-2xl font-bold text-ink tabular-nums lg:text-[1.75rem]">{plan.price}<span className="text-sm font-normal text-lead lg:text-sm"> al mes</span></p>
-              <p className="mt-1 text-sm text-lead lg:text-sm">Hasta {plan.workers} trabajadores</p>
+      </div>
+    </ContentSection>
+    <ContentSection title="Planes" description="Precios en pesos mexicanos al mes, más IVA si requieres factura." wide>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {PLANS.map((plan) => {
+          const current = plan.name === PLAN.name;
+          return (
+            <div key={plan.name} className={cn('rounded-xl border bg-card p-6 shadow-sm transition-colors', current ? 'border-primary ring-1 ring-primary' : 'hover:border-foreground/20')}>
+              <p className="flex items-center justify-between font-semibold">
+                {plan.name}
+                {current && <span className="text-xs font-medium text-primary">Tu plan</span>}
+              </p>
+              <p className="cifra mt-3 text-2xl font-bold">
+                {plan.price}
+                <span className="text-sm font-normal text-muted-foreground"> al mes</span>
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">Hasta {plan.workers} trabajadores</p>
             </div>
-          ))}
-        </div>
-      </Card>
-    </PageContent>
-  </>
+          );
+        })}
+      </div>
+    </ContentSection>
+  </SettingsLayout>
 );

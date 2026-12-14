@@ -8,8 +8,8 @@ const STEPS = [
 
 const DOT = {
   done: 'bg-active text-card',
-  current: 'border-2 border-ink bg-card text-ink ring-4 ring-bone',
-  next: 'border border-border bg-paper text-lead',
+  current: 'border-2 border-ink bg-card text-foreground ring-4 ring-bone',
+  next: 'border border-border bg-paper text-muted-foreground',
 } as const;
 
 // Línea de tiempo de la empresa en revisión.
@@ -21,14 +21,14 @@ export const ReviewTimeline = () => (
           <span aria-hidden className={`absolute top-10 left-[1.1875rem] h-[calc(100%-2.75rem)] w-0.5 rounded ${state === 'done' ? 'bg-active' : 'bg-border'}`} />
         )}
         <span className={`grid size-10 shrink-0 place-items-center rounded-full ${DOT[state]}`}>
-          <Icon className="size-4.5 lg:size-5" aria-hidden />
+          <Icon className="size-4.5" aria-hidden />
         </span>
         <div className="pt-1">
-          <p className="flex flex-wrap items-center gap-2.5 text-sm font-semibold text-ink lg:text-base">
+          <p className="flex flex-wrap items-center gap-2.5 text-sm font-semibold text-foreground">
             {title}
-            {state === 'current' && <span className="rounded-full bg-bone px-2.5 py-1 text-xs font-semibold text-lead lg:text-xs">Ahora</span>}
+            {state === 'current' && <span className="rounded-full bg-bone px-2.5 py-1 text-xs font-semibold text-muted-foreground">Ahora</span>}
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-lead tabular-nums lg:text-sm">{detail}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground tabular-nums">{detail}</p>
         </div>
       </li>
     ))}

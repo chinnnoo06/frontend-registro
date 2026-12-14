@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 @custom-variant hover (&:hover);
 
 /* Fuentes locales (src/assets/fonts). DM Sans variable: un solo archivo cubre todos los pesos (100–1000).
@@ -53,27 +56,177 @@
   src: url("./assets/fonts/fira-sans-latin-700-normal.woff2") format("woff2");
 }
 
+/*
+ * Paleta del manual de identidad de Jormenda (los HEX del modo claro son los del manual y no cambian):
+ *   Rojo Sello #C4202B · Rojo oscuro #9E1822 · Tinta #211A1C · Papel #FBF9F6 · Hueso #F1ECE6
+ *   Plomo #6A6360 · Borde #DDD5CC · Vigente #1E7A4C · Aviso #A35A00 · blanco en tarjetas.
+ * El modo oscuro deriva de la misma paleta (Tinta de fondo, Hueso de texto, Rojo Sello igual).
+ * El rojo nunca significa error: las alertas y errores van en ámbar (Aviso).
+ * Los nombres de shadcn/ui (background, primary, sidebar…) apuntan a esta paleta.
+ */
+:root {
+  --radius: 0.625rem;
+
+  --red-stamp: #c4202b;
+  --dark-red-stamp: #9e1822;
+  --ink: #211a1c;
+  --paper: #fbf9f6;
+  --bone: #f1ece6;
+  --lead: #6a6360;
+  --line: #ddd5cc;
+  --active: #1e7a4c;
+  --alert: #a35a00;
+
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --popover: #ffffff;
+  --sidebar: var(--paper);
+  --input: var(--line);
+  --ring: #b3aaa4;
+}
+
+.dark {
+  --red-stamp: #c4202b;
+  --dark-red-stamp: #9e1822;
+  --ink: #f1ece6;
+  --paper: #171213;
+  --bone: #2a2324;
+  --lead: #a89f9b;
+  --line: #3a3133;
+  --active: #46a877;
+  --alert: #d99434;
+
+  --background: #1c1718;
+  --foreground: var(--ink);
+  --card: #211b1c;
+  --popover: #262021;
+  --sidebar: #141011;
+  --input: #463c3e;
+  --ring: #6a6360;
+}
+
 @theme inline {
   --breakpoint-small: 400px;
 
-  /*declrar los colores usados, estos si son los que se van a usar en el proyecto: */
-  --color-red-stamp: #C4202B; /*principal*/
-  --color-ink: #211A1C; /*texto y apoyo */
-  --color-paper: #FBF9F6; /*fondo blanco*/
-  --color-bone: #F1ECE6; /*superficie*/
-  --color-lead: #6A6360; /*texto secundario*/
-  --color-border: #DDD5CC; /*bordes y separadores*/
-  --color-active: #1E7A4C; /*estado activo*/
-  --color-alert: #A35A00; /*estado alerta*/
-  --color-dark-red-stamp: #9E1822; /*hover y precionado*/
-  --color-card: #FFFFFF; /*tarjetas, campos y menús del dashboard (manual: blanco sobre papel)*/
+  /* Colores del proyecto (manual de identidad). En oscuro cambian solos con las variables de arriba. */
+  --color-red-stamp: var(--red-stamp); /*principal*/
+  --color-dark-red-stamp: var(--dark-red-stamp); /*hover y presionado*/
+  --color-ink: var(--ink); /*texto y apoyo*/
+  --color-paper: var(--paper); /*fondo*/
+  --color-bone: var(--bone); /*superficie*/
+  --color-lead: var(--lead); /*texto secundario*/
+  --color-border: var(--line); /*bordes y separadores*/
+  --color-active: var(--active); /*estado activo*/
+  --color-alert: var(--alert); /*estado alerta y errores*/
+  --color-snow: #ffffff; /*texto sobre rojo, igual en los dos temas*/
 
-  /*declarar las fuentes usadas, por ejemplo: */
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Nombres de shadcn/ui, sobre la misma paleta. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--red-stamp);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--bone);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--bone);
+  --color-muted-foreground: var(--lead);
+  --color-accent: var(--bone);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--alert);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--red-stamp);
+  --color-chart-2: var(--ink);
+  --color-chart-3: var(--alert);
+  --color-chart-4: var(--active);
+  --color-chart-5: var(--lead);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--ink);
+  --color-sidebar-primary: var(--ink);
+  --color-sidebar-primary-foreground: var(--paper);
+  --color-sidebar-accent: var(--bone);
+  --color-sidebar-accent-foreground: var(--ink);
+  --color-sidebar-border: var(--line);
+  --color-sidebar-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif; /*landing*/
   --font-fira: "Fira Sans", "Segoe UI", Arial, sans-serif; /*dashboard (manual de identidad)*/
 }
 
-html,
-body {
-  overflow-x: clip;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  html {
+    @apply overflow-x-hidden;
+  }
+
+  body {
+    @apply min-h-svh w-full bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar;
+  }
+
+  body[data-scroll-locked] {
+    overflow: unset !important;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* En celular, 16 px en campos evita el zoom automático de iOS. */
+  @media screen and (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* Horas y cifras: siempre tabulares (manual). */
+@utility cifra {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility faded-bottom {
+  @apply after:pointer-events-none after:absolute after:inset-s-0 after:bottom-0 after:hidden after:h-32 after:w-full after:rounded-b-2xl after:bg-[linear-gradient(180deg,transparent_10%,var(--background)_70%)] md:after:block;
+}
+
+.CollapsibleContent {
+  overflow: hidden;
+}
+.CollapsibleContent[data-state="open"] {
+  animation: collapsible-down 200ms ease-out;
+}
+.CollapsibleContent[data-state="closed"] {
+  animation: collapsible-up 200ms ease-out;
+}
+@keyframes collapsible-down {
+  from { height: 0; }
+  to { height: var(--radix-collapsible-content-height); }
+}
+@keyframes collapsible-up {
+  from { height: var(--radix-collapsible-content-height); }
+  to { height: 0; }
 }

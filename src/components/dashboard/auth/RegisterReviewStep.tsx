@@ -12,7 +12,7 @@ const SUMMARY = [
   { step: 1, label: 'Dueño', value: 'Laura Hernández', detail: 'laura@transportesdelbajio.mx · 477 118 2045' },
 ];
 
-const LINK = 'font-semibold text-ink underline underline-offset-2';
+const LINK = 'font-semibold text-foreground underline underline-offset-2';
 
 // Paso 3 del registro: resumen y aceptación del aviso de privacidad y los términos.
 export const RegisterReviewStep = ({ onEdit }: TRegisterReviewStepProps) => (
@@ -22,10 +22,10 @@ export const RegisterReviewStep = ({ onEdit }: TRegisterReviewStepProps) => (
         <div key={label} className="flex items-start justify-between gap-5 p-5">
           <div className="min-w-0">
             <SectionLabel>{label}</SectionLabel>
-            <p className="mt-1 text-sm font-semibold text-ink lg:text-base">{value}</p>
-            <p className="text-xs text-lead tabular-nums lg:text-sm">{detail}</p>
+            <p className="mt-1 text-sm font-semibold text-foreground">{value}</p>
+            <p className="text-xs text-muted-foreground tabular-nums">{detail}</p>
           </div>
-          <button type="button" onClick={() => onEdit(step)} className="cursor-pointer text-sm font-semibold text-red-stamp hover:underline lg:text-sm">
+          <button type="button" onClick={() => onEdit(step)} className="cursor-pointer text-sm font-semibold text-red-stamp hover:underline">
             Editar
           </button>
         </div>

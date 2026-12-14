@@ -6,5 +6,5 @@ type TWarningsLegendProps = {
 
 // Leyenda fija que acompaña a todo aviso.
 export const WarningsLegend = ({ className = '' }: TWarningsLegendProps) => (
-  <p className={`text-xs text-lead lg:text-sm ${className}`}>{WARNINGS_LEGEND}</p>
+  <p className={`text-xs text-muted-foreground ${className}`}>{WARNINGS_LEGEND}</p>
 );

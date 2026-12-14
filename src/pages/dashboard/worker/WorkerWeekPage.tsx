@@ -18,41 +18,41 @@ const COLUMNS = [
 export const WorkerWeekPage = () => (
   <>
     <WorkerPageTitle description="Solo horas, día por día.">Mi semana</WorkerPageTitle>
-    <div className="mb-5 flex justify-center">
+    <div className="mb-4 flex justify-center sm:justify-start">
       <WeekNavigator label={TODAY.lastClosedWeek} />
     </div>
 
-    <section className="mb-5 grid grid-cols-2 gap-2.5">
-      <div className="rounded-xl bg-ink p-5 text-card">
-        <p className="text-xs text-card/70 lg:text-xs">Trabajadas</p>
-        <p className="text-2xl font-bold tabular-nums lg:text-2xl">{LAST_WEEK_TOTALS.worked}</p>
+    <section className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="rounded-xl border border-primary/40 bg-primary/5 px-6 py-5 shadow-sm">
+        <p className="text-sm font-medium">Trabajadas</p>
+        <p className="cifra text-2xl font-bold text-primary">{LAST_WEEK_TOTALS.worked}</p>
       </div>
-      <div className="rounded-xl border border-border bg-card p-5">
-        <p className="text-xs text-lead lg:text-xs">Ordinarias</p>
-        <p className="text-2xl font-bold text-ink tabular-nums lg:text-2xl">{LAST_WEEK_TOTALS.ordinary}<span className="text-sm font-normal text-lead lg:text-sm"> / {RULES_2027.weeklyLimit}</span></p>
+      <div className="rounded-xl border bg-card p-5 shadow-sm">
+        <p className="text-xs text-muted-foreground">Ordinarias</p>
+        <p className="cifra text-2xl font-bold">{LAST_WEEK_TOTALS.ordinary}<span className="text-sm font-normal text-muted-foreground"> / {RULES_2027.weeklyLimit}</span></p>
       </div>
-      <div className="rounded-xl border border-border bg-card p-5">
-        <p className="text-xs text-lead lg:text-xs">Extra dobles</p>
-        <p className="text-2xl font-bold text-ink tabular-nums lg:text-2xl">{LAST_WEEK_TOTALS.double}<span className="text-sm font-normal text-lead lg:text-sm"> / {RULES_2027.weeklyOvertimeCap}</span></p>
+      <div className="rounded-xl border bg-card p-5 shadow-sm">
+        <p className="text-xs text-muted-foreground">Extra dobles</p>
+        <p className="cifra text-2xl font-bold">{LAST_WEEK_TOTALS.double}<span className="text-sm font-normal text-muted-foreground"> / {RULES_2027.weeklyOvertimeCap}</span></p>
       </div>
-      <div className="rounded-xl border border-border bg-card p-5">
-        <p className="text-xs text-lead lg:text-xs">Extra triples</p>
-        <p className="text-2xl font-bold text-ink tabular-nums lg:text-2xl">{LAST_WEEK_TOTALS.triple}</p>
+      <div className="rounded-xl border bg-card p-5 shadow-sm">
+        <p className="text-xs text-muted-foreground">Extra triples</p>
+        <p className="cifra text-2xl font-bold">{LAST_WEEK_TOTALS.triple}</p>
       </div>
     </section>
 
-    <ul className="space-y-2.5">
+    <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {LAST_WEEK.map((day) => (
-        <li key={day.date} className="rounded-xl border border-border bg-card p-5">
+        <li key={day.date} className="rounded-xl border bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between gap-2.5">
-            <p className="text-sm font-semibold text-ink lg:text-base">{day.day} <span className="font-normal text-lead">{day.date}</span></p>
-            {day.toReview ? <StatusBadge tone="alert">A revisar</StatusBadge> : day.isRestDay ? <StatusBadge tone="muted">Descanso</StatusBadge> : <span className="text-sm font-semibold text-ink tabular-nums lg:text-sm">{day.worked}</span>}
+            <p className="text-sm font-semibold text-foreground">{day.day} <span className="font-normal text-muted-foreground">{day.date}</span></p>
+            {day.toReview ? <StatusBadge tone="alert">A revisar</StatusBadge> : day.isRestDay ? <StatusBadge tone="muted">Descanso</StatusBadge> : <span className="text-sm font-semibold text-foreground tabular-nums">{day.worked}</span>}
           </div>
           <dl className="mt-2.5 grid grid-cols-4 gap-2.5 text-center">
             {COLUMNS.map(({ key, label }) => (
-              <div key={key} className="rounded-lg bg-paper py-1">
-                <dt className="text-[0.6875rem] text-lead lg:text-[0.6875rem]">{label}</dt>
-                <dd className="text-sm font-semibold text-ink tabular-nums lg:text-sm">{day[key]}</dd>
+              <div key={key} className="rounded-md bg-muted py-1">
+                <dt className="text-[0.6875rem] text-muted-foreground">{label}</dt>
+                <dd className="text-sm font-semibold text-foreground tabular-nums">{day[key]}</dd>
               </div>
             ))}
           </dl>
@@ -60,9 +60,9 @@ export const WorkerWeekPage = () => (
       ))}
     </ul>
 
-    <section className="mt-5 overflow-hidden rounded-xl border border-border bg-card">
+    <section className="mt-4 overflow-hidden rounded-xl border bg-card shadow-sm">
       <WarningList warnings={MY_WARNINGS} variant="compact" />
-      <WarningsLegend className="border-t border-border px-5 py-2.5" />
+      <WarningsLegend className="border-t px-6 py-3" />
     </section>
   </>
 );

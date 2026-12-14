@@ -38,22 +38,22 @@ export const PunchClock = ({ appState }: TPunchClockProps) => {
   return (
     <section className="rounded-2xl border border-border bg-card p-5 text-center">
       <StatusBadge tone={WORK_STATE[state].tone}>{WORK_STATE[state].label}</StatusBadge>
-      <p className="mt-5 text-[3rem] leading-none font-bold tracking-[-0.02em] text-ink tabular-nums lg:text-[3rem]" aria-live="polite">{time}</p>
-      <p className="mt-2.5 text-sm text-lead lg:text-sm">Trabajado hoy · entraste a las 06:00</p>
+      <p className="mt-5 text-[3rem] leading-none font-bold tracking-[-0.02em] text-foreground tabular-nums" aria-live="polite">{time}</p>
+      <p className="mt-2.5 text-sm text-muted-foreground">Trabajado hoy · entraste a las 06:00</p>
       <div className="mt-5">
         <Stamp>Entrada registrada · 06:00</Stamp>
       </div>
 
       <ActionButton size="xl" width="full" className="mt-10" disabled={!canPunch} onClick={() => setState(next)}>
-        <Icon className="size-6 lg:size-6" aria-hidden /> {label}
+        <Icon className="size-6" aria-hidden /> {label}
       </ActionButton>
       {state === 'working' && canPunch && (
         <ActionButton size="lg" width="full" variant="outline" className="mt-2.5" onClick={() => setState('off-shift')}>
-          <HiOutlineArrowRightOnRectangle className="size-5 lg:size-5" aria-hidden /> Registrar salida
+          <HiOutlineArrowRightOnRectangle className="size-5" aria-hidden /> Registrar salida
         </ActionButton>
       )}
-      {!canPunch && <p className="mt-2.5 text-sm font-semibold text-alert lg:text-sm">No puedes marcar por ahora. Habla con tu patrón.</p>}
-      {state === 'working' && canPunch && <p className="mt-5 text-xs leading-relaxed text-lead lg:text-xs">{LACTATION_HELP}</p>}
+      {!canPunch && <p className="mt-2.5 text-sm font-semibold text-alert">No puedes marcar por ahora. Habla con tu patrón.</p>}
+      {state === 'working' && canPunch && <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{LACTATION_HELP}</p>}
     </section>
   );
 };

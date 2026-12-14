@@ -1,14 +1,11 @@
-import { PageContent } from '@/components/dashboard/layout/PageContent';
-import { PageHeader } from '@/components/dashboard/layout/PageHeader';
+import { OWNER_SETTINGS_NAV } from '@/components/dashboard/owner/ownerSettingsNav';
 import { OwnerProfileForms } from '@/components/dashboard/owner/profile/OwnerProfileForms';
+import { SettingsLayout } from '@/components/dashboard/settings/SettingsLayout';
 import { OWNER } from '@/utils/data/company';
 
 // /empresa/perfil
 export const OwnerProfilePage = () => (
-  <>
-    <PageHeader title="Mi perfil" />
-    <PageContent>
-      <OwnerProfileForms pendingEmail={OWNER.pendingEmail} />
-    </PageContent>
-  </>
+  <SettingsLayout title="Ajustes" description="Tu perfil, los datos de tu empresa y tu plan." nav={OWNER_SETTINGS_NAV}>
+    <OwnerProfileForms pendingEmail={OWNER.pendingEmail} />
+  </SettingsLayout>
 );

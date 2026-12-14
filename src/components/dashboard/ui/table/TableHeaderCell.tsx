@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { cn } from '@/utils/cn';
 
 type TTableHeaderCellProps = {
   children?: ReactNode;
@@ -9,7 +10,7 @@ type TTableHeaderCellProps = {
 const ALIGN = { start: 'text-start', end: 'text-end' } as const;
 
 export const TableHeaderCell = ({ children, align = 'start', className = '' }: TTableHeaderCellProps) => (
-  <th className={`border-b border-border bg-paper px-5 py-2.5 text-xs font-semibold whitespace-nowrap text-lead lg:text-xs ${ALIGN[align]} ${className}`}>
+  <th className={cn('h-10 border-b px-4 align-middle font-medium whitespace-nowrap text-muted-foreground first:ps-6 last:pe-6', ALIGN[align], className)}>
     {children}
   </th>
 );

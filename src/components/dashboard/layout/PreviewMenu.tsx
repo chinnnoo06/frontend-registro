@@ -95,7 +95,15 @@ const GROUPS = [
   },
   {
     title: 'Generales',
-    links: [['/no-existe', 'Página no encontrada (404)']],
+    links: [
+      ['/error/401', 'Sesión terminada (401)'],
+      ['/error/403', 'Sin acceso (403)'],
+      ['/no-existe', 'Página no encontrada (404)'],
+      ['/error/500', 'Error del servidor (500)'],
+      ['/error/503', 'Mantenimiento (503)'],
+      ['/empresa/inicio?cargando=1', 'Inicio cargando (esqueletos)'],
+      ['/empresa/trabajadores?cargando=1', 'Trabajadores cargando'],
+    ],
   },
 ] as const;
 
@@ -111,13 +119,13 @@ export const PreviewMenu = () => {
           <SectionLabel className="mb-2.5 px-2.5">Vista previa · fase de diseño</SectionLabel>
           {GROUPS.map((group) => (
             <div key={group.title} className="mb-2.5">
-              <p className="px-2.5 py-1 text-sm font-semibold text-ink lg:text-sm">{group.title}</p>
+              <p className="px-2.5 py-1 text-sm font-semibold text-foreground">{group.title}</p>
               {group.links.map(([href, label]) => (
                 <Link
                   key={href}
                   to={href}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-md px-2.5 py-1 text-sm transition-colors hover:bg-bone hover:text-ink lg:text-sm ${current === href ? 'bg-bone font-semibold text-ink' : 'text-lead'}`}
+                  className={`block rounded-md px-2.5 py-1 text-sm transition-colors hover:bg-bone hover:text-foreground ${current === href ? 'bg-bone font-semibold text-foreground' : 'text-muted-foreground'}`}
                 >
                   {label}
                 </Link>
@@ -129,9 +137,9 @@ export const PreviewMenu = () => {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="ms-auto flex cursor-pointer items-center gap-2.5 rounded-full bg-ink px-2.5 py-2.5 text-xs font-semibold text-card lg:text-xs"
+        className="ms-auto flex cursor-pointer items-center gap-2.5 rounded-full bg-ink px-2.5 py-2.5 text-xs font-semibold text-card"
       >
-        {open ? <HiOutlineXMark className="size-4 lg:size-4" aria-hidden /> : <HiOutlineEye className="size-4 lg:size-4" aria-hidden />}
+        {open ? <HiOutlineXMark className="size-4" aria-hidden /> : <HiOutlineEye className="size-4" aria-hidden />}
         Vista previa
       </button>
     </div>

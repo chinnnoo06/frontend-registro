@@ -18,9 +18,9 @@ export const RoleTabs = <T extends string>({ value, options, onChange }: TRoleTa
           role="tab"
           aria-selected={selected}
           onClick={() => onChange(optionValue)}
-          className={`flex h-10 cursor-pointer items-center justify-center gap-2.5 rounded-lg text-sm font-semibold transition-colors lg:text-sm ${selected ? 'bg-card text-ink ring-1 ring-border' : 'text-lead hover:text-ink'}`}
+          className={`flex h-10 cursor-pointer items-center justify-center gap-2.5 rounded-lg text-sm font-semibold transition-colors ${selected ? 'bg-card text-foreground ring-1 ring-border' : 'text-muted-foreground hover:text-foreground'}`}
         >
-          <Icon className="size-4 lg:size-4.5" aria-hidden />
+          <Icon className="size-4" aria-hidden />
           {label}
         </button>
       );

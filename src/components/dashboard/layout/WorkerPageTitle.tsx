@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { SectionTitle } from '../ui/SectionTitle';
 
 type TWorkerPageTitleProps = {
   children: string;
@@ -9,10 +8,10 @@ type TWorkerPageTitleProps = {
 
 // Título de cada pantalla de la app del trabajador.
 export const WorkerPageTitle = ({ children, description, action }: TWorkerPageTitleProps) => (
-  <div className="mb-5 flex items-start justify-between gap-5">
+  <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
     <div>
-      <SectionTitle>{children}</SectionTitle>
-      {description && <p className="mt-1 text-sm text-lead lg:text-base">{description}</p>}
+      <h1 className="text-2xl font-bold tracking-tight">{children}</h1>
+      {description && <p className="text-muted-foreground">{description}</p>}
     </div>
     {action}
   </div>

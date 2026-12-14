@@ -40,13 +40,13 @@ export const ForgotPasswordForm = ({ loginHref, placeholder, showWorkerNote = fa
           setSent(true);
         }}
       >
-        <TextField label="Correo" size="lg" type="email" name="email" autoComplete="email" placeholder={placeholder} icon={<HiOutlineEnvelope className="size-4.5 lg:size-5" />} />
+        <TextField label="Correo" size="lg" type="email" name="email" autoComplete="email" placeholder={placeholder} icon={<HiOutlineEnvelope className="size-4.5" />} />
         <ActionButton type="submit" size="lg" width="full">Enviar enlace</ActionButton>
       </form>
       {showWorkerNote && (
-        <div className="mt-10 rounded-xl border border-border bg-paper p-5 text-sm leading-relaxed lg:text-sm">
-          <p className="font-semibold text-ink">¿Eres trabajador?</p>
-          <p className="mt-1 text-lead">Pídele un enlace nuevo a tu patrón. Desde ahí defines otra contraseña.</p>
+        <div className="mt-10 rounded-xl border border-border bg-paper p-5 text-sm leading-relaxed">
+          <p className="font-semibold text-foreground">¿Eres trabajador?</p>
+          <p className="mt-1 text-muted-foreground">Pídele un enlace nuevo a tu patrón. Desde ahí defines otra contraseña.</p>
         </div>
       )}
     </>

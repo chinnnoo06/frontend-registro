@@ -20,8 +20,10 @@ export const NewCorrectionPage = () => {
   return (
     <>
       <BackLink href="/trabajador/correcciones">Correcciones</BackLink>
-      <WorkerPageTitle>Solicitar corrección</WorkerPageTitle>
-      <NewCorrectionForm onSubmit={() => setSent(true)} />
+      <WorkerPageTitle description="Pide que se agregue o cambie una marca. Tu patrón la revisa.">Solicitar corrección</WorkerPageTitle>
+      <div className="max-w-2xl">
+        <NewCorrectionForm onSubmit={() => setSent(true)} />
+      </div>
     </>
   );
 };

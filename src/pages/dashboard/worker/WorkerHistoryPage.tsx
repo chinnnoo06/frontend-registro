@@ -11,9 +11,9 @@ export const WorkerHistoryPage = () => {
 
   return (
     <>
-      <WorkerPageTitle>Historial</WorkerPageTitle>
+      <WorkerPageTitle description="Cada marca que hiciste. Si algo está mal, solicita una corrección.">Historial</WorkerPageTitle>
       <WorkerHistoryFilter from={params.get('desde') ?? '2027-01-04'} to={params.get('hasta') ?? '2027-01-11'} />
-      <div className="space-y-2.5">
+      <div className="grid gap-4 lg:grid-cols-2">
         {WORKDAYS.map((workday) => (
           <WorkdayCard
             key={workday.id}

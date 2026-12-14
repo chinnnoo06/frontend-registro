@@ -20,7 +20,7 @@ export const EstimatedPayCard = ({ readOnly, missingWage = false }: TEstimatedPa
         inputMode="decimal"
         placeholder="0.00"
         defaultValue={missingWage ? undefined : ESTIMATED_PAY.dailyWage.replace('$', '')}
-        icon={<span className="text-sm lg:text-sm">$</span>}
+        icon={<span className="text-sm">$</span>}
         disabled={readOnly}
         className="flex-1"
       />
@@ -30,14 +30,14 @@ export const EstimatedPayCard = ({ readOnly, missingWage = false }: TEstimatedPa
     {missingWage ? (
       <Notice title="Falta capturar el salario de esta semana" className="mt-5">Captúralo para ver el pago estimado.</Notice>
     ) : (
-      <dl className="mt-5 divide-y divide-border text-sm tabular-nums lg:text-sm">
+      <dl className="mt-5 divide-y divide-border text-sm tabular-nums">
         {ESTIMATED_PAY.rows.map((row) => (
           <div key={row.label} className="flex justify-between gap-5 py-2.5">
-            <dt className="text-lead">{row.label}</dt>
-            <dd className="text-ink">{row.amount}</dd>
+            <dt className="text-muted-foreground">{row.label}</dt>
+            <dd className="text-foreground">{row.amount}</dd>
           </div>
         ))}
-        <div className="flex justify-between gap-5 pt-2.5 text-base font-bold lg:text-lg">
+        <div className="flex justify-between gap-5 pt-2.5 text-base font-bold">
           <dt>Total estimado</dt>
           <dd>{ESTIMATED_PAY.total}</dd>
         </div>

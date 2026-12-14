@@ -1,3 +1,4 @@
+import { toast } from 'sonner';
 import type { TCorrection } from '@/types/correction';
 import { ActionButton } from '../ui/buttons/ActionButton';
 import { OptionCards } from '../ui/form/OptionCards';
@@ -20,7 +21,7 @@ export const ApproveCorrectionModal = ({ correction, onClose }: TApproveCorrecti
     footer={
       <>
         <ActionButton variant="outline" onClick={onClose}>Cancelar</ActionButton>
-        <ActionButton onClick={onClose}>Aprobar</ActionButton>
+        <ActionButton onClick={() => { toast.success('Aprobaste la corrección', { description: 'Ya se refleja en su registro y le avisamos.' }); onClose(); }}>Aprobar</ActionButton>
       </>
     }
   >

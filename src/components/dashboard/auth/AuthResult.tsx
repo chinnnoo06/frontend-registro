@@ -11,7 +11,7 @@ type TAuthResultProps = {
 
 const TONE = {
   success: { icon: HiOutlineCheckCircle, box: 'bg-active/10 text-active' },
-  mail: { icon: HiOutlineEnvelopeOpen, box: 'bg-ink/8 text-ink' },
+  mail: { icon: HiOutlineEnvelopeOpen, box: 'bg-ink/8 text-foreground' },
   expired: { icon: HiOutlineLinkSlash, box: 'bg-alert/10 text-alert' },
   blocked: { icon: HiOutlineNoSymbol, box: 'bg-alert/10 text-alert' },
   alert: { icon: HiOutlineExclamationTriangle, box: 'bg-alert/10 text-alert' },
@@ -24,10 +24,10 @@ export const AuthResult = ({ tone, title, children, actions }: TAuthResultProps)
   return (
     <div>
       <span className={`grid size-15 place-items-center rounded-2xl ${box}`}>
-        <Icon className="size-7 lg:size-8" aria-hidden />
+        <Icon className="size-7" aria-hidden />
       </span>
       <SectionTitle size="hero" className="mt-5">{title}</SectionTitle>
-      <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-lead lg:text-base">{children}</div>
+      <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-muted-foreground">{children}</div>
       {actions && <div className="mt-10 flex flex-col gap-2.5">{actions}</div>}
     </div>
   );

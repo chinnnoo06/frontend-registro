@@ -15,12 +15,12 @@ export const TextAreaField = ({ label, help, error, optional, rows = 3, classNam
   return (
     <div className={className}>
       <FieldLabel htmlFor={id} optional={optional}>{label}</FieldLabel>
-      <div className={`${FIELD_BOX} items-start py-2.5 ${error ? FIELD_ERROR : ''}`}>
+      <div className={`${FIELD_BOX} items-start py-2 ${error ? FIELD_ERROR : ''}`}>
         <textarea
           id={id}
           rows={rows}
           aria-invalid={error ? true : undefined}
-          className="min-w-0 flex-1 resize-none bg-transparent text-sm leading-relaxed text-ink outline-none placeholder:text-lead/60 lg:text-[0.9375rem]"
+          className="min-h-16 min-w-0 flex-1 resize-none bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm"
           {...props}
         />
       </div>

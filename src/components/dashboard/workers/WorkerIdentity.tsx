@@ -10,15 +10,15 @@ type TWorkerIdentityProps = {
 
 // Foto (o iniciales), nombre y un dato de apoyo. Con href, el nombre lleva al detalle.
 export const WorkerIdentity = ({ name, initials, detail, href }: TWorkerIdentityProps) => (
-  <div className="flex items-center gap-2.5">
-    <Avatar initials={initials} />
-    <div className="min-w-0">
+  <div className="flex items-center gap-3">
+    <Avatar initials={initials} size="sm" className="size-8" />
+    <div className="min-w-0 leading-tight">
       {href ? (
-        <Link to={href} className="block truncate text-sm font-semibold text-ink underline-offset-4 hover:underline lg:text-sm">{name}</Link>
+        <Link to={href} className="block truncate font-medium underline-offset-4 hover:underline">{name}</Link>
       ) : (
-        <p className="truncate text-sm font-semibold text-ink lg:text-sm">{name}</p>
+        <p className="truncate font-medium">{name}</p>
       )}
-      {detail && <p className="truncate text-xs text-lead lg:text-xs">{detail}</p>}
+      {detail && <p className="cifra truncate text-xs text-muted-foreground">{detail}</p>}
     </div>
   </div>
 );

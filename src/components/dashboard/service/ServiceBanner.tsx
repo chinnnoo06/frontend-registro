@@ -1,8 +1,8 @@
-import { HiOutlineChatBubbleLeftRight } from 'react-icons/hi2';
+import { MessageCircle, TriangleAlert } from 'lucide-react';
 import type { TServiceBannerState } from '@/types/layout';
 import { PLAN } from '@/utils/data/company';
-import { BUTTON_ICON } from '../ui/buttons/styles';
-import { LinkButton } from '../ui/buttons/LinkButton';
+import { cn } from '@/utils/cn';
+import { Button } from '../ui/shadcn/button';
 
 type TServiceBannerProps = {
   state: TServiceBannerState;
@@ -12,36 +12,35 @@ const CONTENT = {
   expiring: {
     title: `Tu servicio vence el ${PLAN.expiresAt}`,
     text: `Faltan ${PLAN.daysLeft} días. Renueva por WhatsApp para que tu gente siga marcando sin interrupciones.`,
-    box: 'border-alert/30 bg-alert/6',
-    titleColor: 'text-alert',
   },
   grace: {
     title: 'Tu servicio está en periodo de gracia',
     text: `Venció el ${PLAN.expiresAt}. Tienes ${PLAN.graceDays} días para renovar; después solo podrás consultar.`,
-    box: 'border-alert/40 bg-alert/10',
-    titleColor: 'text-alert',
   },
   expired: {
     title: 'Tu servicio venció: solo puedes consultar',
     text: 'Tu gente no puede marcar y no puedes crear, editar ni borrar nada. Renueva por WhatsApp para reactivarlo.',
-    box: 'border-ink bg-ink text-card',
-    titleColor: 'text-card',
   },
 } as const;
 
-// Banner de servicio por vencer (desde 15 días antes), en gracia o vencido (fijo arriba del contenido).
+// Aviso del servicio por vencer (desde 15 días antes), en gracia o vencido. Va en ámbar: el rojo no es error.
 export const ServiceBanner = ({ state }: TServiceBannerProps) => {
-  const { title, text, box, titleColor } = CONTENT[state];
+  const { title, text } = CONTENT[state];
 
   return (
-    <div role="status" className={`flex flex-col gap-2.5 border-b px-5 py-2.5 sm:flex-row sm:items-center lg:px-10 ${box} ${state === 'expired' ? 'sticky top-16 z-20' : ''}`}>
-      <div className="flex-1">
-        <p className={`text-sm font-semibold lg:text-sm ${titleColor}`}>{title}</p>
-        <p className={`text-xs lg:text-sm ${state === 'expired' ? 'text-card/80' : 'text-ink/80'}`}>{text}</p>
+    <div className="px-4 pt-2 @7xl/content:mx-auto @7xl/content:w-full @7xl/content:max-w-7xl">
+      <div role="status" className={cn('flex flex-col gap-3 rounded-lg border px-4 py-3 sm:flex-row sm:items-center', state === 'expired' ? 'border-alert bg-alert/15' : 'border-alert/30 bg-alert/8')}>
+        <TriangleAlert className="hidden size-4 shrink-0 text-alert sm:block" aria-hidden />
+        <div className="flex-1">
+          <p className="text-sm font-semibold text-alert">{title}</p>
+          <p className="text-sm text-muted-foreground">{text}</p>
+        </div>
+        <Button asChild variant={state === 'expired' ? 'default' : 'outline'} size="sm">
+          <a href="https://wa.me/" target="_blank" rel="noreferrer">
+            <MessageCircle /> Renovar por WhatsApp
+          </a>
+        </Button>
       </div>
-      <LinkButton href="https://wa.me/" variant={state === 'expired' ? 'primary' : 'outline'} size="sm">
-        <HiOutlineChatBubbleLeftRight className={BUTTON_ICON} aria-hidden /> Renovar por WhatsApp
-      </LinkButton>
     </div>
   );
 };

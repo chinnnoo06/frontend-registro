@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { HiOutlineEllipsisHorizontal } from 'react-icons/hi2';
-import { IconButton } from './buttons/IconButton';
+import type { ReactNode } from 'react';
+import { MoreHorizontal } from 'lucide-react';
+import { cn } from '@/utils/cn';
+import { Button } from './shadcn/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuShortcut, DropdownMenuTrigger } from './shadcn/dropdown-menu';
 
 type TActionMenuItem = {
   label: string;
@@ -15,46 +17,22 @@ type TActionMenuProps = {
   items: TActionMenuItem[];
 };
 
-const TONE = { default: 'text-ink', danger: 'text-red-stamp' } as const;
-
-// Menú de acciones de una fila (los tres puntos). Se cierra al elegir o al hacer clic fuera.
-export const ActionMenu = ({ label, items }: TActionMenuProps) => {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (event: MouseEvent) => !ref.current?.contains(event.target as Node) && setOpen(false);
-    document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
-  }, [open]);
-
-  return (
-    <div ref={ref} className="relative inline-block text-start">
-      <IconButton aria-label={label} aria-expanded={open} size="sm" onClick={() => setOpen((value) => !value)}>
-        <HiOutlineEllipsisHorizontal className="size-5 lg:size-5" aria-hidden />
-      </IconButton>
-      {open && (
-        <ul role="menu" className="absolute end-0 z-20 mt-1 w-60 rounded-lg border border-border bg-card p-1">
-          {items.map((item) => (
-            <li key={item.label} role="none">
-              <button
-                type="button"
-                role="menuitem"
-                disabled={item.disabled}
-                onClick={() => {
-                  item.onSelect?.();
-                  setOpen(false);
-                }}
-                className={`flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2.5 text-sm transition-colors hover:bg-bone disabled:cursor-not-allowed disabled:opacity-50 lg:text-sm ${TONE[item.tone ?? 'default']}`}
-              >
-                {item.icon}
-                {item.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-};
+// Menú de acciones de una fila (los tres puntos), como el de la tabla de usuarios de la referencia.
+export const ActionMenu = ({ label, items }: TActionMenuProps) => (
+  <DropdownMenu modal={false}>
+    <DropdownMenuTrigger asChild>
+      <Button variant="ghost" className="flex h-8 w-8 p-0 data-[state=open]:bg-muted">
+        <MoreHorizontal className="h-4 w-4" />
+        <span className="sr-only">{label}</span>
+      </Button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="end" className="w-56">
+      {items.map((item) => (
+        <DropdownMenuItem key={item.label} disabled={item.disabled} onClick={item.onSelect} className={cn(item.tone === 'danger' && 'text-alert! [&_svg]:text-alert!')}>
+          {item.label}
+          {item.icon && <DropdownMenuShortcut className="[&_svg]:size-4">{item.icon}</DropdownMenuShortcut>}
+        </DropdownMenuItem>
+      ))}
+    </DropdownMenuContent>
+  </DropdownMenu>
+);

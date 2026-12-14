@@ -1,3 +1,4 @@
+import { cn } from '@/utils/cn';
 import type { ComponentPropsWithRef } from 'react';
 import { BUTTON_DISABLED, BUTTON_VARIANT, ICON_BUTTON_SIZE } from './styles';
 
@@ -13,7 +14,7 @@ export const IconButton = ({ children, variant = 'ghost', size = 'md', className
   <button
     {...props}
     type={type}
-    className={`grid shrink-0 cursor-pointer place-items-center rounded-lg border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/10 ${ICON_BUTTON_SIZE[size]} ${BUTTON_VARIANT[variant]} ${BUTTON_DISABLED} ${className ?? ''}`}
+    className={cn('grid shrink-0 cursor-pointer place-items-center rounded-md border border-transparent transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50', ICON_BUTTON_SIZE[size], BUTTON_VARIANT[variant], BUTTON_DISABLED, className)}
   >
     {children}
   </button>

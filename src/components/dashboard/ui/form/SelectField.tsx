@@ -28,15 +28,15 @@ export const SelectField = ({ label, options, placeholder, icon, help, optional,
           disabled={disabled}
           defaultValue={usePlaceholder ? '' : defaultValue}
           required={usePlaceholder || props.required}
-          className={`${FIELD_INPUT} cursor-pointer appearance-none pe-5 invalid:text-lead/60`}
+          className={`${FIELD_INPUT} cursor-pointer appearance-none bg-transparent pe-5 invalid:text-muted-foreground [&>option]:bg-popover`}
           {...props}
         >
           {placeholder && <option value="" disabled>{placeholder}</option>}
           {options.map((option) => (
-            <option key={option} value={option} className="text-ink">{option}</option>
+            <option key={option} value={option} className="text-foreground">{option}</option>
           ))}
         </select>
-        <HiOutlineChevronDown className="pointer-events-none absolute end-2.5 size-4 text-lead lg:size-4" aria-hidden />
+        <HiOutlineChevronDown className="pointer-events-none absolute end-3 size-4 text-muted-foreground opacity-50" aria-hidden />
       </div>
       {help && <p className={FIELD_HELP}>{help}</p>}
     </div>

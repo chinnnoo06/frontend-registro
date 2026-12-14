@@ -3,7 +3,7 @@ import { PASSWORD_HELP } from '@/utils/data/catalogs';
 import { ImageField } from '../ui/form/ImageField';
 import { TextField } from '../ui/form/TextField';
 
-const ICON = 'size-4.5 lg:size-5';
+const ICON = 'size-4.5';
 
 // Paso 2 del registro: datos del dueño.
 export const RegisterOwnerStep = () => (

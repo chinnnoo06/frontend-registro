@@ -1,41 +1,37 @@
-import { HiOutlineChatBubbleLeftRight } from 'react-icons/hi2';
+import { CalendarClock, MessageCircle, Users } from 'lucide-react';
 import { PLAN } from '@/utils/data/company';
-import { BUTTON_ICON } from '../../ui/buttons/styles';
-import { LinkButton } from '../../ui/buttons/LinkButton';
+import { Button } from '../../ui/shadcn/button';
 import { ProgressBar } from '../../ui/ProgressBar';
-import { SectionLabel } from '../../ui/SectionLabel';
-import { SectionTitle } from '../../ui/SectionTitle';
+import { StatCard } from '../../ui/StatCard';
 import { StatusBadge } from '../../ui/StatusBadge';
+import { stagger } from '@/utils/motion/variants';
 
-// Resumen del plan: nombre, trabajadores contra el límite, estado, vencimiento, días restantes y de gracia.
+// Resumen del plan: nombre, trabajadores contra el límite, vencimiento y días de gracia.
 export const PlanSummaryCard = () => (
-  <section className="overflow-hidden rounded-xl bg-ink p-5 text-card lg:p-10">
-    <div className="flex flex-wrap items-start justify-between gap-5">
+  <div className="space-y-4">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-6 py-5 shadow-sm">
       <div>
-        <SectionLabel className="text-card/60!">Tu plan</SectionLabel>
-        <SectionTitle as="h2" className="mt-1 text-card">Plan {PLAN.name}</SectionTitle>
-        <StatusBadge tone="alert" className="mt-2.5">Por vencer</StatusBadge>
+        <p className="text-sm text-muted-foreground">Tu plan</p>
+        <p className="flex items-center gap-2 text-xl font-semibold">
+          Plan {PLAN.name} <StatusBadge tone="alert">Por vencer</StatusBadge>
+        </p>
       </div>
-      <LinkButton href="https://wa.me/">
-        <HiOutlineChatBubbleLeftRight className={BUTTON_ICON} aria-hidden /> Renovar o cambiar de plan
-      </LinkButton>
+      <Button asChild>
+        <a href="https://wa.me/" target="_blank" rel="noreferrer">
+          <MessageCircle /> Renovar o cambiar de plan
+        </a>
+      </Button>
     </div>
-    <div className="mt-10 grid gap-5 sm:grid-cols-3">
-      <div>
-        <p className="text-sm text-card/70 lg:text-sm">Trabajadores activos</p>
-        <p className="mt-1 text-2xl font-bold tabular-nums lg:text-[1.75rem]">{PLAN.activeWorkers} de {PLAN.workerLimit}</p>
-        <ProgressBar value={(PLAN.activeWorkers / PLAN.workerLimit) * 100} tone="card" label="Trabajadores activos contra el límite" className="mt-2.5" />
-      </div>
-      <div>
-        <p className="text-sm text-card/70 lg:text-sm">Vence el</p>
-        <p className="mt-1 text-2xl font-bold tabular-nums lg:text-[1.75rem]">{PLAN.expiresAt.replace(' de 2027', '')}</p>
-        <p className="text-sm text-card/70 lg:text-sm">Faltan {PLAN.daysLeft} días</p>
-      </div>
-      <div>
-        <p className="text-sm text-card/70 lg:text-sm">Días de gracia</p>
-        <p className="mt-1 text-2xl font-bold tabular-nums lg:text-[1.75rem]">{PLAN.graceDays}</p>
-        <p className="text-sm text-card/70 lg:text-sm">Pasado ese plazo solo podrás consultar.</p>
-      </div>
+    <div className="grid gap-4 sm:grid-cols-3">
+      <StatCard
+        style={stagger(0)}
+        label="Trabajadores activos"
+        value={`${PLAN.activeWorkers} de ${PLAN.workerLimit}`}
+        icon={<Users />}
+        caption={<ProgressBar value={(PLAN.activeWorkers / PLAN.workerLimit) * 100} label="Trabajadores activos contra el límite" className="mt-1" />}
+      />
+      <StatCard style={stagger(1)} label="Vence el" value={PLAN.expiresAt.replace(' de 2027', '')} caption={`Faltan ${PLAN.daysLeft} días`} icon={<CalendarClock />} />
+      <StatCard style={stagger(2)} label="Días de gracia" value={PLAN.graceDays} caption="Pasado ese plazo solo podrás consultar." icon={<CalendarClock />} hint="Después de vencer, tu gente puede seguir marcando estos días." />
     </div>
-  </section>
+  </div>
 );

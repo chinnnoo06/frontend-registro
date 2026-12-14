@@ -21,21 +21,21 @@ export const WarningList = ({ warnings, variant = 'full' }: TWarningListProps) =
     {warnings.map((warning) => {
       const { label, icon: Icon } = LEVEL[warning.level];
       return (
-        <li key={warning.id} className="flex gap-5 border-b border-border px-5 py-5 last:border-0">
+        <li key={warning.id} className="flex gap-4 border-b px-6 py-4 last:border-0">
           {variant === 'full' ? (
-            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-alert/10 text-alert">
-              <Icon className="size-5 lg:size-5" aria-hidden />
+            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-alert/10 text-alert">
+              <Icon className="size-4" aria-hidden />
             </span>
           ) : (
             <span className="mt-2 size-2 shrink-0 rounded-full bg-alert" aria-hidden />
           )}
           <div>
             {variant === 'full' && <SectionLabel>{label}</SectionLabel>}
-            <p className="mt-1 text-sm font-semibold text-ink lg:text-base">
+            <p className="mt-1 text-sm font-medium">
               {warning.workerName ? `${warning.workerName}: ` : ''}
               {warning.title}
             </p>
-            <p className="mt-1 text-sm text-lead tabular-nums lg:text-sm">{warning.detail}</p>
+            <p className="cifra mt-0.5 text-sm text-muted-foreground">{warning.detail}</p>
           </div>
         </li>
       );

@@ -12,6 +12,6 @@ export const WorkerHistoryFilter = ({ from, to }: TWorkerHistoryFilterProps) => 
     <TextField label="Desde" type="date" defaultValue={from} />
     <TextField label="Hasta" type="date" defaultValue={to} />
     <ActionButton type="submit" variant="outline" size="lg">Ver</ActionButton>
-    <p className="col-span-3 -mt-1 text-xs text-lead lg:text-xs">Hasta 31 días.</p>
+    <p className="col-span-3 -mt-1 text-xs text-muted-foreground">Hasta 31 días.</p>
   </form>
 );

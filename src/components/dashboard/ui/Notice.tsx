@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { HiOutlineExclamationTriangle, HiOutlineInformationCircle, HiOutlineCheckCircle } from 'react-icons/hi2';
+import { CircleCheck, Info, TriangleAlert } from 'lucide-react';
+import { cn } from '@/utils/cn';
 
 type TNoticeProps = {
   title: string;
@@ -10,21 +11,23 @@ type TNoticeProps = {
 };
 
 const TONE = {
-  alert: { box: 'border-alert/30 bg-alert/6', title: 'text-alert', icon: HiOutlineExclamationTriangle, iconColor: 'text-alert' },
-  neutral: { box: 'border-border bg-paper', title: 'text-ink', icon: HiOutlineInformationCircle, iconColor: 'text-lead' },
-  active: { box: 'border-active/30 bg-active/6', title: 'text-active', icon: HiOutlineCheckCircle, iconColor: 'text-active' },
+  alert: { box: 'border-alert/40 bg-alert/8', title: 'text-alert', icon: TriangleAlert, iconColor: 'text-alert' },
+  neutral: { box: 'bg-card', title: 'text-foreground', icon: Info, iconColor: 'text-muted-foreground' },
+  active: { box: 'border-active/40 bg-active/8', title: 'text-active', icon: CircleCheck, iconColor: 'text-active' },
 } as const;
 
-// Aviso con icono. El rojo nunca significa error: las alertas van en ámbar.
+// Aviso con el acabado del Alert de shadcn/ui. El rojo nunca significa error: las alertas van en ámbar.
 export const Notice = ({ title, children, action, tone = 'alert', className = '' }: TNoticeProps) => {
   const { box, title: titleColor, icon: Icon, iconColor } = TONE[tone];
 
   return (
-    <div role="status" className={`flex flex-col gap-2.5 rounded-lg border p-5 sm:flex-row sm:items-center ${box} ${className}`}>
-      <Icon className={`size-5 shrink-0 lg:size-5 ${iconColor}`} aria-hidden />
-      <div className="flex-1">
-        <p className={`text-sm font-semibold lg:text-sm ${titleColor}`}>{title}</p>
-        {children && <div className="mt-1 text-sm text-ink/80 lg:text-sm">{children}</div>}
+    <div role="status" className={cn('flex flex-col gap-3 rounded-lg border px-4 py-3 text-sm sm:flex-row sm:items-center', box, className)}>
+      <div className="flex flex-1 gap-3">
+        <Icon className={cn('mt-0.5 size-4 shrink-0', iconColor)} aria-hidden />
+        <div className="grid flex-1 gap-1">
+          <p className={cn('font-medium', titleColor)}>{title}</p>
+          {children && <div className="text-muted-foreground">{children}</div>}
+        </div>
       </div>
       {action}
     </div>

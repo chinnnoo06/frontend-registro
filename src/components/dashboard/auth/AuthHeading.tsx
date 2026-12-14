@@ -13,6 +13,6 @@ export const AuthHeading = ({ title, children, before }: TAuthHeadingProps) => (
   <div className="mb-10">
     {before}
     <SectionTitle size="hero">{title}</SectionTitle>
-    {children && <p className="mt-2.5 text-sm leading-relaxed text-lead lg:text-base">{children}</p>}
+    {children && <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{children}</p>}
   </div>
 );

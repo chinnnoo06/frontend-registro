@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
+import { cn } from '@/utils/cn';
 
 type TTableProps = {
   children: ReactNode;
   className?: string;
 };
 
-// Tabla con el estilo de la marca: cifras tabulares, líneas de 1 px y scroll horizontal en pantallas chicas.
+// Tabla con el acabado de shadcn/ui: cifras tabulares, filas con hover y scroll horizontal en pantallas chicas.
 export const Table = ({ children, className = '' }: TTableProps) => (
-  <div className="overflow-x-auto border-t border-border">
-    <table className={`w-full text-sm tabular-nums lg:text-sm ${className}`}>{children}</table>
+  <div className="relative w-full overflow-x-auto border-t">
+    <table className={cn('w-full caption-bottom text-sm tabular-nums', className)}>{children}</table>
   </div>
 );

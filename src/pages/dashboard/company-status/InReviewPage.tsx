@@ -7,8 +7,8 @@ import { StatusBadge } from '@/components/dashboard/ui/StatusBadge';
 export const InReviewPage = () => (
   <>
     <AuthHeading title="Estamos revisando tus datos" before={<StatusBadge tone="muted" className="mb-5">En revisión</StatusBadge>}>
-      <strong className="font-semibold text-ink">Fletes Rápidos Querétaro</strong> quedó registrada. En cuanto revisemos tus datos te avisamos por correo a{' '}
-      <span className="font-semibold text-ink">gerencia@fletesrapidos.mx</span>.
+      <strong className="font-semibold text-foreground">Fletes Rápidos Querétaro</strong> quedó registrada. En cuanto revisemos tus datos te avisamos por correo a{' '}
+      <span className="font-semibold text-foreground">gerencia@fletesrapidos.mx</span>.
     </AuthHeading>
     <ReviewTimeline />
     <ContactCard title="¿Tienes prisa o algo cambió?" text="Escríbenos y lo revisamos contigo. Respondemos de lunes a sábado, de 9:00 a 19:00." />

@@ -1,60 +1,59 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router';
-import { HiOutlinePencilSquare } from 'react-icons/hi2';
+import { FilePen } from 'lucide-react';
 import { ApproveCorrectionModal } from '@/components/dashboard/corrections/ApproveCorrectionModal';
-import { CORRECTION_STATUS } from '@/components/dashboard/corrections/correctionLabels';
+import { CORRECTION_KIND, CORRECTION_STATUS } from '@/components/dashboard/corrections/correctionLabels';
 import { RejectCorrectionModal } from '@/components/dashboard/corrections/RejectCorrectionModal';
+import { DataTable } from '@/components/dashboard/data-table/DataTable';
 import { PageContent } from '@/components/dashboard/layout/PageContent';
 import { PageHeader } from '@/components/dashboard/layout/PageHeader';
-import { CorrectionsTable } from '@/components/dashboard/owner/corrections/CorrectionsTable';
+import { getCorrectionsColumns } from '@/components/dashboard/owner/corrections/correctionsColumns';
 import { PickWorkerModal } from '@/components/dashboard/owner/corrections/PickWorkerModal';
-import { ActionButton } from '@/components/dashboard/ui/buttons/ActionButton';
-import { BUTTON_ICON } from '@/components/dashboard/ui/buttons/styles';
-import { Card } from '@/components/dashboard/ui/Card';
-import { EmptyState } from '@/components/dashboard/ui/EmptyState';
-import { SegmentedControl } from '@/components/dashboard/ui/SegmentedControl';
-import type { TCorrection, TCorrectionStatus } from '@/types/correction';
+import { Button } from '@/components/dashboard/ui/shadcn/button';
+import { TableSkeleton } from '@/components/dashboard/ui/skeletons/TableSkeleton';
+import { useDemoLoading } from '@/hooks/useDemoLoading';
+import type { TCorrection } from '@/types/correction';
 import type { TOwnerOutletContext } from '@/types/layout';
 import { CORRECTIONS } from '@/utils/data/corrections';
 
-const FILTERS: TCorrectionStatus[] = ['pending', 'approved', 'rejected', 'awaiting', 'accepted', 'disputed'];
-
-// /empresa/correcciones — bandeja con filtro por estado.
+// /empresa/correcciones — bandeja con filtros por estado y tipo (arranca en «Pendiente»).
 export const CorrectionsPage = () => {
+  const loading = useDemoLoading();
   const { readOnly } = useOutletContext<TOwnerOutletContext>();
-  const [status, setStatus] = useState<TCorrectionStatus>('pending');
   const [approving, setApproving] = useState<TCorrection | null>(null);
   const [rejecting, setRejecting] = useState<TCorrection | null>(null);
   const [picking, setPicking] = useState(false);
-  const corrections = CORRECTIONS.filter((correction) => correction.status === status);
+
+  const columns = useMemo(() => getCorrectionsColumns({ readOnly, onApprove: setApproving, onReject: setRejecting }), [readOnly]);
 
   return (
     <>
       <PageHeader
         title="Correcciones"
-        description="Las solicitudes de tu gente y las correcciones que tú hiciste."
+        description="Aprueba o rechaza lo que pide tu gente, y corrige tú un registro cuando haga falta."
         actions={
-          <ActionButton variant="outline" disabled={readOnly} onClick={() => setPicking(true)}>
-            <HiOutlinePencilSquare className={BUTTON_ICON} aria-hidden /> Corregir un registro
-          </ActionButton>
+          <Button disabled={readOnly} onClick={() => setPicking(true)}>
+            Corregir un registro <FilePen size={18} />
+          </Button>
         }
       />
       <PageContent>
-        <Card flush>
-          <div className="p-5">
-            <SegmentedControl
-              label="Filtrar por estado"
-              value={status}
-              onChange={setStatus}
-              options={FILTERS.map((value) => ({ value, label: CORRECTION_STATUS[value].label, count: CORRECTIONS.filter((correction) => correction.status === value).length }))}
-            />
-          </div>
-          {corrections.length ? (
-            <CorrectionsTable corrections={corrections} readOnly={readOnly} onApprove={setApproving} onReject={setRejecting} />
-          ) : (
-            <EmptyState title="No hay correcciones en este estado" />
-          )}
-        </Card>
+        {loading ? (
+          <TableSkeleton />
+        ) : (
+        <DataTable
+          data={CORRECTIONS}
+          columns={columns}
+          searchKey="workerName"
+          searchPlaceholder="Buscar por trabajador…"
+          initialFilters={[{ id: 'status', value: [CORRECTION_STATUS.pending.label] }]}
+          filters={[
+            { columnId: 'status', title: 'Estado', options: Object.values(CORRECTION_STATUS).map(({ label }) => ({ label, value: label })) },
+            { columnId: 'kind', title: 'Tipo', options: Object.values(CORRECTION_KIND).map((label) => ({ label, value: label })) },
+          ]}
+          emptyText="No hay correcciones con estos filtros."
+        />
+        )}
       </PageContent>
       <ApproveCorrectionModal correction={approving} onClose={() => setApproving(null)} />
       <RejectCorrectionModal correction={rejecting} onClose={() => setRejecting(null)} />

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { cn } from '@/utils/cn';
 
 type TInfoListProps = {
   items: { label: string; value: ReactNode }[];
@@ -9,11 +10,11 @@ type TInfoListProps = {
 
 // Lista de datos de solo lectura (etiqueta y valor).
 export const InfoList = ({ items, layout = 'columns', className = '' }: TInfoListProps) => (
-  <dl className={`divide-y divide-border ${className}`}>
+  <dl className={cn('divide-y', className)}>
     {items.map(({ label, value }) => (
-      <div key={label} className={`grid gap-1 py-2.5 first:pt-0 last:pb-0 ${layout === 'columns' ? 'sm:grid-cols-[11rem_1fr] sm:gap-5' : ''}`}>
-        <dt className="text-sm text-lead lg:text-sm">{label}</dt>
-        <dd className="text-sm font-semibold text-ink tabular-nums lg:text-base">{value}</dd>
+      <div key={label} className={cn('grid gap-1 py-3 text-sm first:pt-0 last:pb-0', layout === 'columns' && 'sm:grid-cols-[11rem_1fr] sm:gap-4')}>
+        <dt className="text-muted-foreground">{label}</dt>
+        <dd className="cifra font-medium">{value}</dd>
       </div>
     ))}
   </dl>

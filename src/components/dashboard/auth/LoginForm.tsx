@@ -49,7 +49,7 @@ export const LoginForm = ({ demoState }: TLoginFormProps) => {
             name="email"
             autoComplete="username"
             placeholder="nombre@tuempresa.mx"
-            icon={<HiOutlineEnvelope className="size-4.5 lg:size-5" />}
+            icon={<HiOutlineEnvelope className="size-4.5" />}
             error={demoState === 'error' ? ' ' : undefined}
           />
         ) : (
@@ -61,7 +61,7 @@ export const LoginForm = ({ demoState }: TLoginFormProps) => {
             autoComplete="username"
             autoCapitalize="none"
             placeholder="El que te dio tu patrón, ej. hector.arriaga"
-            icon={<HiOutlineUser className="size-4.5 lg:size-5" />}
+            icon={<HiOutlineUser className="size-4.5" />}
           />
         )}
         <TextField
@@ -71,18 +71,18 @@ export const LoginForm = ({ demoState }: TLoginFormProps) => {
           name="password"
           autoComplete="current-password"
           placeholder="Escribe tu contraseña"
-          icon={<HiOutlineLockClosed className="size-4.5 lg:size-5" />}
+          icon={<HiOutlineLockClosed className="size-4.5" />}
           error={demoState === 'error' && isOwner ? ' ' : undefined}
           labelExtra={
             isOwner ? (
-              <Link to="/olvide-mi-contrasena" className="text-sm font-semibold text-red-stamp underline-offset-4 hover:underline lg:text-sm">
+              <Link to="/olvide-mi-contrasena" className="text-sm font-semibold text-red-stamp underline-offset-4 hover:underline">
                 ¿La olvidaste?
               </Link>
             ) : undefined
           }
         />
         {!isOwner && (
-          <p className="rounded-lg bg-paper px-2.5 py-2.5 text-xs leading-relaxed text-lead lg:text-[0.8125rem]">
+          <p className="rounded-lg bg-paper px-2.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
             Si olvidaste tu contraseña, pídele un enlace nuevo a tu patrón.
           </p>
         )}

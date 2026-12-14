@@ -6,17 +6,17 @@ import { Checkbox } from '../ui/form/Checkbox';
 import { TextField } from '../ui/form/TextField';
 import { SignatureLine } from '../ui/SignatureLine';
 
-const ICON = <HiOutlineLockClosed className="size-4.5 lg:size-5" />;
+const ICON = <HiOutlineLockClosed className="size-4.5" />;
 
 // El trabajador define su contraseña y acepta el aviso de privacidad.
 export const ActivateAccountForm = () => (
   <form className="space-y-5" noValidate onSubmit={(event) => event.preventDefault()}>
-    <TextField label="Tu usuario" size="lg" defaultValue="hector.arriaga" readOnly icon={<HiOutlineUser className="size-4.5 lg:size-5" />} help="Con él entras siempre. Te lo dio tu patrón." />
+    <TextField label="Tu usuario" size="lg" defaultValue="hector.arriaga" readOnly icon={<HiOutlineUser className="size-4.5" />} help="Con él entras siempre. Te lo dio tu patrón." />
     <TextField label="Crea tu contraseña" size="lg" type="password" autoComplete="new-password" placeholder="De 8 a 72 caracteres" minLength={8} maxLength={72} icon={ICON} help={PASSWORD_HELP} />
     <TextField label="Repítela" size="lg" type="password" autoComplete="new-password" placeholder="Escríbela otra vez" icon={ICON} />
     <div className="space-y-2.5 rounded-xl border border-border bg-paper p-5">
       <Checkbox>
-        Leí y acepto el <Link to="/aviso-de-privacidad" className="font-semibold text-ink underline underline-offset-2">aviso de privacidad</Link>.
+        Leí y acepto el <Link to="/aviso-de-privacidad" className="font-semibold text-foreground underline underline-offset-2">aviso de privacidad</Link>.
       </Checkbox>
       <SignatureLine label="Firma del trabajador" className="pt-2.5" />
     </div>

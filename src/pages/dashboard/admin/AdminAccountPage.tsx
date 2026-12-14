@@ -1,38 +1,34 @@
-import { HiOutlineEnvelope, HiOutlineLockClosed } from 'react-icons/hi2';
-import { PageContent } from '@/components/dashboard/layout/PageContent';
-import { PageHeader } from '@/components/dashboard/layout/PageHeader';
-import { ActionButton } from '@/components/dashboard/ui/buttons/ActionButton';
-import { Card } from '@/components/dashboard/ui/Card';
+import { ContentSection } from '@/components/dashboard/settings/ContentSection';
+import { SettingsLayout } from '@/components/dashboard/settings/SettingsLayout';
+import { SubmitButton } from '@/components/dashboard/ui/buttons/SubmitButton';
 import { TextField } from '@/components/dashboard/ui/form/TextField';
-import { InfoList } from '@/components/dashboard/ui/InfoList';
+import { useFakeSubmit } from '@/hooks/useFakeSubmit';
 import { ADMIN_USER } from '@/utils/data/admin';
 import { PASSWORD_HELP } from '@/utils/data/catalogs';
 
-const ICON = 'size-4.5 lg:size-5';
-
 // /admin/mi-cuenta — cambiar correo (pide la contraseña) y contraseña.
-export const AdminAccountPage = () => (
-  <>
-    <PageHeader title="Mi cuenta" />
-    <PageContent className="grid gap-5 space-y-0! lg:grid-cols-2 lg:gap-10">
-      <form noValidate onSubmit={(event) => event.preventDefault()}>
-        <Card title="Cambiar correo" footer={<div className="flex justify-end"><ActionButton type="submit">Enviar enlace</ActionButton></div>}>
-          <div className="space-y-5">
-            <InfoList layout="stacked" items={[{ label: 'Correo actual', value: ADMIN_USER.email }]} />
-            <TextField label="Correo nuevo" type="email" placeholder="nombre@jormenda.com" icon={<HiOutlineEnvelope className={ICON} />} />
-            <TextField label="Tu contraseña actual" type="password" autoComplete="current-password" icon={<HiOutlineLockClosed className={ICON} />} />
-          </div>
-        </Card>
-      </form>
-      <form noValidate onSubmit={(event) => event.preventDefault()}>
-        <Card title="Cambiar contraseña" footer={<div className="flex justify-end"><ActionButton type="submit">Cambiar contraseña</ActionButton></div>}>
-          <div className="space-y-5">
-            <TextField label="Contraseña actual" type="password" autoComplete="current-password" icon={<HiOutlineLockClosed className={ICON} />} />
-            <TextField label="Contraseña nueva" type="password" autoComplete="new-password" placeholder="De 8 a 72 caracteres" help={PASSWORD_HELP} icon={<HiOutlineLockClosed className={ICON} />} />
-            <TextField label="Repítela" type="password" autoComplete="new-password" icon={<HiOutlineLockClosed className={ICON} />} />
-          </div>
-        </Card>
-      </form>
-    </PageContent>
-  </>
-);
+export const AdminAccountPage = () => {
+  const email = useFakeSubmit('Te mandamos un enlace al correo nuevo', 'Ábrelo para confirmar el cambio.');
+  const password = useFakeSubmit('Cambiamos tu contraseña');
+
+  return (
+    <SettingsLayout title="Mi cuenta" description="Tu acceso al panel de administración.">
+      <ContentSection title="Correo" description="Te mandamos un enlace al correo nuevo para confirmarlo.">
+        <form noValidate onSubmit={email.onSubmit} className="space-y-8">
+          <TextField label="Correo actual" type="email" defaultValue={ADMIN_USER.email} readOnly />
+          <TextField label="Correo nuevo" type="email" inputMode="email" autoComplete="email" placeholder="nombre@jormenda.com" />
+          <TextField label="Tu contraseña actual" type="password" autoComplete="current-password" help="Para confirmar que eres tú." />
+          <SubmitButton pending={email.pending} pendingLabel="Enviando…">Enviar enlace</SubmitButton>
+        </form>
+      </ContentSection>
+      <ContentSection title="Contraseña" description="Cámbiala si crees que alguien más la conoce.">
+        <form noValidate onSubmit={password.onSubmit} className="space-y-8">
+          <TextField label="Contraseña actual" type="password" autoComplete="current-password" />
+          <TextField label="Contraseña nueva" type="password" autoComplete="new-password" help={PASSWORD_HELP} />
+          <TextField label="Repite la contraseña nueva" type="password" autoComplete="new-password" />
+          <SubmitButton pending={password.pending} pendingLabel="Cambiando…">Cambiar contraseña</SubmitButton>
+        </form>
+      </ContentSection>
+    </SettingsLayout>
+  );
+};

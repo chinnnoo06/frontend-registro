@@ -13,8 +13,8 @@ export const CopyField = ({ value, label }: TCopyFieldProps) => {
   const [copied, setCopied] = useState(false);
 
   return (
-    <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-paper p-2.5 sm:flex-row sm:items-center">
-      <code className="min-w-0 flex-1 truncate px-1 text-sm text-ink lg:text-sm" aria-label={label}>{value}</code>
+    <div className="flex flex-col gap-2 rounded-md border bg-muted/50 p-2 sm:flex-row sm:items-center">
+      <code className="min-w-0 flex-1 truncate px-1 font-mono text-xs" aria-label={label}>{value}</code>
       <ActionButton
         variant="outline"
         size="sm"

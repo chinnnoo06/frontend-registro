@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { HiOutlineCheck } from 'react-icons/hi2';
+import { cn } from '@/utils/cn';
 
 type TOption = { value: string; title: string; detail?: string; icon?: ReactNode };
 
@@ -19,23 +19,23 @@ export const OptionCards = ({ legend, name, options, defaultValue, columns = 2 }
 
   return (
     <fieldset>
-      <legend className="mb-2.5 text-sm font-semibold text-ink lg:text-sm">{legend}</legend>
-      <div className={`grid gap-2.5 ${COLUMNS[columns]}`}>
+      <legend className="mb-2 text-sm leading-none font-medium">{legend}</legend>
+      <div className={cn('grid gap-3', COLUMNS[columns])}>
         {options.map((option) => {
           const selected = option.value === value;
           return (
             <label
               key={option.value}
-              className={`relative flex cursor-pointer gap-2.5 rounded-lg border p-2.5 transition-colors ${selected ? 'border-ink bg-card ring-4 ring-ink/8' : 'border-border bg-paper hover:border-lead/50'}`}
+              className={cn('relative flex cursor-pointer gap-3 rounded-md border p-3 shadow-xs transition-colors', selected ? 'border-primary bg-primary/5' : 'hover:bg-accent')}
             >
               <input type="radio" name={name} value={option.value} checked={selected} onChange={() => setValue(option.value)} className="sr-only" />
-              {option.icon && <span className={`mt-0.5 ${selected ? 'text-ink' : 'text-lead'}`}>{option.icon}</span>}
+              {option.icon && <span className={cn('mt-0.5', selected ? 'text-primary' : 'text-muted-foreground')}>{option.icon}</span>}
               <span className="flex-1">
-                <span className="block text-sm font-semibold text-ink lg:text-[0.9375rem]">{option.title}</span>
-                {option.detail && <span className="block text-xs text-lead lg:text-[0.8125rem]">{option.detail}</span>}
+                <span className="block text-sm font-medium">{option.title}</span>
+                {option.detail && <span className="block text-sm text-muted-foreground">{option.detail}</span>}
               </span>
-              <span className={`grid size-5 shrink-0 place-items-center rounded-full border ${selected ? 'border-ink bg-ink text-card' : 'border-border bg-card'}`}>
-                {selected && <HiOutlineCheck className="size-3" strokeWidth={3} aria-hidden />}
+              <span className={cn('mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border shadow-xs', selected ? 'border-primary' : 'border-input')}>
+                {selected && <span className="size-2 rounded-full bg-primary" />}
               </span>
             </label>
           );

@@ -16,7 +16,7 @@ export const ConfirmEmailResult = ({ loginHref, state, email }: TConfirmEmailRes
   ) : (
     <AuthResult tone="success" title="Tu correo cambió" actions={<LinkButton href={loginHref} size="lg" width="full">Iniciar sesión</LinkButton>}>
       <p>
-        Desde ahora entras con <strong className="font-semibold text-ink">{email}</strong>. Por seguridad, cerramos tus sesiones abiertas.
+        Desde ahora entras con <strong className="font-semibold text-foreground">{email}</strong>. Por seguridad, cerramos tus sesiones abiertas.
       </p>
     </AuthResult>
   );

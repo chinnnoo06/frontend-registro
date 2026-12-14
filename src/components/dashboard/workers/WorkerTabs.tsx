@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router';
+import { cn } from '@/utils/cn';
 
 type TWorkerTabsProps = {
   workerId: string;
@@ -11,20 +12,25 @@ const TABS = [
   { label: 'Embarazo y lactancia', path: '/condiciones' },
 ];
 
-// Pestañas del detalle de un trabajador.
+// Pestañas del detalle de un trabajador, con el acabado de los Tabs de la referencia (cada una con su ruta).
 export const WorkerTabs = ({ workerId }: TWorkerTabsProps) => (
-  <nav aria-label="Secciones del trabajador" className="flex gap-1 overflow-x-auto border-b border-border px-5 lg:px-10">
-    {TABS.map(({ label, path }) => (
-      <NavLink
-        key={label}
-        to={`/empresa/trabajadores/${workerId}${path}`}
-        end
-        className={({ isActive }) =>
-          `relative shrink-0 px-2.5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors lg:text-sm ${isActive ? 'text-ink after:absolute after:inset-x-2.5 after:-bottom-px after:h-0.5 after:rounded-full after:bg-red-stamp' : 'text-lead hover:text-ink'}`
-        }
-      >
-        {label}
-      </NavLink>
-    ))}
-  </nav>
+  <div className="w-full overflow-x-auto pb-2">
+    <nav aria-label="Secciones del trabajador" className="inline-flex h-9 items-center rounded-lg bg-muted p-[3px] text-muted-foreground">
+      {TABS.map(({ label, path }) => (
+        <NavLink
+          key={label}
+          to={`/empresa/trabajadores/${workerId}${path}`}
+          end
+          className={({ isActive }) =>
+            cn(
+              'inline-flex h-full shrink-0 items-center rounded-md border border-transparent px-3 text-sm font-medium whitespace-nowrap transition-colors',
+              isActive ? 'bg-background text-foreground shadow-sm dark:border-input dark:bg-input/30' : 'hover:text-foreground',
+            )
+          }
+        >
+          {label}
+        </NavLink>
+      ))}
+    </nav>
+  </div>
 );

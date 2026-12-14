@@ -30,7 +30,7 @@ export const WeeklyCutPage = () => {
         <Card flush footer={<EstimateLegend />}>
           <div className="flex flex-col gap-5 p-5 md:flex-row md:items-end md:justify-between">
             <div className="w-full max-w-xs">
-              <p className="text-sm font-semibold text-ink lg:text-sm">
+              <p className="text-sm font-semibold text-foreground">
                 <span className="tabular-nums">{captured} de {WEEKLY_CUT.length}</span> capturados
               </p>
               <ProgressBar value={(captured / WEEKLY_CUT.length) * 100} tone={captured === WEEKLY_CUT.length ? 'active' : 'ink'} label="Salarios capturados" className="mt-2.5" />
@@ -43,9 +43,9 @@ export const WeeklyCutPage = () => {
               }}
             >
               <label className="flex h-10 w-36 items-center gap-1 rounded-lg border border-border bg-card px-2.5 focus-within:border-ink">
-                <span className="text-sm text-lead lg:text-sm">$</span>
+                <span className="text-sm text-muted-foreground">$</span>
                 <span className="sr-only">Salario diario para todos</span>
-                <input value={draft} onChange={(event) => setDraft(event.target.value)} inputMode="decimal" placeholder="0.00" disabled={readOnly} className="w-full min-w-0 bg-transparent text-sm tabular-nums outline-none lg:text-sm" />
+                <input value={draft} onChange={(event) => setDraft(event.target.value)} inputMode="decimal" placeholder="0.00" disabled={readOnly} className="w-full min-w-0 bg-transparent text-sm tabular-nums outline-none" />
               </label>
               <ActionButton type="submit" variant="outline" disabled={readOnly || !draft}>Usar el mismo para todos</ActionButton>
             </form>

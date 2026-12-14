@@ -1,3 +1,4 @@
+import { toast } from 'sonner';
 import { ActionButton } from '../ui/buttons/ActionButton';
 import { TextAreaField } from '../ui/form/TextAreaField';
 import { Modal } from '../ui/Modal';
@@ -17,7 +18,7 @@ export const DisputeCorrectionModal = ({ open, onClose }: TDisputeCorrectionModa
     footer={
       <>
         <ActionButton variant="outline" size="lg" onClick={onClose}>Cancelar</ActionButton>
-        <ActionButton variant="secondary" size="lg" onClick={onClose}>Impugnar</ActionButton>
+        <ActionButton variant="danger" size="lg" onClick={() => { toast.success("Enviamos tu impugnación", { description: "Tu empresa la verá en su bandeja." }); onClose(); }}>Impugnar</ActionButton>
       </>
     }
   >

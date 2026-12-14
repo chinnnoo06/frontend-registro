@@ -22,8 +22,8 @@ export const ConditionsHistory = () => (
         <TableRow key={period.id}>
           <TableCell className="font-semibold">{period.type}</TableCell>
           <TableCell>{period.start}</TableCell>
-          <TableCell className={period.end ? '' : 'text-lead'}>{period.end ?? '—'}</TableCell>
-          <TableCell wrap className="text-lead">{period.note || '—'}</TableCell>
+          <TableCell className={period.end ? '' : 'text-muted-foreground'}>{period.end ?? '—'}</TableCell>
+          <TableCell wrap className="text-muted-foreground">{period.note || '—'}</TableCell>
           <TableCell>{period.end ? <StatusBadge tone="muted">Terminada</StatusBadge> : <StatusBadge tone="alert">Vigente</StatusBadge>}</TableCell>
         </TableRow>
       ))}

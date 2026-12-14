@@ -13,8 +13,8 @@ export const WorkerProfileCard = ({ worker }: TWorkerProfileCardProps) => (
     <div className="mb-5 flex items-center gap-5">
       <Avatar initials={worker.initials} size="xl" />
       <div>
-        <p className="text-lg font-semibold text-ink lg:text-xl">{worker.name}</p>
-        <p className="text-sm text-lead lg:text-sm">{worker.position}</p>
+        <p className="text-lg font-semibold text-foreground">{worker.name}</p>
+        <p className="text-sm text-muted-foreground">{worker.position}</p>
       </div>
     </div>
     <InfoList

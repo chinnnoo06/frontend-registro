@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { TStatusTone } from '@/types/status';
+import { cn } from '@/utils/cn';
 
 type TStatusBadgeProps = {
   tone: TStatusTone;
@@ -7,19 +8,19 @@ type TStatusBadgeProps = {
   className?: string;
 };
 
-const TONE: Record<TStatusTone, { chip: string; dot: string }> = {
-  active: { chip: 'bg-active/10 text-active', dot: 'bg-active' },
-  alert: { chip: 'bg-alert/10 text-alert', dot: 'bg-alert' },
-  neutral: { chip: 'bg-bone text-ink', dot: 'bg-lead' },
-  muted: { chip: 'bg-bone text-lead', dot: 'bg-lead' },
-  ink: { chip: 'bg-ink/8 text-ink', dot: 'bg-ink' },
-  primary: { chip: 'bg-red-stamp/10 text-red-stamp', dot: 'bg-red-stamp' },
+// Mismo acabado que los Badge outline de la tabla de usuarios de la referencia, con los colores del manual.
+const TONE: Record<TStatusTone, string> = {
+  active: 'border-active/30 bg-active/10 text-active',
+  alert: 'border-alert/30 bg-alert/10 text-alert',
+  neutral: 'border-border bg-background text-foreground',
+  muted: 'border-border bg-muted text-muted-foreground',
+  ink: 'border-foreground/20 bg-foreground/5 text-foreground',
+  primary: 'border-primary/30 bg-primary/10 text-primary',
 };
 
-// Estado: punto + texto, nunca solo color.
+// Estado: texto dentro de la etiqueta, nunca solo color.
 export const StatusBadge = ({ tone, children, className = '' }: TStatusBadgeProps) => (
-  <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap lg:text-xs ${TONE[tone].chip} ${className}`}>
-    <span className={`size-1.5 rounded-full ${TONE[tone].dot}`} aria-hidden />
+  <span className={cn('inline-flex w-fit shrink-0 items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap', TONE[tone], className)}>
     {children}
   </span>
 );

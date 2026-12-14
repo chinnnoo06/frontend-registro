@@ -6,5 +6,5 @@ type TEstimateLegendProps = {
 
 // Leyenda fija del pago estimado.
 export const EstimateLegend = ({ className = '' }: TEstimateLegendProps) => (
-  <p className={`text-xs leading-relaxed text-lead lg:text-[0.8125rem] ${className}`}>{ESTIMATE_LEGEND}</p>
+  <p className={`text-xs leading-relaxed text-muted-foreground ${className}`}>{ESTIMATE_LEGEND}</p>
 );

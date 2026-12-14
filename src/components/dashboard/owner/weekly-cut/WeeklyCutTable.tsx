@@ -34,17 +34,17 @@ export const WeeklyCutTable = ({ readOnly, sameWage }: TWeeklyCutTableProps) => 
               <WorkerIdentity name={row.name} initials={row.initials} href={`/empresa/trabajadores/${row.id}/semana`} />
             </TableCell>
             <TableCell align="end" className="font-semibold">{row.ordinary}</TableCell>
-            <TableCell align="end" className={row.double === '0:00' ? 'text-lead' : 'font-semibold'}>{row.double}</TableCell>
-            <TableCell align="end" className="text-lead">{row.triple}</TableCell>
-            <TableCell align="end" className="text-lead">{row.breaks}</TableCell>
+            <TableCell align="end" className={row.double === '0:00' ? 'text-muted-foreground' : 'font-semibold'}>{row.double}</TableCell>
+            <TableCell align="end" className="text-muted-foreground">{row.triple}</TableCell>
+            <TableCell align="end" className="text-muted-foreground">{row.breaks}</TableCell>
             <TableCell>
               <label className={`flex h-9 items-center gap-1 rounded-lg border px-2.5 focus-within:border-ink ${wage ? 'border-border bg-card' : 'border-alert/50 bg-alert/6'}`}>
-                <span className="text-lead">$</span>
+                <span className="text-muted-foreground">$</span>
                 <span className="sr-only">Salario diario de {row.name}</span>
-                <input key={wage} defaultValue={wage} placeholder="Falta capturar" inputMode="decimal" disabled={readOnly} className="w-full min-w-0 bg-transparent text-sm tabular-nums outline-none placeholder:text-alert lg:text-sm" />
+                <input key={wage} defaultValue={wage} placeholder="Falta capturar" inputMode="decimal" disabled={readOnly} className="w-full min-w-0 bg-transparent text-sm tabular-nums outline-none placeholder:text-alert" />
               </label>
             </TableCell>
-            <TableCell align="end" className={row.estimate && wage ? 'font-semibold' : 'text-lead'}>{wage ? row.estimate || 'Al guardar' : '—'}</TableCell>
+            <TableCell align="end" className={row.estimate && wage ? 'font-semibold' : 'text-muted-foreground'}>{wage ? row.estimate || 'Al guardar' : '—'}</TableCell>
           </TableRow>
         );
       })}

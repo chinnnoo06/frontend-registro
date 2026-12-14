@@ -1,32 +1,41 @@
-import { useState } from 'react';
-import { CompaniesTable } from '@/components/dashboard/admin/CompaniesTable';
-import { CompanyFilters } from '@/components/dashboard/admin/CompanyFilters';
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router';
+import { getCompaniesColumns } from '@/components/dashboard/admin/companiesColumns';
+import { SERVICE, VALIDATION } from '@/components/dashboard/admin/companyLabels';
+import { DataTable } from '@/components/dashboard/data-table/DataTable';
 import { PageContent } from '@/components/dashboard/layout/PageContent';
 import { PageHeader } from '@/components/dashboard/layout/PageHeader';
-import { Card } from '@/components/dashboard/ui/Card';
-import { EmptyState } from '@/components/dashboard/ui/EmptyState';
-import type { TCompanyFilter } from '@/types/company';
+import { TableSkeleton } from '@/components/dashboard/ui/skeletons/TableSkeleton';
+import { useDemoLoading } from '@/hooks/useDemoLoading';
 import { ADMIN_COMPANIES } from '@/utils/data/admin';
+
+const STATUS_OPTIONS = [...new Set([...Object.values(VALIDATION), ...Object.values(SERVICE)].map(({ label }) => label))]
+  .filter((label) => label !== 'Aprobada')
+  .map((label) => ({ label, value: label }));
 
 // /admin/empresas
 export const AdminCompaniesPage = () => {
-  const [filter, setFilter] = useState<TCompanyFilter>(null);
-  const companies = ADMIN_COMPANIES.filter((company) => {
-    if (!filter) return true;
-    if (filter.by === 'validation') return company.validation === filter.value;
-    return company.validation === 'approved' && company.service === filter.value;
-  });
+  const loading = useDemoLoading();
+  const navigate = useNavigate();
+  const columns = useMemo(() => getCompaniesColumns(navigate), [navigate]);
+  const pending = ADMIN_COMPANIES.filter((company) => company.validation === 'pending').length;
 
   return (
     <>
-      <PageHeader title="Empresas" description={`${ADMIN_COMPANIES.filter((company) => company.validation === 'pending').length} esperan revisión.`} />
+      <PageHeader title="Empresas" description={`Revisa los registros y el servicio de cada empresa. ${pending} esperan revisión.`} />
       <PageContent>
-        <Card flush>
-          <div className="p-5">
-            <CompanyFilters value={filter} onChange={setFilter} />
-          </div>
-          {companies.length ? <CompaniesTable companies={companies} /> : <EmptyState title="No hay empresas con ese estado" />}
-        </Card>
+        {loading ? (
+          <TableSkeleton />
+        ) : (
+        <DataTable
+          data={ADMIN_COMPANIES}
+          columns={columns}
+          searchKey="legalName"
+          searchPlaceholder="Buscar por razón social…"
+          filters={[{ columnId: 'status', title: 'Estado', options: STATUS_OPTIONS }]}
+          emptyText="No hay empresas con esos filtros."
+        />
+        )}
       </PageContent>
     </>
   );

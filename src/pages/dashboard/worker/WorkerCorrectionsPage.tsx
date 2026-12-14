@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { HiOutlinePlus } from 'react-icons/hi2';
 import { DisputeCorrectionModal } from '@/components/dashboard/corrections/DisputeCorrectionModal';
 import { WorkerPageTitle } from '@/components/dashboard/layout/WorkerPageTitle';
@@ -21,11 +22,13 @@ export const WorkerCorrectionsPage = () => {
             <HiOutlinePlus className={BUTTON_ICON} aria-hidden /> Solicitar
           </LinkButton>
         }
+        description="Revisa los cambios que hizo tu patrón y sigue tus solicitudes."
       >
         Correcciones
       </WorkerPageTitle>
 
-      <section className="space-y-2.5">
+      <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+      <section className="space-y-3">
         <SectionLabel variant="primary">Cambios de tu patrón</SectionLabel>
         {OWNER_CHANGES_FOR_WORKER.map((correction) => (
           <CorrectionCard
@@ -35,7 +38,7 @@ export const WorkerCorrectionsPage = () => {
               correction.status === 'awaiting' && (
                 <>
                   <ActionButton variant="outline" size="lg" onClick={() => setDisputing(true)}>Impugnar</ActionButton>
-                  <ActionButton size="lg">Aceptar</ActionButton>
+                  <ActionButton size="lg" onClick={() => toast.success('Aceptaste el cambio', { description: 'Queda en tu registro.' })}>Aceptar</ActionButton>
                 </>
               )
             }
@@ -43,12 +46,14 @@ export const WorkerCorrectionsPage = () => {
         ))}
       </section>
 
-      <section className="mt-10 space-y-2.5">
+      <section className="space-y-3">
         <SectionLabel>Mis solicitudes</SectionLabel>
         {MY_REQUESTS.map((correction) => (
           <CorrectionCard key={correction.id} correction={correction} />
         ))}
       </section>
+
+      </div>
 
       <DisputeCorrectionModal open={disputing} onClose={() => setDisputing(false)} />
     </>

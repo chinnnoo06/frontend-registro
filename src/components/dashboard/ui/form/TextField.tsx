@@ -32,7 +32,7 @@ export const TextField = ({ label, icon, help, error, optional, labelExtra, suff
           disabled={disabled}
           readOnly={readOnly}
           aria-invalid={error ? true : undefined}
-          className={`${FIELD_INPUT} ${locked ? 'text-lead' : ''}`}
+          className={`${FIELD_INPUT} ${locked ? 'text-muted-foreground' : ''}`}
           {...props}
         />
         {suffix}
@@ -40,10 +40,10 @@ export const TextField = ({ label, icon, help, error, optional, labelExtra, suff
           <button
             type="button"
             onClick={() => setVisible((value) => !value)}
-            className="-me-1 grid size-8 cursor-pointer place-items-center rounded-md text-lead transition-colors hover:bg-bone hover:text-ink"
+            className="-me-2 grid size-7 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
           >
-            {visible ? <HiOutlineEyeSlash className="size-4.5 lg:size-5" aria-hidden /> : <HiOutlineEye className="size-4.5 lg:size-5" aria-hidden />}
+            {visible ? <HiOutlineEyeSlash className="size-4" aria-hidden /> : <HiOutlineEye className="size-4" aria-hidden />}
           </button>
         )}
       </div>

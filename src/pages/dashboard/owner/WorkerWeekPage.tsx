@@ -30,7 +30,7 @@ export const WorkerWeekPage = () => {
       <PageContent>
         <div className="flex flex-wrap items-center justify-between gap-5">
           <WeekNavigator label={TODAY.lastClosedWeek} caption="Última semana terminada" />
-          <p className="text-sm text-lead lg:text-sm">
+          <p className="text-sm text-muted-foreground">
             Topes de 2027: {RULES_2027.weeklyLimit} ordinarias y {RULES_2027.weeklyOvertimeCap} extra por semana.
           </p>
         </div>

@@ -5,7 +5,7 @@ type TCorrectionChangeProps = {
   size?: 'sm' | 'lg';
 };
 
-const SIZE = { sm: 'text-sm lg:text-sm', lg: 'text-2xl font-bold lg:text-[1.75rem]' } as const;
+const SIZE = { sm: 'text-sm', lg: 'text-2xl font-bold' } as const;
 
 // Hora original → hora pedida (o entrada → salida para una jornada completa).
 export const CorrectionChange = ({ correction, size = 'sm' }: TCorrectionChangeProps) => {
@@ -14,10 +14,10 @@ export const CorrectionChange = ({ correction, size = 'sm' }: TCorrectionChangeP
   }
 
   return (
-    <span className={`inline-flex items-center gap-2.5 tabular-nums ${SIZE[size]}`}>
-      <span className="text-lead line-through decoration-lead/60">{correction.originalTime ?? 'Sin marca'}</span>
-      <span className="text-lead" aria-hidden>→</span>
-      <span className="font-semibold text-ink">{correction.requestedTime}</span>
+    <span className={`inline-flex items-center gap-1.5 tabular-nums ${SIZE[size]}`}>
+      <span className="text-muted-foreground line-through decoration-muted-foreground/60">{correction.originalTime ?? 'Sin marca'}</span>
+      <span className="text-muted-foreground" aria-hidden>→</span>
+      <span className="font-medium">{correction.requestedTime}</span>
     </span>
   );
 };

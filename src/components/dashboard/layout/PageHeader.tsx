@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { HiOutlineArrowLeft } from 'react-icons/hi2';
-import { SectionLabel } from '../ui/SectionLabel';
-import { SectionTitle } from '../ui/SectionTitle';
+import { ArrowLeft } from 'lucide-react';
+import { FADE_IN } from '@/utils/motion/variants';
 
 type TPageHeaderProps = {
   title: string;
@@ -14,24 +13,24 @@ type TPageHeaderProps = {
   leading?: ReactNode;
 };
 
-// Encabezado de cada página del dueño y del admin.
+// Encabezado de cada página (título, descripción y botones), como en la referencia.
 export const PageHeader = ({ title, description, actions, label, back, leading }: TPageHeaderProps) => (
-  <header className="flex flex-col gap-5 px-5 pt-5 md:flex-row md:items-end md:justify-between lg:px-10 lg:pt-10">
-    <div className="min-w-0">
-      {back && (
-        <Link to={back.href} className="mb-5 inline-flex items-center gap-1 text-sm font-semibold text-lead transition-colors hover:text-ink lg:text-sm">
-          <HiOutlineArrowLeft className="size-4 lg:size-4" aria-hidden /> {back.label}
-        </Link>
-      )}
-      <div className="flex items-center gap-5">
+  <header className={`px-4 pt-6 @7xl/content:mx-auto @7xl/content:w-full @7xl/content:max-w-7xl ${FADE_IN}`}>
+    {back && (
+      <Link to={back.href} className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
+        <ArrowLeft className="size-4" aria-hidden /> {back.label}
+      </Link>
+    )}
+    <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+      <div className="flex min-w-0 items-center gap-4">
         {leading}
         <div className="min-w-0">
-          {label && <SectionLabel variant="primary" className="mb-2.5">{label}</SectionLabel>}
-          <SectionTitle>{title}</SectionTitle>
-          {description && <div className="mt-2.5 max-w-2xl text-sm text-lead lg:text-base">{description}</div>}
+          {label && <p className="mb-1 text-sm font-medium text-primary">{label}</p>}
+          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+          {description && <div className="text-muted-foreground">{description}</div>}
         </div>
       </div>
+      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
-    {actions && <div className="flex flex-wrap gap-2.5">{actions}</div>}
   </header>
 );

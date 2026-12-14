@@ -12,7 +12,7 @@ type TResetPasswordFormProps = {
   state: 'form' | 'expired' | 'done';
 };
 
-const ICON = <HiOutlineLockClosed className="size-4.5 lg:size-5" />;
+const ICON = <HiOutlineLockClosed className="size-4.5" />;
 
 // Definir una contraseña nueva desde el enlace del correo. Incluye el estado de enlace vencido o usado.
 export const ResetPasswordForm = ({ loginHref, forgotHref, state }: TResetPasswordFormProps) => {

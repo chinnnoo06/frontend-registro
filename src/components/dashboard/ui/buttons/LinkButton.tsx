@@ -1,3 +1,4 @@
+import { cn } from '@/utils/cn';
 import type { ComponentPropsWithRef } from 'react';
 import { Link } from 'react-router';
 import type { TButtonSize, TButtonVariant, TButtonWidth } from './types';
@@ -20,7 +21,7 @@ export const LinkButton = ({ href, children, variant = 'primary', size = 'md', w
       to={href}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
-      className={`${BUTTON_BASE} ${BUTTON_SIZE[size]} ${BUTTON_WIDTH[width]} ${BUTTON_VARIANT[variant]} ${className ?? ''}`}
+      className={cn(BUTTON_BASE, BUTTON_SIZE[size], BUTTON_WIDTH[width], BUTTON_VARIANT[variant], className)}
     >
       {children}
     </Link>

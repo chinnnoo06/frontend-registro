@@ -1,3 +1,4 @@
+import { toast } from 'sonner';
 import type { TWorker } from '@/types/worker';
 import { ActionButton } from '../ui/buttons/ActionButton';
 import { TextField } from '../ui/form/TextField';
@@ -18,7 +19,15 @@ export const DeactivateWorkerModal = ({ worker, onClose }: TDeactivateWorkerModa
     footer={
       <>
         <ActionButton variant="outline" onClick={onClose}>Cancelar</ActionButton>
-        <ActionButton variant="secondary" onClick={onClose}>Dar de baja</ActionButton>
+        <ActionButton
+          variant="danger"
+          onClick={() => {
+            toast.success(`Diste de baja a ${worker?.name}`, { description: 'Su historial se conserva.' });
+            onClose();
+          }}
+        >
+          Dar de baja
+        </ActionButton>
       </>
     }
   >

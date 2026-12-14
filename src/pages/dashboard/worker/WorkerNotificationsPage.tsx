@@ -6,7 +6,7 @@ import { WORKER_NOTIFICATIONS } from '@/utils/data/notifications';
 export const WorkerNotificationsPage = () => (
   <>
     <WorkerPageTitle description={`${WORKER_NOTIFICATIONS.filter((notification) => !notification.read).length} sin leer`}>Notificaciones</WorkerPageTitle>
-    <section className="overflow-hidden rounded-xl border border-border bg-card">
+    <section className="max-w-3xl overflow-hidden rounded-xl border bg-card shadow-sm">
       <NotificationList notifications={WORKER_NOTIFICATIONS} />
     </section>
   </>

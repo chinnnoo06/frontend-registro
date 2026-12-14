@@ -23,12 +23,12 @@ export const ImageField = ({ label, initials, help, shape = 'circle', canRemove 
     <div className="flex flex-wrap items-center gap-5">
       <Avatar initials={initials} size="xl" shape={shape} />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-ink lg:text-sm">
+        <p className="text-sm font-medium">
           {label}
-          {optional && <span className="ms-1 font-normal text-lead">(opcional)</span>}
+          {optional && <span className="ms-1 font-normal text-muted-foreground">(opcional)</span>}
         </p>
-        <p className="text-xs text-lead lg:text-[0.8125rem]">{help}</p>
-        <div className="mt-2.5 flex flex-wrap gap-2.5">
+        <p className="text-sm text-muted-foreground">{help}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
           <label htmlFor={id} className={`${BUTTON_BASE} ${BUTTON_SIZE.sm} ${BUTTON_VARIANT.outline} ${disabled ? 'pointer-events-none opacity-50' : ''}`}>
             <HiOutlineArrowUpTray className={BUTTON_ICON} aria-hidden />
             {canRemove ? 'Cambiar' : 'Subir imagen'}

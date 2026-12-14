@@ -7,8 +7,8 @@ type TProgressBarProps = {
   className?: string;
 };
 
-const TONE = { ink: 'bg-ink', alert: 'bg-alert', active: 'bg-active', card: 'bg-card' } as const;
-const TRACK = { ink: 'bg-bone', alert: 'bg-alert/15', active: 'bg-active/15', card: 'bg-card/15' } as const;
+const TONE = { ink: 'bg-primary', alert: 'bg-alert', active: 'bg-active', card: 'bg-white' } as const;
+const TRACK = { ink: 'bg-primary/15', alert: 'bg-alert/15', active: 'bg-active/15', card: 'bg-white/15' } as const;
 const SIZE = { sm: 'h-1.5', md: 'h-2' } as const;
 
 export const ProgressBar = ({ value, tone = 'ink', size = 'sm', label, className = '' }: TProgressBarProps) => (
