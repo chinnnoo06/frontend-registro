@@ -4,7 +4,8 @@ import { WEEK_DAYS } from '@/utils/data/catalogs';
 import { COMPANY } from '@/utils/data/company';
 import { ConfirmDialog } from '../../ui/ConfirmDialog';
 import { Alert, AlertDescription, AlertTitle } from '../../ui/shadcn/alert';
-import { Button } from '../../ui/shadcn/button';
+import { usePendingSubmit } from '@/hooks/usePendingSubmit';
+import { SubmitButton } from '../../ui/buttons/SubmitButton';
 import { Input } from '../../ui/shadcn/input';
 import { Label } from '../../ui/shadcn/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/shadcn/select';
@@ -18,6 +19,7 @@ export const WeekStartForm = ({ readOnly }: TWeekStartFormProps) => {
   const { day, from, shortWeek } = COMPANY.scheduledWeekStart;
   const [next, setNext] = useState(day);
   const [open, setOpen] = useState(false);
+  const { pending, wrap } = usePendingSubmit();
 
   return (
     <form
@@ -49,7 +51,7 @@ export const WeekStartForm = ({ readOnly }: TWeekStartFormProps) => {
         </Select>
         <p className="text-sm text-muted-foreground">El cambio aplica desde la siguiente semana completa; nunca a mitad de un corte.</p>
       </div>
-      <Button type="submit" disabled={readOnly}>Programar cambio</Button>
+      <SubmitButton pending={pending} disabled={readOnly}>Programar cambio</SubmitButton>
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
@@ -58,7 +60,7 @@ export const WeekStartForm = ({ readOnly }: TWeekStartFormProps) => {
         confirmText="Confirmar cambio"
         handleConfirm={() => {
           setOpen(false);
-          toast.success('Programamos el cambio de inicio de semana', { description: `Aplica desde el ${from}.` });
+          wrap(() => toast.success('Programamos el cambio de inicio de semana', { description: `Aplica desde el ${from}.` }))(undefined);
         }}
       />
     </form>
