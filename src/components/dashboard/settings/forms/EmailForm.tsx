@@ -3,7 +3,8 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { Alert, AlertDescription, AlertTitle } from '../../ui/shadcn/alert';
-import { Button } from '../../ui/shadcn/button';
+import { usePendingSubmit } from '@/hooks/usePendingSubmit';
+import { SubmitButton } from '../../ui/buttons/SubmitButton';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '../../ui/shadcn/form';
 import { Input } from '../../ui/shadcn/input';
 import { PasswordInput } from '../../ui/shadcn/password-input';
@@ -22,6 +23,7 @@ type TEmailFormProps = {
 
 // Cuenta (AccountForm de la referencia): cambiar el correo con el que entras.
 export const EmailForm = ({ currentEmail, pendingEmail }: TEmailFormProps) => {
+  const { pending, wrap } = usePendingSubmit();
   const form = useForm<TEmailFormValues>({
     resolver: zodResolver(emailFormSchema),
     defaultValues: { email: '', password: '' },
@@ -35,7 +37,7 @@ export const EmailForm = ({ currentEmail, pendingEmail }: TEmailFormProps) => {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+      <form onSubmit={form.handleSubmit(wrap(onSubmit))} className="space-y-8">
         <FormItem>
           <FormLabel>Correo actual</FormLabel>
           <Input value={currentEmail} disabled readOnly />
@@ -74,7 +76,7 @@ export const EmailForm = ({ currentEmail, pendingEmail }: TEmailFormProps) => {
             </FormItem>
           )}
         />
-        <Button type="submit">Enviar enlace</Button>
+        <SubmitButton pending={pending} pendingLabel="Enviando…">Enviar enlace</SubmitButton>
       </form>
     </Form>
   );

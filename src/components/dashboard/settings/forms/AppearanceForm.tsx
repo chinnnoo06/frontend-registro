@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { useTheme } from '@/hooks/useTheme';
 import type { TTheme } from '@/types/theme';
-import { Button } from '../../ui/shadcn/button';
+import { usePendingSubmit } from '@/hooks/usePendingSubmit';
+import { SubmitButton } from '../../ui/buttons/SubmitButton';
 import { Label } from '../../ui/shadcn/label';
 import { RadioGroup, RadioGroupItem } from '../../ui/shadcn/radio-group';
 
@@ -40,13 +41,16 @@ const OPTIONS: { value: TTheme; label: string }[] = [
 export const AppearanceForm = () => {
   const { theme, setTheme } = useTheme();
   const [value, setValue] = useState<TTheme>(theme);
+  const { pending, wrap } = usePendingSubmit(500);
 
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        setTheme(value);
-        toast.success('Actualizamos tu apariencia');
+        wrap(() => {
+          setTheme(value);
+          toast.success('Actualizamos tu apariencia');
+        })(undefined);
       }}
       className="space-y-8"
     >
@@ -72,7 +76,7 @@ export const AppearanceForm = () => {
           ))}
         </RadioGroup>
       </div>
-      <Button type="submit">Actualizar preferencias</Button>
+      <SubmitButton pending={pending}>Actualizar preferencias</SubmitButton>
     </form>
   );
 };

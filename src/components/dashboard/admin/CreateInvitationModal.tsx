@@ -34,7 +34,7 @@ export const CreateInvitationModal = ({ open, onClose }: TCreateInvitationModalP
         </>
       }
     >
-      <TextField label="¿Para quién es?" placeholder="Ej. Panadería La Espiga · por WhatsApp" help="Solo la ves tú, para saber a quién se envió." />
+      <TextField label="¿Para quién es?" autoComplete="off" placeholder="Ej. Panadería La Espiga · por WhatsApp" help="Solo la ves tú, para saber a quién se envió." />
     </Modal>
   );
 };

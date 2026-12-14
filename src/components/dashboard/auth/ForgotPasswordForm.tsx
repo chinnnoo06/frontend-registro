@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { HiOutlineEnvelope } from 'react-icons/hi2';
+import { usePendingSubmit } from '@/hooks/usePendingSubmit';
 import { ActionButton } from '../ui/buttons/ActionButton';
 import { LinkButton } from '../ui/buttons/LinkButton';
 import { TextField } from '../ui/form/TextField';
@@ -17,6 +18,7 @@ type TForgotPasswordFormProps = {
 // Pedir el enlace para recuperar la contraseña. El mensaje de éxito es genérico a propósito.
 export const ForgotPasswordForm = ({ loginHref, placeholder, showWorkerNote = false }: TForgotPasswordFormProps) => {
   const [sent, setSent] = useState(false);
+  const { pending, wrap } = usePendingSubmit();
 
   if (sent) {
     return (
@@ -37,11 +39,11 @@ export const ForgotPasswordForm = ({ loginHref, placeholder, showWorkerNote = fa
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          setSent(true);
+          wrap(() => setSent(true))(undefined);
         }}
       >
         <TextField label="Correo" size="lg" type="email" name="email" autoComplete="email" placeholder={placeholder} icon={<HiOutlineEnvelope className="size-4.5" />} />
-        <ActionButton type="submit" size="lg" width="full">Enviar enlace</ActionButton>
+        <ActionButton type="submit" size="lg" width="full" loading={pending} loadingText="Enviando…">Enviar enlace</ActionButton>
       </form>
       {showWorkerNote && (
         <div className="mt-10 rounded-xl border border-border bg-paper p-5 text-sm leading-relaxed">

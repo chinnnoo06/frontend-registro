@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { HiOutlineArrowRight, HiOutlineBuildingOffice2, HiOutlineEnvelope, HiOutlineLockClosed, HiOutlineUser, HiOutlineWrenchScrewdriver } from 'react-icons/hi2';
+import { usePendingSubmit } from '@/hooks/usePendingSubmit';
 import { ActionButton } from '../ui/buttons/ActionButton';
 import { BUTTON_ICON } from '../ui/buttons/styles';
 import { Notice } from '../ui/Notice';
@@ -21,6 +22,7 @@ const ROLES = [
 
 // Inicio de sesión con pestañas. El dueño entra con correo; el trabajador, con el usuario que le dio su patrón.
 export const LoginForm = ({ demoState }: TLoginFormProps) => {
+  const { pending, wrap } = usePendingSubmit();
   const [role, setRole] = useState<TRole>('owner');
   const isOwner = role === 'owner';
 
@@ -39,7 +41,14 @@ export const LoginForm = ({ demoState }: TLoginFormProps) => {
         </Notice>
       )}
 
-      <form className="space-y-5" noValidate onSubmit={(event) => event.preventDefault()}>
+      <form
+        className="space-y-5"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          wrap(() => undefined)(undefined);
+        }}
+      >
         {isOwner ? (
           <TextField
             key="owner"
@@ -86,7 +95,7 @@ export const LoginForm = ({ demoState }: TLoginFormProps) => {
             Si olvidaste tu contraseña, pídele un enlace nuevo a tu patrón.
           </p>
         )}
-        <ActionButton type="submit" size="lg" width="full">
+        <ActionButton type="submit" size="lg" width="full" loading={pending} loadingText="Entrando…">
           Iniciar sesión
           <HiOutlineArrowRight className={BUTTON_ICON} aria-hidden />
         </ActionButton>

@@ -18,9 +18,9 @@ export const RejectedCompanyForm = () => (
         { value: 'fisica', title: 'Persona física', detail: 'Con actividad empresarial', icon: <HiOutlineUser className="size-5" /> },
       ]}
     />
-    <TextField label="Razón social" size="lg" defaultValue="Ferretería El Clavo de Puebla, S.A. de C.V." icon={<HiOutlineBuildingOffice2 className={ICON} />} />
-    <TextField label="RFC" size="lg" defaultValue="FCP120101XX0" mask="rfc12" icon={<HiOutlineIdentification className={ICON} />} error="Revisa este dato: no coincide con la razón social." />
-    <TextField label="Domicilio" size="lg" maxLength={250} defaultValue="5 de Mayo 210, Centro, 72000 Puebla, Pue." icon={<HiOutlineMapPin className={ICON} />} />
+    <TextField label="Razón social" size="lg" autoComplete="organization" defaultValue="Ferretería El Clavo de Puebla, S.A. de C.V." icon={<HiOutlineBuildingOffice2 className={ICON} />} />
+    <TextField label="RFC" size="lg" autoComplete="off" spellCheck={false} defaultValue="FCP120101XX0" mask="rfc12" icon={<HiOutlineIdentification className={ICON} />} error="Revisa este dato: no coincide con la razón social." />
+    <TextField label="Domicilio" size="lg" autoComplete="street-address" maxLength={250} defaultValue="5 de Mayo 210, Centro, 72000 Puebla, Pue." icon={<HiOutlineMapPin className={ICON} />} />
     <SelectField label="Estado" size="lg" options={MEXICAN_STATES} defaultValue="Puebla" />
     <ActionButton type="submit" size="lg" width="full">Reenviar a revisión</ActionButton>
   </form>

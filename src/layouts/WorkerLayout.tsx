@@ -6,7 +6,9 @@ import { PreviewMenu } from '@/components/dashboard/layout/PreviewMenu';
 import { WorkerBottomNav } from '@/components/dashboard/layout/WorkerBottomNav';
 import { WORKER_NAV } from '@/components/dashboard/layout/navigation';
 import { TermsUpdateModal } from '@/components/dashboard/legal/TermsUpdateModal';
+import { WorkerSkeleton } from '@/components/dashboard/ui/skeletons/WorkerSkeleton';
 import { useDashboardFont } from '@/hooks/useDashboardFont';
+import { useDemoLoading } from '@/hooks/useDemoLoading';
 import type { TWorkerAppState, TWorkerOutletContext } from '@/types/layout';
 import { COMPANY } from '@/utils/data/company';
 import { DEMO_WORKER_ID, WORKERS } from '@/utils/data/workers';
@@ -20,6 +22,7 @@ export const WorkerLayout = () => {
   useDashboardFont();
   const [params] = useSearchParams();
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const loading = useDemoLoading();
   const context: TWorkerOutletContext = { appState: APP_STATES[params.get('estado') ?? ''] ?? 'normal' };
 
   return (
@@ -41,7 +44,7 @@ export const WorkerLayout = () => {
         bottomNav={<WorkerBottomNav />}
       >
         <div id="content" className="w-full px-4 py-6 @7xl/content:mx-auto @7xl/content:max-w-7xl">
-          <Outlet context={context} />
+          {loading ? <WorkerSkeleton /> : <Outlet context={context} />}
         </div>
       </DashboardShell>
       <TermsUpdateModal open={params.get('aviso-nuevo') === '1' && !privacyAccepted} onAccept={() => setPrivacyAccepted(true)} includeTerms={false} />

@@ -1,3 +1,4 @@
+import { Loader2 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import type { ComponentPropsWithRef } from 'react';
 import type { TButtonSize, TButtonVariant, TButtonWidth } from './types';
@@ -32,7 +33,14 @@ export const ActionButton = ({
       aria-busy={loading || undefined}
       className={cn(BUTTON_BASE, BUTTON_SIZE[size], BUTTON_WIDTH[width], BUTTON_VARIANT[variant], BUTTON_DISABLED, className)}
     >
-      {loading ? loadingText : children}
+      {loading ? (
+        <>
+          <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden />
+          {loadingText}
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 };

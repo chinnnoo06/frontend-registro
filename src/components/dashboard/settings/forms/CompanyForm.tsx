@@ -4,7 +4,8 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 import { INDUSTRIES, MEXICAN_STATES, TIME_ZONES } from '@/utils/data/catalogs';
 import { COMPANY } from '@/utils/data/company';
-import { Button } from '../../ui/shadcn/button';
+import { usePendingSubmit } from '@/hooks/usePendingSubmit';
+import { SubmitButton } from '../../ui/buttons/SubmitButton';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '../../ui/shadcn/form';
 import { Input } from '../../ui/shadcn/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/shadcn/select';
@@ -35,6 +36,7 @@ type TCompanyFormProps = {
 
 // Datos de la empresa: logo y datos editables arriba; los legales, solo de consulta, al final.
 export const CompanyForm = ({ readOnly }: TCompanyFormProps) => {
+  const { pending, wrap } = usePendingSubmit();
   const form = useForm<TCompanyFormValues>({
     resolver: zodResolver(companyFormSchema),
     defaultValues: { tradeName: COMPANY.tradeName, industry: COMPANY.industry, address: COMPANY.address, state: COMPANY.state, timeZone: COMPANY.timeZone },
@@ -43,7 +45,7 @@ export const CompanyForm = ({ readOnly }: TCompanyFormProps) => {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(() => toast.success('Guardamos los datos de tu empresa'))} className="space-y-8">
+      <form onSubmit={form.handleSubmit(wrap(() => toast.success('Guardamos los datos de tu empresa')))} className="space-y-8">
         <fieldset disabled={readOnly} className="space-y-8">
           <AvatarField label="Logo" initials={COMPANY.initials} square description="JPG, PNG o WebP. Sin logo mostramos las iniciales." disabled={readOnly} />
           <FormField
@@ -100,7 +102,7 @@ export const CompanyForm = ({ readOnly }: TCompanyFormProps) => {
               )}
             />
           ))}
-          <Button type="submit" disabled={readOnly}>Guardar cambios</Button>
+          <SubmitButton pending={pending} disabled={readOnly}>Guardar cambios</SubmitButton>
         </fieldset>
 
         <Separator />

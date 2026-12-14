@@ -2,7 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
-import { Button } from '../../ui/shadcn/button';
+import { usePendingSubmit } from '@/hooks/usePendingSubmit';
+import { SubmitButton } from '../../ui/buttons/SubmitButton';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '../../ui/shadcn/form';
 import { PasswordInput } from '../../ui/shadcn/password-input';
 
@@ -18,6 +19,7 @@ type TPasswordFormValues = z.infer<typeof passwordFormSchema>;
 
 // Contraseña: actual, nueva y confirmación.
 export const PasswordForm = () => {
+  const { pending, wrap } = usePendingSubmit();
   const form = useForm<TPasswordFormValues>({
     resolver: zodResolver(passwordFormSchema),
     defaultValues: { current: '', password: '', confirm: '' },
@@ -27,10 +29,12 @@ export const PasswordForm = () => {
   return (
     <Form {...form}>
       <form
-        onSubmit={form.handleSubmit(() => {
-          toast.success('Cambiamos tu contraseña');
-          form.reset();
-        })}
+        onSubmit={form.handleSubmit(
+          wrap(() => {
+            toast.success('Cambiamos tu contraseña');
+            form.reset();
+          }),
+        )}
         className="space-y-8"
       >
         <FormField
@@ -73,7 +77,7 @@ export const PasswordForm = () => {
             </FormItem>
           )}
         />
-        <Button type="submit">Cambiar contraseña</Button>
+        <SubmitButton pending={pending} pendingLabel="Cambiando…">Cambiar contraseña</SubmitButton>
       </form>
     </Form>
   );

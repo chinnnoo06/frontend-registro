@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/utils/cn';
 import { Avatar, AvatarFallback, AvatarImage } from '../../ui/shadcn/avatar';
@@ -18,24 +19,46 @@ type TAvatarFieldProps = {
 export const AvatarField = ({ label, initials, description, square = false, disabled = false }: TAvatarFieldProps) => {
   const input = useRef<HTMLInputElement>(null);
   const [src, setSrc] = useState<string>();
+  // Subida de ejemplo: barra determinada (0–100 %) porque tarda más de 1 s y se conoce el tamaño.
+  const [progress, setProgress] = useState<number | null>(null);
+  const [pendingSrc, setPendingSrc] = useState<string>();
+
+  useEffect(() => {
+    if (progress === null) return;
+    if (progress >= 100) {
+      const done = window.setTimeout(() => {
+        setSrc(pendingSrc);
+        setProgress(null);
+        toast.success(`Subimos ${square ? 'el logo' : 'la foto'}`);
+      }, 250);
+      return () => window.clearTimeout(done);
+    }
+    const tick = window.setTimeout(() => setProgress((value) => Math.min(100, (value ?? 0) + 12)), 120);
+    return () => window.clearTimeout(tick);
+  }, [progress, pendingSrc, square]);
+
+  const uploading = progress !== null;
 
   return (
     <div className="grid gap-2">
       <Label>{label}</Label>
       <div className="flex items-center gap-4">
-        <Avatar className={cn('size-16', square && 'rounded-lg')}>
-          {src && <AvatarImage src={src} alt="" />}
-          <AvatarFallback className={cn('text-lg', square && 'rounded-lg')}>{initials}</AvatarFallback>
-        </Avatar>
+        <div className="relative">
+          <Avatar className={cn('size-16 transition-opacity', square && 'rounded-lg', uploading && 'opacity-40')}>
+            {src && <AvatarImage src={src} alt="" />}
+            <AvatarFallback className={cn('text-lg', square && 'rounded-lg')}>{initials}</AvatarFallback>
+          </Avatar>
+          {uploading && <Loader2 className="absolute inset-0 m-auto size-5 animate-spin text-foreground motion-reduce:animate-none" aria-hidden />}
+        </div>
         <div className="flex gap-2">
-          <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => input.current?.click()}>
-            Cambiar
+          <Button type="button" variant="outline" size="sm" disabled={disabled || uploading} onClick={() => input.current?.click()}>
+            {uploading ? 'Subiendo…' : 'Cambiar'}
           </Button>
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            disabled={disabled || !src}
+            disabled={disabled || !src || uploading}
             onClick={() => {
               setSrc(undefined);
               toast.success(`Quitamos ${square ? 'el logo' : 'la foto'}`);
@@ -57,11 +80,22 @@ export const AvatarField = ({ label, initials, description, square = false, disa
               toast.warning('La imagen pesa más de 2 MB', { description: 'Elige una más ligera.' });
               return;
             }
-            setSrc(URL.createObjectURL(file));
+            setPendingSrc(URL.createObjectURL(file));
+            setProgress(0);
+            event.target.value = '';
           }}
         />
       </div>
-      <p className="text-sm text-muted-foreground">{description}</p>
+      {uploading ? (
+        <div className="grid max-w-xs gap-1.5" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Subiendo ${square ? 'el logo' : 'la foto'}`}>
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-primary transition-[width] duration-150 ease-out" style={{ width: `${progress}%` }} />
+          </div>
+          <p className="cifra text-xs text-muted-foreground">Subiendo… {progress} %</p>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">{description}</p>
+      )}
     </div>
   );
 };

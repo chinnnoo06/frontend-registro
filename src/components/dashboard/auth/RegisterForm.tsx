@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { HiOutlineArrowLeft, HiOutlineArrowRight } from 'react-icons/hi2';
+import { usePendingSubmit } from '@/hooks/usePendingSubmit';
 import { ActionButton } from '../ui/buttons/ActionButton';
 import { BUTTON_ICON } from '../ui/buttons/styles';
 import { RegisterCompanyStep } from './RegisterCompanyStep';
@@ -18,6 +19,8 @@ export const RegisterForm = ({ onSubmit }: TRegisterFormProps) => {
   const [step, setStep] = useState(0);
   const isLast = step === STEPS.length - 1;
 
+  const { pending, wrap } = usePendingSubmit(1200);
+
   return (
     <>
       <RegisterStepper steps={STEPS} current={step} />
@@ -26,7 +29,7 @@ export const RegisterForm = ({ onSubmit }: TRegisterFormProps) => {
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          onSubmit();
+          wrap(onSubmit)(undefined);
         }}
       >
         {step === 0 && <RegisterCompanyStep />}
@@ -40,7 +43,7 @@ export const RegisterForm = ({ onSubmit }: TRegisterFormProps) => {
             </ActionButton>
           )}
           {isLast ? (
-            <ActionButton type="submit" size="lg" className="flex-1">Enviar a revisión</ActionButton>
+            <ActionButton type="submit" size="lg" className="flex-1" loading={pending} loadingText="Enviando…">Enviar a revisión</ActionButton>
           ) : (
             <ActionButton size="lg" className="flex-1" onClick={() => setStep((value) => value + 1)}>
               Continuar <HiOutlineArrowRight className={BUTTON_ICON} aria-hidden />
