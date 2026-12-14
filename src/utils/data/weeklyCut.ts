@@ -27,3 +27,15 @@ export const TEAM_WEEK_CHART = [
   { day: 'Sáb', ordinary: 41, overtime: 1 },
   { day: 'Dom', ordinary: 0, overtime: 0 },
 ];
+
+/** Horas extra de toda la plantilla en las últimas 8 semanas; la última es la del corte (4 al 10 ene). */
+export const OVERTIME_TREND = [
+  { week: '16 nov', label: '16 al 22 nov', double: 4.5, triple: 0 },
+  { week: '23 nov', label: '23 al 29 nov', double: 6, triple: 0.5 },
+  { week: '30 nov', label: '30 nov al 6 dic', double: 7.25, triple: 1 },
+  { week: '7 dic', label: '7 al 13 dic', double: 5.5, triple: 0 },
+  { week: '14 dic', label: '14 al 20 dic', double: 8, triple: 1.25 },
+  { week: '21 dic', label: '21 al 27 dic', double: 3, triple: 0 },
+  { week: '28 dic', label: '28 dic al 3 ene', double: 2.5, triple: 0 },
+  { week: '4 ene', label: '4 al 10 ene', double: 3 + 25 / 60, triple: 0 },
+];

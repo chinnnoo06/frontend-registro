@@ -6,6 +6,7 @@ import { DataTable } from '@/components/dashboard/data-table/DataTable';
 import { PageContent } from '@/components/dashboard/layout/PageContent';
 import { PageHeader } from '@/components/dashboard/layout/PageHeader';
 import { EstimateLegend } from '@/components/dashboard/legal/EstimateLegend';
+import { OvertimeTrendChart } from '@/components/dashboard/owner/weekly-cut/OvertimeTrendChart';
 import { getWeeklyCutColumns } from '@/components/dashboard/owner/weekly-cut/weeklyCutColumns';
 import { Card } from '@/components/dashboard/ui/Card';
 import { ProgressBar } from '@/components/dashboard/ui/ProgressBar';
@@ -68,6 +69,10 @@ export const WeeklyCutPage = () => {
                 icon={<Wallet />}
               />
             </div>
+
+            <Card title="Horas extra por semana" description="Las últimas 8 semanas de toda la plantilla, para ver si van subiendo.">
+              <OvertimeTrendChart />
+            </Card>
 
             <Card
               title="Salarios de la semana"

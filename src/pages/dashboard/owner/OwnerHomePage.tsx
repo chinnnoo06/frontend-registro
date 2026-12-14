@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/dashboard/layout/PageHeader';
 import { WarningsLegend } from '@/components/dashboard/legal/WarningsLegend';
 import { PendingRequestsList } from '@/components/dashboard/owner/home/PendingRequestsList';
 import { TeamNowTable } from '@/components/dashboard/owner/home/TeamNowTable';
+import { TeamStatusDonut } from '@/components/dashboard/owner/home/TeamStatusDonut';
 import { TeamWeekChart } from '@/components/dashboard/owner/home/TeamWeekChart';
 import { LinkButton } from '@/components/dashboard/ui/buttons/LinkButton';
 import { Card } from '@/components/dashboard/ui/Card';
@@ -61,9 +62,14 @@ export const OwnerHomePage = () => {
           <TeamNowTable workers={active} warnings={WARNINGS} />
         </Card>
 
-        <Card title="Avisos" description="Lo que conviene revisar antes de que se convierta en un problema." footer={<WarningsLegend />} flush>
-          <WarningList warnings={WARNINGS} />
-        </Card>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
+          <Card className="lg:col-span-3" title="Estado de tu gente" description="Pasa el cursor por la dona o la lista para ver cada grupo.">
+            <TeamStatusDonut working={count('working')} onBreak={count('on-break')} offShift={count('off-shift')} />
+          </Card>
+          <Card className="lg:col-span-4" title="Avisos" description="Lo que conviene revisar antes de que se convierta en un problema." footer={<WarningsLegend />} flush>
+            <WarningList warnings={WARNINGS} />
+          </Card>
+        </div>
           </>
         )}
       </PageContent>
