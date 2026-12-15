@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router';
-import { FilePen } from 'lucide-react';
+import { HiOutlinePencilSquare } from 'react-icons/hi2';
 import { ApproveCorrectionModal } from '@/components/dashboard/corrections/ApproveCorrectionModal';
 import { CORRECTION_KIND, CORRECTION_STATUS } from '@/components/dashboard/corrections/correctionLabels';
 import { RejectCorrectionModal } from '@/components/dashboard/corrections/RejectCorrectionModal';
@@ -33,7 +33,7 @@ export const CorrectionsPage = () => {
         description="Aprueba o rechaza lo que pide tu gente, y corrige tú un registro cuando haga falta."
         actions={
           <Button disabled={readOnly} onClick={() => setPicking(true)}>
-            Corregir un registro <FilePen size={18} />
+            Corregir un registro <HiOutlinePencilSquare size={18} />
           </Button>
         }
       />

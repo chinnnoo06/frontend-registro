@@ -1,5 +1,5 @@
 import { useState, type InputHTMLAttributes, type Ref } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { HiOutlineEye, HiOutlineEyeSlash } from 'react-icons/hi2';
 import { cn } from '@/utils/cn';
 import { Button } from './button';
 
@@ -28,7 +28,7 @@ export const PasswordInput = ({ className, disabled, ref, ...props }: TPasswordI
         className="absolute inset-e-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-md text-muted-foreground"
         onClick={() => setShowPassword((prev) => !prev)}
       >
-        {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
+        {showPassword ? <HiOutlineEye size={18} /> : <HiOutlineEyeSlash size={18} />}
         <span className="sr-only">{showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}</span>
       </Button>
     </div>

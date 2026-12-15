@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { useNavigate, useOutletContext } from 'react-router';
-import { Link2, RotateCcw, UserMinus, UserPen } from 'lucide-react';
+import { Link, useNavigate, useOutletContext } from 'react-router';
+import { HiOutlineArrowDownTray, HiOutlineArrowUturnLeft, HiOutlineLink, HiOutlinePencilSquare, HiOutlineUserMinus } from 'react-icons/hi2';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/dashboard/layout/PageHeader';
 import { Avatar } from '@/components/dashboard/ui/Avatar';
@@ -44,20 +44,32 @@ export const WorkerDetailShell = ({ worker, editing = false, children }: TWorker
         actions={
           isActive ? (
             <>
+              <Button variant="outline" asChild>
+                <Link to={`/empresa/reportes?trabajador=${worker.id}`}>
+                  <HiOutlineArrowDownTray /> Descargar reporte
+                </Link>
+              </Button>
               <Button variant="outline" disabled={readOnly} onClick={() => navigate(`${detailUrl}/editar`)}>
-                <UserPen /> Editar
+                <HiOutlinePencilSquare /> Editar
               </Button>
               <Button variant="outline" disabled={readOnly} onClick={() => setResetOpen(true)}>
-                <Link2 /> Restablecer acceso
+                <HiOutlineLink /> Restablecer acceso
               </Button>
               <Button variant="ghost" disabled={readOnly} onClick={() => setDeactivateOpen(true)}>
-                <UserMinus /> Dar de baja
+                <HiOutlineUserMinus /> Dar de baja
               </Button>
             </>
           ) : (
-            <Button disabled={readOnly} onClick={() => toast.success(`${worker.name} está activo otra vez`)}>
-              <RotateCcw /> Reactivar
-            </Button>
+            <>
+              <Button variant="outline" asChild>
+                <Link to={`/empresa/reportes?trabajador=${worker.id}`}>
+                  <HiOutlineArrowDownTray /> Descargar reporte
+                </Link>
+              </Button>
+              <Button disabled={readOnly} onClick={() => toast.success(`${worker.name} está activo otra vez`)}>
+                <HiOutlineArrowUturnLeft /> Reactivar
+              </Button>
+            </>
           )
         }
       />

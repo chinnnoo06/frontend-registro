@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { ChevronsUpDown, LogOut } from 'lucide-react';
+import { HiOutlineArrowRightStartOnRectangle, HiOutlineChevronUpDown } from 'react-icons/hi2';
 import type { TSessionUser } from '@/types/navigation';
 import { Avatar, AvatarFallback } from '../ui/shadcn/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/shadcn/dropdown-menu';
@@ -37,7 +37,7 @@ export const NavUser = ({ user }: TNavUserProps) => {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton size="lg" className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
               <UserCard user={user} />
-              <ChevronsUpDown className="ms-auto size-4" />
+              <HiOutlineChevronUpDown className="ms-auto size-4" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg" side={isMobile ? 'bottom' : 'right'} align="end" sideOffset={4}>
@@ -72,7 +72,7 @@ export const NavUser = ({ user }: TNavUserProps) => {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive" onClick={() => setSignOutOpen(true)}>
-              <LogOut />
+              <HiOutlineArrowRightStartOnRectangle />
               Cerrar sesión
             </DropdownMenuItem>
           </DropdownMenuContent>

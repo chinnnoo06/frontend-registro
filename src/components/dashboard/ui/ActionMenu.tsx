@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MoreHorizontal } from 'lucide-react';
+import { HiOutlineEllipsisHorizontal } from 'react-icons/hi2';
 import { cn } from '@/utils/cn';
 import { Button } from './shadcn/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuShortcut, DropdownMenuTrigger } from './shadcn/dropdown-menu';
@@ -22,7 +22,7 @@ export const ActionMenu = ({ label, items }: TActionMenuProps) => (
   <DropdownMenu modal={false}>
     <DropdownMenuTrigger asChild>
       <Button variant="ghost" className="flex h-8 w-8 p-0 data-[state=open]:bg-muted">
-        <MoreHorizontal className="h-4 w-4" />
+        <HiOutlineEllipsisHorizontal className="h-4 w-4" />
         <span className="sr-only">{label}</span>
       </Button>
     </DropdownMenuTrigger>

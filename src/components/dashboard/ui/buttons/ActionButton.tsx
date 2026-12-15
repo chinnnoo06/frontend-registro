@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react';
+import { HiOutlineArrowPath } from 'react-icons/hi2';
 import { cn } from '@/utils/cn';
 import type { ComponentPropsWithRef } from 'react';
 import type { TButtonSize, TButtonVariant, TButtonWidth } from './types';
@@ -35,7 +35,7 @@ export const ActionButton = ({
     >
       {loading ? (
         <>
-          <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden />
+          <HiOutlineArrowPath className="size-4 animate-spin motion-reduce:animate-none" aria-hidden />
           {loadingText}
         </>
       ) : (

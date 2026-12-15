@@ -1,6 +1,6 @@
 
 import * as React from 'react'
-import { CheckIcon, PlusCircledIcon } from '@radix-ui/react-icons'
+import { HiOutlineCheck, HiOutlinePlusCircle } from 'react-icons/hi2';
 import { type Column } from '@tanstack/react-table'
 import { cn } from '@/utils/cn'
 import { Badge } from '@/components/dashboard/ui/shadcn/badge'
@@ -43,7 +43,7 @@ export function DataTableFacetedFilter<TData, TValue>({
     <Popover>
       <PopoverTrigger asChild>
         <Button variant='outline' size='sm' className='h-8 border-dashed'>
-          <PlusCircledIcon className='size-4' />
+          <HiOutlinePlusCircle className='size-4' />
           {title}
           {selectedValues?.size > 0 && (
             <>
@@ -111,7 +111,7 @@ export function DataTableFacetedFilter<TData, TValue>({
                           : 'opacity-50 [&_svg]:invisible'
                       )}
                     >
-                      <CheckIcon className={cn('h-4 w-4 text-background')} />
+                      <HiOutlineCheck className={cn('h-4 w-4 text-background')} />
                     </div>
                     {option.icon && (
                       <option.icon className='size-4 text-muted-foreground' />

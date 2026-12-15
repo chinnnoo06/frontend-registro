@@ -1,25 +1,4 @@
-import {
-  Bell,
-  BookText,
-  Building2,
-  CalendarDays,
-  ClipboardCheck,
-  ClipboardList,
-  Clock,
-  CreditCard,
-  History,
-  KeyRound,
-  LayoutDashboard,
-  Link2,
-  Palette,
-  Scale,
-  Settings,
-  UserCog,
-  UserRound,
-  Users,
-  Wallet,
-  Wrench,
-} from 'lucide-react';
+import { HiOutlineBell, HiOutlineBookOpen, HiOutlineBuildingOffice2, HiOutlineCalendarDays, HiOutlineClipboardDocumentCheck, HiOutlineClipboardDocumentList, HiOutlineClock, HiOutlineCog6Tooth, HiOutlineCreditCard, HiOutlineDocumentArrowDown, HiOutlineKey, HiOutlineLink, HiOutlineScale, HiOutlineSquares2X2, HiOutlineSwatch, HiOutlineUser, HiOutlineUserCircle, HiOutlineUsers, HiOutlineWallet, HiOutlineWrench } from 'react-icons/hi2';
 import type { TNavGroup } from '@/types/navigation';
 import { CORRECTIONS } from '@/utils/data/corrections';
 import { OWNER_NOTIFICATIONS, WORKER_NOTIFICATIONS } from '@/utils/data/notifications';
@@ -32,13 +11,14 @@ export const OWNER_NAV: TNavGroup[] = [
   {
     title: 'Operación',
     items: [
-      { title: 'Inicio', url: '/empresa/inicio', icon: LayoutDashboard },
-      { title: 'Trabajadores', url: '/empresa/trabajadores', icon: Users },
-      { title: 'Corte semanal', url: '/empresa/corte-semanal', icon: Wallet },
-      { title: 'Correcciones', url: '/empresa/correcciones', icon: ClipboardCheck, badge: pendingCorrections ? String(pendingCorrections) : undefined },
-      { title: 'Avisos legales', url: '/empresa/avisos-legales', icon: Scale },
-      { title: 'Bitácora', url: '/empresa/bitacora', icon: BookText },
-      { title: 'Notificaciones', url: '/empresa/notificaciones', icon: Bell, badge: ownerUnread ? String(ownerUnread) : undefined },
+      { title: 'Inicio', url: '/empresa/inicio', icon: HiOutlineSquares2X2 },
+      { title: 'Trabajadores', url: '/empresa/trabajadores', icon: HiOutlineUsers },
+      { title: 'Corte semanal', url: '/empresa/corte-semanal', icon: HiOutlineWallet },
+      { title: 'Correcciones', url: '/empresa/correcciones', icon: HiOutlineClipboardDocumentCheck, badge: pendingCorrections ? String(pendingCorrections) : undefined },
+      { title: 'Reportes', url: '/empresa/reportes', icon: HiOutlineDocumentArrowDown },
+      { title: 'Avisos legales', url: '/empresa/avisos-legales', icon: HiOutlineScale },
+      { title: 'Bitácora', url: '/empresa/bitacora', icon: HiOutlineBookOpen },
+      { title: 'Notificaciones', url: '/empresa/notificaciones', icon: HiOutlineBell, badge: ownerUnread ? String(ownerUnread) : undefined },
     ],
   },
   {
@@ -47,15 +27,15 @@ export const OWNER_NAV: TNavGroup[] = [
       {
         title: 'Ajustes',
         url: '/empresa/perfil',
-        icon: Settings,
+        icon: HiOutlineCog6Tooth,
         items: [
-          { title: 'Perfil', url: '/empresa/perfil', icon: UserCog },
-          { title: 'Cuenta', url: '/empresa/perfil/cuenta', icon: Wrench },
-          { title: 'Contraseña', url: '/empresa/perfil/contrasena', icon: KeyRound },
-          { title: 'Apariencia', url: '/empresa/perfil/apariencia', icon: Palette },
-          { title: 'Empresa', url: '/empresa/datos', icon: Building2 },
-          { title: 'Semana laboral', url: '/empresa/datos/semana', icon: CalendarDays },
-          { title: 'Plan', url: '/empresa/plan', icon: CreditCard },
+          { title: 'Perfil', url: '/empresa/perfil', icon: HiOutlineUserCircle },
+          { title: 'Cuenta', url: '/empresa/perfil/cuenta', icon: HiOutlineWrench },
+          { title: 'Contraseña', url: '/empresa/perfil/contrasena', icon: HiOutlineKey },
+          { title: 'Apariencia', url: '/empresa/perfil/apariencia', icon: HiOutlineSwatch },
+          { title: 'Empresa', url: '/empresa/datos', icon: HiOutlineBuildingOffice2 },
+          { title: 'Semana laboral', url: '/empresa/datos/semana', icon: HiOutlineCalendarDays },
+          { title: 'Plan', url: '/empresa/plan', icon: HiOutlineCreditCard },
         ],
       },
     ],
@@ -66,8 +46,8 @@ export const ADMIN_NAV: TNavGroup[] = [
   {
     title: 'Administración',
     items: [
-      { title: 'Empresas', url: '/admin/empresas', icon: Building2 },
-      { title: 'Invitaciones', url: '/admin/invitaciones', icon: Link2 },
+      { title: 'Empresas', url: '/admin/empresas', icon: HiOutlineBuildingOffice2 },
+      { title: 'Invitaciones', url: '/admin/invitaciones', icon: HiOutlineLink },
     ],
   },
   {
@@ -76,11 +56,11 @@ export const ADMIN_NAV: TNavGroup[] = [
       {
         title: 'Mi cuenta',
         url: '/admin/mi-cuenta',
-        icon: Settings,
+        icon: HiOutlineCog6Tooth,
         items: [
-          { title: 'Cuenta', url: '/admin/mi-cuenta', icon: UserCog },
-          { title: 'Contraseña', url: '/admin/mi-cuenta/contrasena', icon: KeyRound },
-          { title: 'Apariencia', url: '/admin/mi-cuenta/apariencia', icon: Palette },
+          { title: 'Cuenta', url: '/admin/mi-cuenta', icon: HiOutlineUserCircle },
+          { title: 'Contraseña', url: '/admin/mi-cuenta/contrasena', icon: HiOutlineKey },
+          { title: 'Apariencia', url: '/admin/mi-cuenta/apariencia', icon: HiOutlineSwatch },
         ],
       },
     ],
@@ -91,12 +71,12 @@ export const WORKER_NAV: TNavGroup[] = [
   {
     title: 'Mi jornada',
     items: [
-      { title: 'Hoy', url: '/trabajador', icon: Clock },
-      { title: 'Semana', url: '/trabajador/semana', icon: CalendarDays },
-      { title: 'Historial', url: '/trabajador/historial', icon: History },
-      { title: 'Correcciones', url: '/trabajador/correcciones', icon: ClipboardList },
-      { title: 'Notificaciones', url: '/trabajador/notificaciones', icon: Bell, badge: workerUnread ? String(workerUnread) : undefined },
-      { title: 'Perfil', url: '/trabajador/perfil', icon: UserRound },
+      { title: 'Hoy', url: '/trabajador', icon: HiOutlineClock },
+      { title: 'Semana', url: '/trabajador/semana', icon: HiOutlineCalendarDays },
+      { title: 'Historial', url: '/trabajador/historial', icon: HiOutlineClock },
+      { title: 'Correcciones', url: '/trabajador/correcciones', icon: HiOutlineClipboardDocumentList },
+      { title: 'Notificaciones', url: '/trabajador/notificaciones', icon: HiOutlineBell, badge: workerUnread ? String(workerUnread) : undefined },
+      { title: 'Perfil', url: '/trabajador/perfil', icon: HiOutlineUser },
     ],
   },
 ];

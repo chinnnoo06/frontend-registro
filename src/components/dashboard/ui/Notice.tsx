@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CircleCheck, Info, TriangleAlert } from 'lucide-react';
+import { HiOutlineCheckCircle, HiOutlineExclamationTriangle, HiOutlineInformationCircle } from 'react-icons/hi2';
 import { cn } from '@/utils/cn';
 
 type TNoticeProps = {
@@ -11,9 +11,9 @@ type TNoticeProps = {
 };
 
 const TONE = {
-  alert: { box: 'border-alert/40 bg-alert/8', title: 'text-alert', icon: TriangleAlert, iconColor: 'text-alert' },
-  neutral: { box: 'bg-card', title: 'text-foreground', icon: Info, iconColor: 'text-muted-foreground' },
-  active: { box: 'border-active/40 bg-active/8', title: 'text-active', icon: CircleCheck, iconColor: 'text-active' },
+  alert: { box: 'border-alert/40 bg-alert/8', title: 'text-alert', icon: HiOutlineExclamationTriangle, iconColor: 'text-alert' },
+  neutral: { box: 'bg-card', title: 'text-foreground', icon: HiOutlineInformationCircle, iconColor: 'text-muted-foreground' },
+  active: { box: 'border-active/40 bg-active/8', title: 'text-active', icon: HiOutlineCheckCircle, iconColor: 'text-active' },
 } as const;
 
 // Aviso con el acabado del Alert de shadcn/ui. El rojo nunca significa error: las alertas van en ámbar.

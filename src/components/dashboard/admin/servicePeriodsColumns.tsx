@@ -1,5 +1,5 @@
 import type { ColumnDef } from '@tanstack/react-table';
-import { MoreHorizontal, Pencil } from 'lucide-react';
+import { HiOutlineEllipsisHorizontal, HiOutlinePencil } from 'react-icons/hi2';
 import type { TServicePeriod } from '@/types/company';
 import { cn } from '@/utils/cn';
 import { DataTableColumnHeader } from '../data-table/column-header';
@@ -58,14 +58,14 @@ export const getServicePeriodsColumns = (onEditNote: (period: TServicePeriod) =>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="flex h-8 w-8 p-0 data-[state=open]:bg-muted">
-            <MoreHorizontal className="h-4 w-4" />
+            <HiOutlineEllipsisHorizontal className="h-4 w-4" />
             <span className="sr-only">Abrir menú</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-44">
           <DropdownMenuItem onClick={() => onEditNote(row.original)}>
             Editar la nota
-            <Pencil className="ms-auto" size={16} />
+            <HiOutlinePencil className="ms-auto" size={16} />
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

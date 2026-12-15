@@ -1,4 +1,4 @@
-import { CalendarDays, Clock, Coins } from 'lucide-react';
+import { HiOutlineBanknotes, HiOutlineCalendarDays, HiOutlineClock } from 'react-icons/hi2';
 import { Card } from '@/components/dashboard/ui/Card';
 import { StatCard } from '@/components/dashboard/ui/StatCard';
 import { WorkerWeekChart } from '@/components/dashboard/worker/week/WorkerWeekChart';
@@ -28,10 +28,10 @@ export const WorkerWeekPage = () => (
     </div>
 
     <section className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <StatCard style={stagger(0)} label="Trabajadas" value={LAST_WEEK_TOTALS.worked} caption="horas en total" icon={<Clock />} highlight />
-      <StatCard style={stagger(1)} label="Ordinarias" value={LAST_WEEK_TOTALS.ordinary} caption={`de ${RULES_2027.weeklyLimit} a la semana`} icon={<CalendarDays />} hint="Las horas de tu jornada normal. En 2027 el máximo es de 46 a la semana." />
-      <StatCard style={stagger(2)} label="Extra dobles" value={LAST_WEEK_TOTALS.double} caption={`de ${RULES_2027.weeklyOvertimeCap} permitidas`} icon={<Coins />} hint="Las primeras horas extra de la semana. Se pagan al doble." />
-      <StatCard style={stagger(3)} label="Extra triples" value={LAST_WEEK_TOTALS.triple} caption="pasando el tope" icon={<Coins />} hint="Las horas extra que pasan del tope semanal. Se pagan al triple." />
+      <StatCard style={stagger(0)} label="Trabajadas" value={LAST_WEEK_TOTALS.worked} caption="horas en total" icon={<HiOutlineClock />} highlight />
+      <StatCard style={stagger(1)} label="Ordinarias" value={LAST_WEEK_TOTALS.ordinary} caption={`de ${RULES_2027.weeklyLimit} a la semana`} icon={<HiOutlineCalendarDays />} hint="Las horas de tu jornada normal. En 2027 el máximo es de 46 a la semana." />
+      <StatCard style={stagger(2)} label="Extra dobles" value={LAST_WEEK_TOTALS.double} caption={`de ${RULES_2027.weeklyOvertimeCap} permitidas`} icon={<HiOutlineBanknotes />} hint="Las primeras horas extra de la semana. Se pagan al doble." />
+      <StatCard style={stagger(3)} label="Extra triples" value={LAST_WEEK_TOTALS.triple} caption="pasando el tope" icon={<HiOutlineBanknotes />} hint="Las horas extra que pasan del tope semanal. Se pagan al triple." />
     </section>
 
     <Card className="mb-4" title="Horas por día" description="Pasa el cursor o toca una barra para ver las horas exactas de ese día.">

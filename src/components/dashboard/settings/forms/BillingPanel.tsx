@@ -1,4 +1,4 @@
-import { Check, MessageCircle } from 'lucide-react';
+import { HiOutlineChatBubbleOvalLeft, HiOutlineCheck } from 'react-icons/hi2';
 import { PLANS } from '@/utils/data/catalogs';
 import { PLAN, SERVICE_PERIODS } from '@/utils/data/company';
 import { cn } from '@/utils/cn';
@@ -30,7 +30,7 @@ export const BillingPanel = () => {
               <ul className="my-4 flex-1 space-y-1.5 text-sm">
                 {[`Hasta ${plan.workers} trabajadores`, ...FEATURES].map((feature) => (
                   <li key={feature} className="flex items-start gap-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                    <HiOutlineCheck className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                     {feature}
                   </li>
                 ))}
@@ -40,7 +40,7 @@ export const BillingPanel = () => {
                   <span>Plan actual</span>
                 ) : (
                   <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">
-                    <MessageCircle />
+                    <HiOutlineChatBubbleOvalLeft />
                     {index > currentIndex ? `Subir a ${plan.name}` : `Cambiar a ${plan.name}`}
                   </a>
                 )}
@@ -51,7 +51,7 @@ export const BillingPanel = () => {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Tienes {PLAN.activeWorkers} de {PLAN.workerLimit} trabajadores activos. Tu servicio está pagado hasta el {PLAN.expiresAt}; los cambios de plan y las renovaciones se hacen por WhatsApp. Precios en pesos al mes, más IVA si requieres factura.
+        Tienes {PLAN.activeWorkers} de {PLAN.workerLimit} trabajadores activos. Tu servicio está pagado hasta el {PLAN.expiresAt}. Si vence, tienes {PLAN.graceDays} días de gracia para renovar. Pasado ese plazo solo podrás consultar y exportar. Los cambios de plan y las renovaciones se hacen por WhatsApp. Precios en pesos al mes, más IVA si requieres factura.
       </p>
 
       <div>

@@ -1,10 +1,5 @@
 
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  CaretSortIcon,
-  EyeNoneIcon,
-} from '@radix-ui/react-icons'
+import { HiOutlineArrowDown, HiOutlineArrowUp, HiOutlineChevronUpDown, HiOutlineEyeSlash } from 'react-icons/hi2';
 import { type Column } from '@tanstack/react-table'
 import { cn } from '@/utils/cn'
 import { Button } from '@/components/dashboard/ui/shadcn/button'
@@ -42,28 +37,28 @@ export function DataTableColumnHeader<TData, TValue>({
           >
             <span>{title}</span>
             {column.getIsSorted() === 'desc' ? (
-              <ArrowDownIcon className='ms-2 h-4 w-4' />
+              <HiOutlineArrowDown className='ms-2 h-4 w-4' />
             ) : column.getIsSorted() === 'asc' ? (
-              <ArrowUpIcon className='ms-2 h-4 w-4' />
+              <HiOutlineArrowUp className='ms-2 h-4 w-4' />
             ) : (
-              <CaretSortIcon className='ms-2 h-4 w-4' />
+              <HiOutlineChevronUpDown className='ms-2 h-4 w-4' />
             )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align='start'>
           <DropdownMenuItem onClick={() => column.toggleSorting(false)}>
-            <ArrowUpIcon className='size-3.5 text-muted-foreground/70' />
+            <HiOutlineArrowUp className='size-3.5 text-muted-foreground/70' />
             Ascendente
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => column.toggleSorting(true)}>
-            <ArrowDownIcon className='size-3.5 text-muted-foreground/70' />
+            <HiOutlineArrowDown className='size-3.5 text-muted-foreground/70' />
             Descendente
           </DropdownMenuItem>
           {column.getCanHide() && (
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => column.toggleVisibility(false)}>
-                <EyeNoneIcon className='size-3.5 text-muted-foreground/70' />
+                <HiOutlineEyeSlash className='size-3.5 text-muted-foreground/70' />
                 Ocultar
               </DropdownMenuItem>
             </>

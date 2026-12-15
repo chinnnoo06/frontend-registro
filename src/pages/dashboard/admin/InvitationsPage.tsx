@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
-import { Plus } from 'lucide-react';
+import { HiOutlinePlus } from 'react-icons/hi2';
 import { toast } from 'sonner';
 import { CreateInvitationModal } from '@/components/dashboard/admin/CreateInvitationModal';
 import { INVITATION } from '@/components/dashboard/admin/companyLabels';
@@ -66,7 +66,7 @@ export const InvitationsPage = () => {
         description="Cada empresa se registra con un enlace de invitación. Genera uno y mándalo por WhatsApp o correo."
         actions={
           <Button onClick={() => setCreating(true)}>
-            Generar invitación <Plus size={18} />
+            Generar invitación <HiOutlinePlus size={18} />
           </Button>
         }
       />

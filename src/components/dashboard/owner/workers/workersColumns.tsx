@@ -1,5 +1,5 @@
 import type { ColumnDef } from '@tanstack/react-table';
-import { Link2, RotateCcw, UserMinus, UserPen } from 'lucide-react';
+import { HiOutlineArrowUturnLeft, HiOutlineLink, HiOutlinePencilSquare, HiOutlineUserMinus } from 'react-icons/hi2';
 import type { TWorker } from '@/types/worker';
 import { DataTableColumnHeader } from '../../data-table/column-header';
 import { ActionMenu } from '../../ui/ActionMenu';
@@ -92,11 +92,11 @@ export const getWorkersColumns = ({ readOnly, onEdit, onResetAccess, onDeactivat
           label={`Acciones para ${worker.name}`}
           items={
             worker.status === 'inactive'
-              ? [{ label: 'Reactivar', icon: <RotateCcw />, disabled: readOnly, onSelect: () => onReactivate(worker) }]
+              ? [{ label: 'Reactivar', icon: <HiOutlineArrowUturnLeft />, disabled: readOnly, onSelect: () => onReactivate(worker) }]
               : [
-                  { label: 'Editar datos', icon: <UserPen />, disabled: readOnly, onSelect: () => onEdit(worker) },
-                  { label: worker.accountActivated ? 'Restablecer acceso' : 'Enlace de activación', icon: <Link2 />, disabled: readOnly, onSelect: () => onResetAccess(worker) },
-                  { label: 'Dar de baja', icon: <UserMinus />, tone: 'danger', disabled: readOnly, onSelect: () => onDeactivate(worker) },
+                  { label: 'Editar datos', icon: <HiOutlinePencilSquare />, disabled: readOnly, onSelect: () => onEdit(worker) },
+                  { label: worker.accountActivated ? 'Restablecer acceso' : 'Enlace de activación', icon: <HiOutlineLink />, disabled: readOnly, onSelect: () => onResetAccess(worker) },
+                  { label: 'Dar de baja', icon: <HiOutlineUserMinus />, tone: 'danger', disabled: readOnly, onSelect: () => onDeactivate(worker) },
                 ]
           }
         />

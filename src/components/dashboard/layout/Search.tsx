@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from 'react';
-import { SearchIcon } from 'lucide-react';
+import { HiOutlineMagnifyingGlass } from 'react-icons/hi2';
 import { useSearch } from '@/hooks/useSearch';
 import { cn } from '@/utils/cn';
 import { isMacPlatform } from '@/utils/platform';
@@ -18,7 +18,7 @@ export const Search = ({ className = '', placeholder = 'Buscar', ...props }: TSe
   return (
     <>
       <Button {...props} variant="ghost" size="icon" className="me-auto sm:hidden" aria-label={placeholder} onClick={() => setOpen(true)}>
-        <SearchIcon className="size-5" aria-hidden />
+        <HiOutlineMagnifyingGlass className="size-5" aria-hidden />
       </Button>
       <Button
         {...props}
@@ -30,7 +30,7 @@ export const Search = ({ className = '', placeholder = 'Buscar', ...props }: TSe
         aria-keyshortcuts={mac ? 'Meta+K' : 'Control+K'}
         onClick={() => setOpen(true)}
       >
-        <SearchIcon aria-hidden="true" className="absolute inset-s-1.5 top-1/2 -translate-y-1/2" size={16} />
+        <HiOutlineMagnifyingGlass aria-hidden="true" className="absolute inset-s-1.5 top-1/2 -translate-y-1/2" size={16} />
         <span className="ms-4 truncate">{placeholder}</span>
         <kbd className="pointer-events-none absolute inset-e-[0.3rem] top-[0.3rem] flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium select-none group-hover:bg-accent [@media(pointer:coarse)]:hidden">
           {mac ? (

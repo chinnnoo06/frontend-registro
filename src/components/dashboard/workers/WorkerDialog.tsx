@@ -129,7 +129,7 @@ export const WorkerDialog = ({ open, onOpenChange, worker, readOnly = false, onC
           </Form>
         </div>
         <DialogFooter>
-          <SubmitButton form="worker-form" pending={saving} disabled={readOnly} title={readOnly ? 'Tu servicio venció: solo puedes consultar.' : undefined}>
+          <SubmitButton form="worker-form" pending={saving} disabled={readOnly} title={readOnly ? 'Tu servicio venció: solo puedes consultar y exportar.' : undefined}>
             Guardar cambios
           </SubmitButton>
         </DialogFooter>

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router';
-import { ArrowRight, Laptop, Moon, Sun, UserRound } from 'lucide-react';
+import { HiOutlineArrowRight, HiOutlineComputerDesktop, HiOutlineMoon, HiOutlineSun, HiOutlineUser } from 'react-icons/hi2';
 import { useSearch } from '@/hooks/useSearch';
 import { useTheme } from '@/hooks/useTheme';
 import type { TNavGroup } from '@/types/navigation';
@@ -37,7 +37,7 @@ export const CommandMenu = ({ nav, people = [] }: TCommandMenuProps) => {
               {group.items.flatMap((item) => item.items?.map((sub) => ({ ...sub, title: `${item.title} › ${sub.title}` })) ?? [item]).map((item) => (
                 <CommandItem key={item.url} value={item.title} onSelect={() => run(() => navigate(item.url))}>
                   <div className="flex size-4 items-center justify-center">
-                    <ArrowRight className="size-2 text-muted-foreground/80" />
+                    <HiOutlineArrowRight className="size-2 text-muted-foreground/80" />
                   </div>
                   {item.title}
                 </CommandItem>
@@ -48,7 +48,7 @@ export const CommandMenu = ({ nav, people = [] }: TCommandMenuProps) => {
             <CommandGroup heading="Trabajadores">
               {people.map((person) => (
                 <CommandItem key={person.url} value={`${person.name} ${person.detail}`} onSelect={() => run(() => navigate(person.url))}>
-                  <UserRound />
+                  <HiOutlineUser />
                   <span>{person.name}</span>
                   <span className="ms-auto truncate text-xs text-muted-foreground">{person.detail}</span>
                 </CommandItem>
@@ -58,13 +58,13 @@ export const CommandMenu = ({ nav, people = [] }: TCommandMenuProps) => {
           <CommandSeparator />
           <CommandGroup heading="Tema">
             <CommandItem onSelect={() => run(() => setTheme('light'))}>
-              <Sun /> <span>Claro</span>
+              <HiOutlineSun /> <span>Claro</span>
             </CommandItem>
             <CommandItem onSelect={() => run(() => setTheme('dark'))}>
-              <Moon className="scale-90" /> <span>Oscuro</span>
+              <HiOutlineMoon className="scale-90" /> <span>Oscuro</span>
             </CommandItem>
             <CommandItem onSelect={() => run(() => setTheme('system'))}>
-              <Laptop /> <span>Sistema</span>
+              <HiOutlineComputerDesktop /> <span>Sistema</span>
             </CommandItem>
           </CommandGroup>
         </ScrollArea>

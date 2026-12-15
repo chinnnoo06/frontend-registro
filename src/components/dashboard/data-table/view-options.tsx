@@ -1,6 +1,6 @@
 
 import { DropdownMenuTrigger } from '@radix-ui/react-dropdown-menu'
-import { MixerHorizontalIcon } from '@radix-ui/react-icons'
+import { HiOutlineAdjustmentsHorizontal } from 'react-icons/hi2';
 import { type Table } from '@tanstack/react-table'
 import { Button } from '@/components/dashboard/ui/shadcn/button'
 import {
@@ -26,7 +26,7 @@ export function DataTableViewOptions<TData>({
           size='sm'
           className='ms-auto hidden h-8 lg:flex'
         >
-          <MixerHorizontalIcon className='size-4' />
+          <HiOutlineAdjustmentsHorizontal className='size-4' />
           Columnas
         </Button>
       </DropdownMenuTrigger>

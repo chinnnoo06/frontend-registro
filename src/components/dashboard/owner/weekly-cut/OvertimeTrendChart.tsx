@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TrendingDown, TrendingUp } from 'lucide-react';
+import { HiOutlineArrowTrendingDown, HiOutlineArrowTrendingUp } from 'react-icons/hi2';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { formatHours } from '@/utils/formatHours';
 import { OVERTIME_TREND } from '@/utils/data/weeklyCut';
@@ -29,7 +29,7 @@ export const OvertimeTrendChart = () => {
         <div>
           <p className="cifra text-2xl font-bold">{formatHours(total(last))}</p>
           <p className={`flex items-center gap-1 text-sm ${up ? 'text-primary' : 'text-active'}`}>
-            {up ? <TrendingUp className="size-4" aria-hidden /> : <TrendingDown className="size-4" aria-hidden />}
+            {up ? <HiOutlineArrowTrendingUp className="size-4" aria-hidden /> : <HiOutlineArrowTrendingDown className="size-4" aria-hidden />}
             <span className="cifra">{up ? '+' : '−'}{formatHours(Math.abs(change))}</span>
             <span className="text-muted-foreground">contra la semana anterior</span>
           </p>

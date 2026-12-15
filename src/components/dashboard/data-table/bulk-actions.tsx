@@ -1,7 +1,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { type Table } from '@tanstack/react-table'
-import { X } from 'lucide-react'
+import { HiOutlineXMark } from 'react-icons/hi2';
 import { cn } from '@/utils/cn'
 import { Badge } from '@/components/dashboard/ui/shadcn/badge'
 import { Button } from '@/components/dashboard/ui/shadcn/button'
@@ -167,7 +167,7 @@ export function DataTableBulkActions<TData>({
                 aria-label='Quitar selección'
                 title='Quitar selección (Esc)'
               >
-                <X />
+                <HiOutlineXMark />
                 <span className='sr-only'>Quitar selección</span>
               </Button>
             </TooltipTrigger>

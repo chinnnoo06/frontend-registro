@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { HiOutlineArrowPath } from 'react-icons/hi2';
 import { toast } from 'sonner';
 import { cn } from '@/utils/cn';
 import { Avatar, AvatarFallback, AvatarImage } from '../../ui/shadcn/avatar';
@@ -48,7 +48,7 @@ export const AvatarField = ({ label, initials, description, square = false, disa
             {src && <AvatarImage src={src} alt="" />}
             <AvatarFallback className={cn('text-lg', square && 'rounded-lg')}>{initials}</AvatarFallback>
           </Avatar>
-          {uploading && <Loader2 className="absolute inset-0 m-auto size-5 animate-spin text-foreground motion-reduce:animate-none" aria-hidden />}
+          {uploading && <HiOutlineArrowPath className="absolute inset-0 m-auto size-5 animate-spin text-foreground motion-reduce:animate-none" aria-hidden />}
         </div>
         <div className="flex gap-2">
           <Button type="button" variant="outline" size="sm" disabled={disabled || uploading} onClick={() => input.current?.click()}>

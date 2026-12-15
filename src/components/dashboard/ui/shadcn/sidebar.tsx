@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { type VariantProps, cva } from 'class-variance-authority'
-import { PanelLeftIcon } from 'lucide-react'
+import { HiOutlineViewColumns } from 'react-icons/hi2';
 import { cn } from '@/utils/cn'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { Button } from '@/components/dashboard/ui/shadcn/button'
@@ -272,7 +272,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <PanelLeftIcon />
+      <HiOutlineViewColumns />
       <span className='sr-only'>Toggle Sidebar</span>
     </Button>
   )

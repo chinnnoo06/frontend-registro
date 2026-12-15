@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router';
 import { toast } from 'sonner';
-import { Clock, Coins, Users, Wallet } from 'lucide-react';
+import { HiOutlineBanknotes, HiOutlineClock, HiOutlineUsers, HiOutlineWallet } from 'react-icons/hi2';
 import { DataTable } from '@/components/dashboard/data-table/DataTable';
+import { ExportMenu } from '@/components/dashboard/export/ExportMenu';
 import { PageContent } from '@/components/dashboard/layout/PageContent';
 import { PageHeader } from '@/components/dashboard/layout/PageHeader';
 import { EstimateLegend } from '@/components/dashboard/legal/EstimateLegend';
@@ -49,7 +50,12 @@ export const WeeklyCutPage = () => {
       <PageHeader
         title="Corte semanal"
         description="Horas de toda tu gente en la semana y su salario diario. Con eso calculamos el pago estimado."
-        actions={<WeekNavigator label={TODAY.lastClosedWeek} caption="Última semana terminada" />}
+        actions={
+          <>
+            <WeekNavigator label={TODAY.lastClosedWeek} caption="Última semana terminada" />
+            <ExportMenu fileParts={['corte semanal', '2027-01-04', 'al', '2027-01-10']} label="Exportar corte" />
+          </>
+        }
       />
       <PageContent>
         {loading ? (
@@ -57,16 +63,16 @@ export const WeeklyCutPage = () => {
         ) : (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <StatCard style={stagger(0)} label="Con horas" value={WEEKLY_CUT.length} caption="trabajadores esta semana" icon={<Users />} />
-              <StatCard style={stagger(1)} label="Ordinarias" value={sumHours('ordinary')} caption="suma de la plantilla" icon={<Clock />} hint="Horas dentro de la jornada legal de cada trabajador." />
-              <StatCard style={stagger(2)} label="Extra" value={sumHours('double')} caption={`dobles · ${sumHours('triple')} triples`} icon={<Coins />} hint="Dobles: las primeras 9 extra de la semana. Triples: las que pasan de 9 (art. 68 LFT)." />
+              <StatCard style={stagger(0)} label="Con horas" value={WEEKLY_CUT.length} caption="trabajadores esta semana" icon={<HiOutlineUsers />} />
+              <StatCard style={stagger(1)} label="Ordinarias" value={sumHours('ordinary')} caption="suma de la plantilla" icon={<HiOutlineClock />} hint="Horas dentro de la jornada legal de cada trabajador." />
+              <StatCard style={stagger(2)} label="Extra" value={sumHours('double')} caption={`dobles · ${sumHours('triple')} triples`} icon={<HiOutlineBanknotes />} hint="Dobles: las primeras 9 extra de la semana. Triples: las que pasan de 9 (art. 68 LFT)." />
               <StatCard
                 style={stagger(3)}
                 label="Salarios capturados"
                 value={`${captured} de ${WEEKLY_CUT.length}`}
                 caption={<ProgressBar value={(captured / WEEKLY_CUT.length) * 100} tone={captured === WEEKLY_CUT.length ? 'active' : 'ink'} label="Salarios capturados" className="mt-1" />}
                 highlight={captured < WEEKLY_CUT.length}
-                icon={<Wallet />}
+                icon={<HiOutlineWallet />}
               />
             </div>
 

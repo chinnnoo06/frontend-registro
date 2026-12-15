@@ -1,5 +1,5 @@
 
-import { Cross2Icon } from '@radix-ui/react-icons'
+import { HiOutlineXMark } from 'react-icons/hi2';
 import { type Table } from '@tanstack/react-table'
 import { Button } from '@/components/dashboard/ui/shadcn/button'
 import { Input } from '@/components/dashboard/ui/shadcn/input'
@@ -76,7 +76,7 @@ export function DataTableToolbar<TData>({
             className='h-8 px-2 lg:px-3'
           >
             Limpiar
-            <Cross2Icon className='ms-2 h-4 w-4' />
+            <HiOutlineXMark className='ms-2 h-4 w-4' />
           </Button>
         )}
       </div>

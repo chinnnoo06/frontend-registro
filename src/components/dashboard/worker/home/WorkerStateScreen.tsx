@@ -32,5 +32,5 @@ export const WorkerStateScreen = ({ appState }: TWorkerStateScreenProps) => {
     );
   }
 
-  return <Notice title="El servicio de tu empresa venció">Puedes consultar tus horas, pero no marcar. Habla con tu patrón.</Notice>;
+  return <Notice title="El servicio de tu empresa venció">Puedes consultar y descargar tus horas, pero no marcar. Habla con tu patrón.</Notice>;
 };

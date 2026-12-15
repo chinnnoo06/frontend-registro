@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router';
-import { UserPlus } from 'lucide-react';
+import { HiOutlineUserPlus } from 'react-icons/hi2';
 import { toast } from 'sonner';
 import { DataTable } from '@/components/dashboard/data-table/DataTable';
 import { PageContent } from '@/components/dashboard/layout/PageContent';
@@ -53,7 +53,7 @@ export const WorkersPage = ({ dialog }: TWorkersPageProps) => {
         description={`${PLAN.activeWorkers} activos de ${PLAN.workerLimit} que permite tu plan ${PLAN.name}.`}
         actions={
           <Button disabled={readOnly} onClick={() => navigate('/empresa/trabajadores/nuevo')}>
-            Dar de alta <UserPlus size={18} />
+            Dar de alta <HiOutlineUserPlus size={18} />
           </Button>
         }
       />

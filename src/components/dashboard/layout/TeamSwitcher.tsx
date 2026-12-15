@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { ChevronsUpDown } from 'lucide-react';
+import { HiOutlineChevronUpDown } from 'react-icons/hi2';
 import type { TSidebarContext } from '@/types/navigation';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '../ui/shadcn/dropdown-menu';
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '../ui/shadcn/sidebar';
@@ -51,7 +51,7 @@ export const TeamSwitcher = ({ context }: TTeamSwitcherProps) => {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton size="lg" tooltip={context.name} className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
               {card}
-              <ChevronsUpDown className="ms-auto" />
+              <HiOutlineChevronUpDown className="ms-auto" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg" align="start" side={isMobile ? 'bottom' : 'right'} sideOffset={4}>

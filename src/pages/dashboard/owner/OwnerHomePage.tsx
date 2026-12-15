@@ -1,4 +1,4 @@
-import { ClipboardCheck, Moon, Pause, Play } from 'lucide-react';
+import { HiOutlineClipboardDocumentCheck, HiOutlineMoon, HiOutlinePause, HiOutlinePlay } from 'react-icons/hi2';
 import { PageContent } from '@/components/dashboard/layout/PageContent';
 import { PageHeader } from '@/components/dashboard/layout/PageHeader';
 import { WarningsLegend } from '@/components/dashboard/legal/WarningsLegend';
@@ -38,10 +38,10 @@ export const OwnerHomePage = () => {
         ) : (
           <>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard style={stagger(0)} label="Trabajando" value={count('working')} caption={`de ${active.length} activos`} icon={<Play />} hint="Marcaron entrada y no han salido ni están en descanso." />
-          <StatCard style={stagger(1)} label="En descanso" value={count('on-break')} caption="con descanso abierto" icon={<Pause />} hint="Marcaron inicio de descanso y aún no lo terminan." />
-          <StatCard style={stagger(2)} label="Fuera de turno" value={count('off-shift')} caption="sin jornada abierta" icon={<Moon />} hint="No han marcado hoy o ya marcaron su salida." />
-          <StatCard style={stagger(3)} label="Por aceptar" value={pending.length} caption="solicitudes de corrección" highlight icon={<ClipboardCheck />} hint="Correcciones que tu gente pidió y esperan tu respuesta." />
+          <StatCard style={stagger(0)} label="Trabajando" value={count('working')} caption={`de ${active.length} activos`} icon={<HiOutlinePlay />} hint="Marcaron entrada y no han salido ni están en descanso." />
+          <StatCard style={stagger(1)} label="En descanso" value={count('on-break')} caption="con descanso abierto" icon={<HiOutlinePause />} hint="Marcaron inicio de descanso y aún no lo terminan." />
+          <StatCard style={stagger(2)} label="Fuera de turno" value={count('off-shift')} caption="sin jornada abierta" icon={<HiOutlineMoon />} hint="No han marcado hoy o ya marcaron su salida." />
+          <StatCard style={stagger(3)} label="Por aceptar" value={pending.length} caption="solicitudes de corrección" highlight icon={<HiOutlineClipboardDocumentCheck />} hint="Correcciones que tu gente pidió y esperan tu respuesta." />
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { ArrowLeft } from 'lucide-react';
+import { HiOutlineArrowLeft } from 'react-icons/hi2';
 import { FADE_IN } from '@/utils/motion/variants';
 
 type TPageHeaderProps = {
@@ -18,7 +18,7 @@ export const PageHeader = ({ title, description, actions, label, back, leading }
   <header className={`px-4 pt-6 @7xl/content:mx-auto @7xl/content:w-full @7xl/content:max-w-7xl ${FADE_IN}`}>
     {back && (
       <Link to={back.href} className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
-        <ArrowLeft className="size-4" aria-hidden /> {back.label}
+        <HiOutlineArrowLeft className="size-4" aria-hidden /> {back.label}
       </Link>
     )}
     <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">

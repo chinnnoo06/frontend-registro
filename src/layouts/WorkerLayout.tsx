@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, useSearchParams } from 'react-router';
-import { Bell, UserRound } from 'lucide-react';
+import { HiOutlineBell, HiOutlineUser } from 'react-icons/hi2';
 import { DashboardShell } from '@/components/dashboard/layout/DashboardShell';
 import { PreviewMenu } from '@/components/dashboard/layout/PreviewMenu';
 import { WorkerBottomNav } from '@/components/dashboard/layout/WorkerBottomNav';
@@ -36,8 +36,8 @@ export const WorkerLayout = () => {
           email: WORKER.email ?? `@${WORKER.username}`,
           initials: WORKER.initials,
           links: [
-            { title: 'Perfil', url: '/trabajador/perfil', icon: UserRound },
-            { title: 'Notificaciones', url: '/trabajador/notificaciones', icon: Bell },
+            { title: 'Perfil', url: '/trabajador/perfil', icon: HiOutlineUser },
+            { title: 'Notificaciones', url: '/trabajador/notificaciones', icon: HiOutlineBell },
           ],
           logoutUrl: '/iniciar-sesion',
         }}

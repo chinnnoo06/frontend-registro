@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ChevronRight } from 'lucide-react';
+import { HiOutlineChevronRight } from 'react-icons/hi2';
 import type { TNavGroup, TNavLink } from '@/types/navigation';
 import { Badge } from '../ui/shadcn/badge';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/shadcn/collapsible';
@@ -56,7 +56,7 @@ export const NavGroup = ({ title, items, exactUrls = [] }: TNavGroupProps) => {
               <SidebarMenuButton tooltip={item.title} isActive={active}>
                 <item.icon />
                 <span>{item.title}</span>
-                <ChevronRight className="ms-auto" />
+                <HiOutlineChevronRight className="ms-auto" />
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent side="right" align="start" sideOffset={4}>
@@ -83,7 +83,7 @@ export const NavGroup = ({ title, items, exactUrls = [] }: TNavGroupProps) => {
             <SidebarMenuButton tooltip={item.title}>
               <item.icon />
               <span>{item.title}</span>
-              <ChevronRight className="ms-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+              <HiOutlineChevronRight className="ms-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
             </SidebarMenuButton>
           </CollapsibleTrigger>
           <CollapsibleContent className="CollapsibleContent">

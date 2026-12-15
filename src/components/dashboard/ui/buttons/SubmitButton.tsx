@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { Loader2 } from 'lucide-react';
+import { HiOutlineArrowPath } from 'react-icons/hi2';
 import { cn } from '@/utils/cn';
 import { Button } from '../shadcn/button';
 
@@ -15,7 +15,7 @@ export const SubmitButton = ({ pending = false, pendingLabel = 'Guardando…', c
     <span className={cn('inline-flex items-center gap-2', pending && 'invisible')}>{children}</span>
     {pending && (
       <span className="absolute inset-0 inline-flex items-center justify-center gap-2">
-        <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden />
+        <HiOutlineArrowPath className="animate-spin motion-reduce:animate-none" aria-hidden />
         {pendingLabel}
       </span>
     )}

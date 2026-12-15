@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { CalendarCheck, ClipboardList, CreditCard, Mail, Phone, Users } from 'lucide-react';
+import { HiOutlineCalendar, HiOutlineClipboardDocumentList, HiOutlineCreditCard, HiOutlineEnvelope, HiOutlinePhone, HiOutlineUsers } from 'react-icons/hi2';
 import { CompanyActionModal } from '@/components/dashboard/admin/CompanyActionModal';
 import { CompanyStatusBadges } from '@/components/dashboard/admin/CompanyStatusBadges';
 import { getServicePeriodsColumns } from '@/components/dashboard/admin/servicePeriodsColumns';
@@ -56,7 +56,7 @@ export const AdminCompanyDetailPage = () => {
           <>
             <Button variant="outline" asChild>
               <Link to={`/admin/empresas/${company.id}/bitacora`}>
-                <ClipboardList size={18} /> Bitácora
+                <HiOutlineClipboardDocumentList size={18} /> Bitácora
               </Link>
             </Button>
             {isPending && (
@@ -82,10 +82,10 @@ export const AdminCompanyDetailPage = () => {
             {company.rejectionReason && <Notice title="Motivo del rechazo">{company.rejectionReason}</Notice>}
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <StatCard style={stagger(0)} label="Plan" value={company.plan ?? '—'} caption={isApproved ? 'plan contratado' : 'sin aprobar todavía'} icon={<CreditCard />} />
-              <StatCard style={stagger(1)} label="Vence" value={company.expiresAt ?? '—'} caption="fin del periodo vigente" icon={<CalendarCheck />} />
-              <StatCard style={stagger(2)} label="Trabajadores activos" value={company.activeWorkers} caption="con cuenta en la app" icon={<Users />} />
-              <StatCard style={stagger(3)} label="Alta" value={company.createdAt} caption="fecha de registro" icon={<ClipboardList />} />
+              <StatCard style={stagger(0)} label="Plan" value={company.plan ?? '—'} caption={isApproved ? 'plan contratado' : 'sin aprobar todavía'} icon={<HiOutlineCreditCard />} />
+              <StatCard style={stagger(1)} label="Vence" value={company.expiresAt ?? '—'} caption="fin del periodo vigente" icon={<HiOutlineCalendar />} />
+              <StatCard style={stagger(2)} label="Trabajadores activos" value={company.activeWorkers} caption="con cuenta en la app" icon={<HiOutlineUsers />} />
+              <StatCard style={stagger(3)} label="Alta" value={company.createdAt} caption="fecha de registro" icon={<HiOutlineClipboardDocumentList />} />
             </div>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
@@ -122,12 +122,12 @@ export const AdminCompanyDetailPage = () => {
                 <div className="mt-6 flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" asChild>
                     <a href={`mailto:${company.ownerEmail}`}>
-                      <Mail /> Escribir correo
+                      <HiOutlineEnvelope /> Escribir correo
                     </a>
                   </Button>
                   <Button variant="outline" size="sm" asChild>
                     <a href={`tel:${company.ownerPhone.replace(/\s/g, '')}`}>
-                      <Phone /> {company.ownerPhone}
+                      <HiOutlinePhone /> {company.ownerPhone}
                     </a>
                   </Button>
                 </div>
@@ -158,7 +158,7 @@ export const AdminCompanyDetailPage = () => {
               ) : (
                 <EmptyState
                   title="Todavía no hay periodos"
-                  icon={<CreditCard />}
+                  icon={<HiOutlineCreditCard />}
                   action={isPending && <Button size="sm" onClick={() => setAction('approve')}>Aprobar y registrar el primero</Button>}
                 >
                   El primer periodo se registra al aprobar la empresa.

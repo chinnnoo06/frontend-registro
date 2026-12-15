@@ -1,4 +1,4 @@
-import { ShieldCheck } from 'lucide-react';
+import { HiOutlineShieldCheck } from 'react-icons/hi2';
 import { PageContent } from '@/components/dashboard/layout/PageContent';
 import { PageHeader } from '@/components/dashboard/layout/PageHeader';
 import { WarningsLegend } from '@/components/dashboard/legal/WarningsLegend';
@@ -36,7 +36,7 @@ export const LegalNoticesPage = () => {
                 {WARNINGS.length ? (
                   <WarningList warnings={WARNINGS} />
                 ) : (
-                  <EmptyState title="Sin alertas por ahora" icon={<ShieldCheck />}>Cuando alguien se acerque a un límite de la ley te lo mostramos aquí.</EmptyState>
+                  <EmptyState title="Sin alertas por ahora" icon={<HiOutlineShieldCheck />}>Cuando alguien se acerque a un límite de la ley te lo mostramos aquí.</EmptyState>
                 )}
               </Card>
             </TabsContent>

@@ -1,6 +1,6 @@
 import type { ColumnDef } from '@tanstack/react-table';
 import { Link } from 'react-router';
-import { BookText, Eye } from 'lucide-react';
+import { HiOutlineBookOpen, HiOutlineEye } from 'react-icons/hi2';
 import type { TAdminCompany } from '@/types/company';
 import { DataTableColumnHeader } from '../data-table/column-header';
 import { ActionMenu } from '../ui/ActionMenu';
@@ -64,8 +64,8 @@ export const getCompaniesColumns = (navigate: (url: string) => void): ColumnDef<
       <ActionMenu
         label={`Acciones para ${row.original.legalName}`}
         items={[
-          { label: 'Ver detalle', icon: <Eye />, onSelect: () => navigate(`/admin/empresas/${row.original.id}`) },
-          { label: 'Ver bitácora', icon: <BookText />, onSelect: () => navigate(`/admin/empresas/${row.original.id}/bitacora`) },
+          { label: 'Ver detalle', icon: <HiOutlineEye />, onSelect: () => navigate(`/admin/empresas/${row.original.id}`) },
+          { label: 'Ver bitácora', icon: <HiOutlineBookOpen />, onSelect: () => navigate(`/admin/empresas/${row.original.id}/bitacora`) },
         ]}
       />
     ),

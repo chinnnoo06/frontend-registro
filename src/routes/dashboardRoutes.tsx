@@ -38,6 +38,7 @@ import { OwnerHomePage } from '@/pages/dashboard/owner/OwnerHomePage';
 import { OwnerNotificationsPage } from '@/pages/dashboard/owner/OwnerNotificationsPage';
 import { OwnerProfilePage } from '@/pages/dashboard/owner/OwnerProfilePage';
 import { PlanPage } from '@/pages/dashboard/owner/PlanPage';
+import { ReportsPage } from '@/pages/dashboard/owner/ReportsPage';
 import { WeeklyCutPage } from '@/pages/dashboard/owner/WeeklyCutPage';
 import { WorkerConditionsPage } from '@/pages/dashboard/owner/WorkerConditionsPage';
 import { WorkerDetailPage } from '@/pages/dashboard/owner/WorkerDetailPage';
@@ -88,6 +89,7 @@ export const dashboardRoutes: RouteObject[] = [
       { path: 'trabajadores/:workerId/condiciones', element: <WorkerConditionsPage /> },
       { path: 'corte-semanal', element: <WeeklyCutPage /> },
       { path: 'correcciones', element: <CorrectionsPage /> },
+      { path: 'reportes', element: <ReportsPage /> },
       { path: 'bitacora', element: <AuditLogPage /> },
       { path: 'notificaciones', element: <OwnerNotificationsPage /> },
       { path: 'avisos-legales', element: <LegalNoticesPage /> },

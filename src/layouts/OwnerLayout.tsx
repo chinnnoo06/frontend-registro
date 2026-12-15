@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, useSearchParams } from 'react-router';
-import { BadgeCheck, Bell, CreditCard, Sparkles, UserCog } from 'lucide-react';
+import { HiOutlineBell, HiOutlineCheckBadge, HiOutlineCreditCard, HiOutlineSparkles, HiOutlineUserCircle } from 'react-icons/hi2';
 import { DashboardShell } from '@/components/dashboard/layout/DashboardShell';
 import { PreviewMenu } from '@/components/dashboard/layout/PreviewMenu';
 import { OWNER_NAV } from '@/components/dashboard/layout/navigation';
@@ -20,12 +20,12 @@ const USER: TSessionUser = {
   name: OWNER.name,
   email: OWNER.email,
   initials: OWNER.initials,
-  highlight: { title: 'Mejorar mi plan', url: '/empresa/plan', icon: Sparkles },
+  highlight: { title: 'Mejorar mi plan', url: '/empresa/plan', icon: HiOutlineSparkles },
   links: [
-    { title: 'Perfil', url: '/empresa/perfil', icon: UserCog },
-    { title: 'Cuenta', url: '/empresa/perfil/cuenta', icon: BadgeCheck },
-    { title: 'Plan', url: '/empresa/plan', icon: CreditCard },
-    { title: 'Notificaciones', url: '/empresa/notificaciones', icon: Bell },
+    { title: 'Perfil', url: '/empresa/perfil', icon: HiOutlineUserCircle },
+    { title: 'Cuenta', url: '/empresa/perfil/cuenta', icon: HiOutlineCheckBadge },
+    { title: 'Plan', url: '/empresa/plan', icon: HiOutlineCreditCard },
+    { title: 'Notificaciones', url: '/empresa/notificaciones', icon: HiOutlineBell },
   ],
   logoutUrl: '/iniciar-sesion',
 };
